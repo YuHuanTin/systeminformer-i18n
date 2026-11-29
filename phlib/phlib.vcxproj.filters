@@ -65,6 +65,9 @@
     <ClCompile Include="hndlinfo.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="i18n.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="icotobmp.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -410,6 +413,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="include\hndlinfo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\i18n.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="include\provider.h">

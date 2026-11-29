@@ -166,10 +166,22 @@ PPH_STRING GetTabIndexBannerText(
 
     if ((tabInfo = FindTabInfo(TabIndex)) && tabInfo->BannerText)
     {
+        PPH_STRING banner = PhCreateString2(tabInfo->BannerText);
+        PCWSTR translated = PhTr(banner->Buffer);
+
         if (AppendString)
-            return PhConcatStringRef2(tabInfo->BannerText, AppendString);
-        else
-            return PhCreateString2(tabInfo->BannerText);
+        {
+            PH_STRINGREF translation;
+
+            PhInitializeStringRef(&translation, translated);
+            PhMoveReference(&banner, PhConcatStringRef2(&translation, AppendString));
+        }
+        else if (translated != banner->Buffer)
+        {
+            PhMoveReference(&banner, PhCreateString(translated));
+        }
+
+        return banner;
     }
 
     return NULL;

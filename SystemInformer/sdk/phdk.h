@@ -27,6 +27,7 @@
 #include "circbuf.h"
 #include "dltmgr.h"
 #include "guisup.h"
+#include "i18n.h"
 #include "treenew.h"
 #include "tabnew.h"
 #include "graph.h"

@@ -1072,6 +1072,7 @@
 #define IDC_GSE_PREVIEWMEMORY           1621
 #define IDC_GSE_PREVIEWICON             1622
 #define IDC_GSE_PREVIEWCELL             1623
+#define IDC_UI_LANGUAGE                 1630
 #define IDDYNAMIC                       50000
 #define IDPLUGINS                       55000
 
@@ -1081,7 +1082,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        301
 #define _APS_NEXT_COMMAND_VALUE         10355
-#define _APS_NEXT_CONTROL_VALUE         1630
+#define _APS_NEXT_CONTROL_VALUE         1631
 #define _APS_NEXT_SYMED_VALUE           170
 #endif
 #endif

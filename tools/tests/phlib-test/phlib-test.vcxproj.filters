@@ -26,6 +26,9 @@
     <ClCompile Include="t_avltree.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="t_i18n.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="t_util.c">
       <Filter>Source Files</Filter>
     </ClCompile>

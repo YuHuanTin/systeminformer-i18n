@@ -256,6 +256,7 @@
         <ClCompile Include="hndlstat.c" />
         <ClCompile Include="infodlg.c" />
         <ClCompile Include="itemtips.c" />
+        <ClCompile Include="localization.c" />
         <ClCompile Include="jobprp.c" />
         <ClCompile Include="kdump.c" />
         <ClCompile Include="informer.c" />
@@ -362,6 +363,7 @@
         <ClInclude Include="include\informer.h" />
         <ClInclude Include="include\ksisup.h" />
         <ClInclude Include="include\mainwnd.h" />
+        <ClInclude Include="include\localization.h" />
         <ClInclude Include="include\mainwndp.h" />
         <ClInclude Include="include\memlist.h" />
         <ClInclude Include="include\memprv.h" />
@@ -458,4 +460,5 @@
         </ProjectReference>
     </ItemGroup>
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+    <Import Project="Localization.targets" Condition="'$(SiBuildTranslations)' == 'true'" />
 </Project>

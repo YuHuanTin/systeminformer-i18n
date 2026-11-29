@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <ItemGroup Label="ProjectConfigurations">
         <ProjectConfiguration Include="Debug|ARM64">
@@ -174,7 +174,8 @@
         <ClCompile Include="t_avltree.c" />
         <ClCompile Include="t_basesup.c" />
         <ClCompile Include="t_format.c" />
-        <ClCompile Include="t_util.c" />
+        <ClCompile Include="t_i18n.c" />
+    <ClCompile Include="t_util.c" />
     </ItemGroup>
     <ItemGroup>
         <ClInclude Include="tests.h" />

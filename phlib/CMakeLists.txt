@@ -135,6 +135,7 @@ set(SOURCES
     "hndlinfo.c"
     "http.c"
     "hvsocketcontrol.c"
+    "i18n.c"
     "icotobmp.c"
     "imgcoherency.c"
     "json.c"

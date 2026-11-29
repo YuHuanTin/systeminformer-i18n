@@ -19,6 +19,7 @@ set(HEADERS
     "include/hndlprv.h"
     "include/informer.h"
     "include/ksisup.h"
+    "include/localization.h"
     "include/mainwnd.h"
     "include/mainwndp.h"
     "include/memlist.h"
@@ -114,6 +115,7 @@ set(SOURCES
     "informer.c"
     "informerwnd.c"
     "itemtips.c"
+    "localization.c"
     "jobprp.c"
     "kdump.c"
     "ksisup.c"
@@ -212,6 +214,39 @@ set(ALL_FILES
 )
 
 si_add_executable(SystemInformer WIN32 ${ALL_FILES})
+
+option(SI_BUILD_TRANSLATIONS "Build and stage the Simplified Chinese language pack" OFF)
+if(SI_BUILD_TRANSLATIONS)
+    find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    set(machine_32 X86)
+    set(machine_64 X64)
+    set(machine_ARM64 ARM64)
+    set(localization_dir "${CMAKE_CURRENT_BINARY_DIR}/localization/$<CONFIG>")
+    set(localization_tools "${SI_ROOT}/tools/i18n")
+    set(localization_catalog "${SI_ROOT}/i18n/zh-CN.po")
+    set(localization_dll "${localization_dir}/SystemInformer.zh-CN.dll")
+    set(localization_header "${localization_dir}/localization-data.h")
+
+    add_custom_command(
+        OUTPUT "${localization_dll}" "${localization_header}"
+        COMMAND "${Python3_EXECUTABLE}" -I "${localization_tools}/build_pack.py"
+            "${localization_catalog}" "${localization_dir}" "${machine_${SI_PLATFORM_SHORT}}"
+            --rc "${CMAKE_RC_COMPILER}" --link "${CMAKE_LINKER}"
+        DEPENDS "${localization_catalog}" "${localization_tools}/build_pack.py"
+            "${localization_tools}/compile.py" "${localization_tools}/catalog.py"
+        VERBATIM
+    )
+    add_custom_target(SystemInformerTranslations DEPENDS "${localization_header}" "${localization_dll}")
+    add_dependencies(SystemInformer SystemInformerTranslations)
+    target_include_directories(SystemInformer PRIVATE "${localization_dir}")
+    target_compile_definitions(SystemInformer PRIVATE PHAPP_BUILD_TRANSLATIONS)
+    add_custom_command(TARGET SystemInformer POST_BUILD
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:SystemInformer>/translations"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${localization_dll}" "$<TARGET_FILE_DIR:SystemInformer>/translations/"
+        VERBATIM
+    )
+endif()
 
 set_target_properties(SystemInformer PROPERTIES ENABLE_EXPORTS TRUE)
 

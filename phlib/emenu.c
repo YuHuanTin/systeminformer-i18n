@@ -13,6 +13,7 @@
 #include <ph.h>
 #include <emenu.h>
 #include <guisup.h>
+#include <i18n.h>
 
 static const PH_FLAG_MAPPING EMenuTypeMappings[] =
 {
@@ -539,7 +540,7 @@ VOID PhEMenuToHMenu2(
         {
             menuItemInfo.fType = MFT_STRING;
             menuItemInfo.fMask |= MIIM_STRING;
-            menuItemInfo.dwTypeData = item->Text;
+            menuItemInfo.dwTypeData = (PWSTR)PhTr(item->Text);
         }
 
         PhMapFlags1(

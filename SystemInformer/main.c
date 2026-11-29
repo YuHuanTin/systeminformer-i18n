@@ -19,6 +19,8 @@
 #include <objbase.h>
 
 #include <extmgri.h>
+#include <i18n.h>
+#include <localization.h>
 #include <mainwnd.h>
 #include <mainwndp.h>
 #include <netprv.h>
@@ -51,6 +53,7 @@ RTL_ATOM PhTabNewWindowAtom = RTL_ATOM_INVALID_ATOM;
 static PPH_LIST DialogList = NULL;
 static PPH_LIST FilterList = NULL;
 static PH_AUTO_POOL BaseAutoPool;
+static BOOLEAN CheckLocalization;
 
 INT WINAPI wWinMain(
     _In_ HINSTANCE Instance,
@@ -89,6 +92,16 @@ INT WINAPI wWinMain(
     PhConsoleSetForeground(NtCurrentProcess(), TRUE);
 
     PhInitializeAppSettings();
+    PhInitializeAppLocalization();
+
+    if (CheckLocalization)
+    {
+        if (!PhIsLocalizationLoaded())
+            return ERROR_FILE_NOT_FOUND;
+
+        return wcscmp(PhTr(L"&System"), L"&System") != 0 ? ERROR_SUCCESS : ERROR_INVALID_DATA;
+    }
+
     PhInitializeCallbacks();
 
     if (PhStartupParameters.Debug)
@@ -1673,6 +1686,7 @@ typedef enum _PH_COMMAND_ARG
     PH_ARG_KPHSTARTUPHIGH,
     PH_ARG_KPHSTARTUPMAX,
     PH_ARG_CHANNEL,
+    PH_ARG_CHECKLOCALIZATION,
 } PH_COMMAND_ARG;
 
 /**
@@ -1827,6 +1841,9 @@ BOOLEAN NTAPI PhpCommandLineOptionCallback(
         case PH_ARG_KPHSTARTUPMAX:
             PhStartupParameters.KphStartupMax = TRUE;
             break;
+        case PH_ARG_CHECKLOCALIZATION:
+            CheckLocalization = TRUE;
+            break;
         case PH_ARG_CHANNEL:
             {
                 if (Value && PhEqualString2(Value, L"release", FALSE))
@@ -1901,6 +1918,7 @@ VOID PhpProcessStartupParameters(
         { PH_ARG_KPHSTARTUPHIGH, L"kh", NoArgumentType },
         { PH_ARG_KPHSTARTUPMAX, L"kx", NoArgumentType },
         { PH_ARG_CHANNEL, L"channel", MandatoryArgumentType },
+        { PH_ARG_CHECKLOCALIZATION, L"checklocalization", NoArgumentType },
     };
     PH_STRINGREF commandLine;
 

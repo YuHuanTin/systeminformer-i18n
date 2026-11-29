@@ -1205,6 +1205,14 @@ EXPORTS
     PhQueryObjectName
     PhStdGetClientIdName
 
+; i18n
+    PhFreeLocalization
+    PhGetLocalizationEntryCount
+    PhInitializeLocalizationFromBlob
+    PhIsLocalizationLoaded
+    PhTranslateString
+    PhTranslateStringContext
+
 ; lsasup
     PhCreateServiceSidToStringSid
     PhEnumeratePrivileges

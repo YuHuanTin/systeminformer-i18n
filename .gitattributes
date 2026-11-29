@@ -45,6 +45,10 @@
 *.pubxml        text
 *.resx          text
 *.rc            text
+
+# Keep translation catalogues in LF on all platforms.
+*.po            text eol=lf
+*.pot           text eol=lf
 *.ruleset       text
 *.sh            text eol=lf
 *.sln           text

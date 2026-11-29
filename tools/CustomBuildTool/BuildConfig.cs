@@ -138,6 +138,7 @@ namespace CustomBuildTool
             "treehdr.h",
             "hexedit.h",
             "hndlinfo.h",
+            "i18n.h",
             "json.h",
             "kphuser.h",
             "kphcomms.h",

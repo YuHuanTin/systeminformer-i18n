@@ -368,13 +368,13 @@ VOID NTAPI TabPageUpdatedCallback(
     switch (tabIndex)
     {
     case 0:
-        Edit_SetCueBannerText(SearchboxHandle, L"Search Processes (Ctrl+K)");
+        Edit_SetCueBannerText(SearchboxHandle, PhTr(L"Search Processes (Ctrl+K)"));
         break;
     case 1:
-        Edit_SetCueBannerText(SearchboxHandle, L"Search Services (Ctrl+K)");
+        Edit_SetCueBannerText(SearchboxHandle, PhTr(L"Search Services (Ctrl+K)"));
         break;
     case 2:
-        Edit_SetCueBannerText(SearchboxHandle, L"Search Network (Ctrl+K)");
+        Edit_SetCueBannerText(SearchboxHandle, PhTr(L"Search Network (Ctrl+K)"));
         break;
     default:
         {
@@ -382,7 +382,7 @@ VOID NTAPI TabPageUpdatedCallback(
             PPH_STRING text;
 
             text = PH_AUTO_T(PH_STRING, GetTabIndexBannerText(tabIndex, &string));
-            Edit_SetCueBannerText(SearchboxHandle, PhGetStringOrDefault(text, L"Search disabled"));
+            Edit_SetCueBannerText(SearchboxHandle, PhGetStringOrDefault(text, PhTr(L"Search disabled")));
         }
         break;
     }

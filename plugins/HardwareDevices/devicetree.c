@@ -57,8 +57,8 @@ static ULONG DeviceDisabledInterfaceColor = 0;
 static ULONG DeviceArrivedColor = 0;
 static ULONG DeviceHighlightingDuration = 0;
 
-static CONST PH_STRINGREF DevicePageText = PH_STRINGREF_INIT(L"Devices");
-static CONST PH_STRINGREF DeviceBannerText = PH_STRINGREF_INIT(L"Search Devices");
+static CONST PH_STRINGREF DevicePageText = PH_STRINGREF_INIT(PhTrLiteral(L"Devices"));
+static CONST PH_STRINGREF DeviceBannerText = PH_STRINGREF_INIT(PhTrLiteral(L"Search Devices"));
 static PPH_OBJECT_TYPE DeviceTreeType = NULL;
 static BOOLEAN DeviceTabCreated = FALSE;
 static HWND DeviceTreeHandle = NULL;

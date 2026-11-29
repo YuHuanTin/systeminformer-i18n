@@ -1,0 +1,6001 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: System Informer\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh-CN\n"
+"X-Language-Name: Chinese (Simplified)\n"
+"X-Generator: tools/i18n/mklocale.py\n"
+
+#: SystemInformer/memrslt.c:172
+msgid "\"%s\" at position %zu."
+msgstr "「%s」位于第 %zu 个位置。"
+
+#: SystemInformer/options.c:2579
+msgid "\"%s\" is not one of the supported values (%s).\r\nThe value was applied anyway."
+msgstr "\"%s\" 不是受支持的取值（%s）。\r\n该值仍然被应用了。"
+
+#: SystemInformer/appsup.c:1196
+msgid "%s\n%s"
+msgstr "%s\n%s"
+
+#: SystemInformer/options.c:1806
+msgid "%s is not recommended when running System Informer from outside a secure location (e.g. Program Files).\r\n\r\nAre you sure you want to continue?"
+msgstr "不建议在非安全位置（例如 Program Files）运行 System Informer 时使用 %s。\r\n\r\n确定要继续吗？"
+
+#: SystemInformer/mainwnd.c:3841
+msgid "&About"
+msgstr "关于(&A)"
+
+#: SystemInformer/mainwnd.c:5010
+#: SystemInformer/mwpgproc.c:1023
+#: SystemInformer/procprp.c:586
+#: SystemInformer/prpgthrd.c:544
+msgid "&Above normal"
+msgstr "高于正常(&A)"
+
+#: SystemInformer/envdlg.c:1493
+msgid "&Add"
+msgstr "添加(&A)"
+
+#: SystemInformer/mwpgproc.c:1018
+#: SystemInformer/procprp.c:581
+#: SystemInformer/prpgthrd.c:533
+msgid "&Affinity"
+msgstr "相似性(&A)"
+
+#: SystemInformer/mainwnd.c:3724
+msgid "&Always on top"
+msgstr "总在最前(&A)"
+
+#: SystemInformer/mainwnd.c:4117
+msgid "&Arrived devices"
+msgstr "已到达的设备(&A)"
+
+#: SystemInformer/mainwnd.c:5012
+#: SystemInformer/mwpgproc.c:1025
+#: SystemInformer/mwpgproc.c:1038
+#: SystemInformer/procprp.c:588
+#: SystemInformer/procprp.c:601
+#: SystemInformer/prpgthrd.c:546
+#: SystemInformer/prpgthrd.c:560
+msgid "&Below normal"
+msgstr "低于正常(&B)"
+
+#: SystemInformer/mainwnd.c:3745
+msgid "&Below normal (2s)"
+msgstr "低于正常 (2秒)(&B)"
+
+#: SystemInformer/prpgthrd.c:534
+msgid "&Boost"
+msgstr "提升(&B)"
+
+#: SystemInformer/mwpgproc.c:1067
+msgid "&Close"
+msgstr "关闭(&C)"
+
+#: SystemInformer/mwpgproc.c:117
+msgid "&Collapse all"
+msgstr "全部折叠(&C)"
+
+#: SystemInformer/memlists.c:663
+msgid "&Combine memory pages"
+msgstr "合并内存页(&C)"
+
+#: SystemInformer/mainwnd.c:3642
+msgid "&Computer"
+msgstr "计算机(&C)"
+
+#: SystemInformer/actions.c:1332
+msgid "&Connect"
+msgstr "连接(&C)"
+
+#: SystemInformer/gdihndl.c:557
+#: SystemInformer/hidnproc.c:579
+#: SystemInformer/hndlprp.c:2334
+#: SystemInformer/hndlprp.c:3288
+#: SystemInformer/hndlprp.c:3486
+#: SystemInformer/jobprp.c:668
+#: SystemInformer/logwnd.c:479
+#: SystemInformer/memcfg.c:1409
+#: SystemInformer/memmod.c:729
+#: SystemInformer/ntobjprp.c:2193
+#: SystemInformer/ntobjprp.c:766
+#: SystemInformer/pagfiles.c:346
+#: SystemInformer/prpgenv.c:1019
+#: SystemInformer/prpgstat.c:3769
+#: SystemInformer/prpgvdm.c:380
+#: SystemInformer/prpgwmi.c:1917
+#: SystemInformer/sessprp.c:810
+#: SystemInformer/srvctl.c:583
+#: SystemInformer/thrdctx.c:854
+#: SystemInformer/tokprp.c:2853
+#: SystemInformer/tokprp.c:3539
+#: SystemInformer/tokprp.c:5408
+#: plugins/DotNetTools/asmpage.c:676
+#: plugins/DotNetTools/perfpage.c:2188
+#: plugins/ExtendedTools/acpitable.c:1218
+#: plugins/ExtendedTools/firmware.c:369
+#: plugins/ExtendedTools/firmware_cert.c:1073
+#: plugins/ExtendedTools/gpudetails.c:513
+#: plugins/ExtendedTools/npudetails.c:509
+#: plugins/ExtendedTools/pooldialogbig.c:198
+#: plugins/ExtendedTools/reparse.c:1084
+#: plugins/ExtendedTools/reparse.c:1430
+#: plugins/ExtendedTools/smbios.c:4391
+#: plugins/ExtendedTools/tpm.c:1080
+#: plugins/ExtendedTools/unldll.c:587
+#: plugins/ExtendedTools/wbcl.c:2529
+#: plugins/ExtendedTools/wswatch.c:694
+#: plugins/HardwareDevices/deviceprops.c:1036
+#: plugins/HardwareDevices/deviceprops.c:333
+#: plugins/HardwareDevices/deviceprops.c:735
+#: plugins/HardwareDevices/deviceprops.c:909
+#: plugins/HardwareDevices/diskdetails.c:766
+#: plugins/HardwareDevices/diskdetails.c:917
+#: plugins/HardwareDevices/gpudetails.c:493
+#: plugins/HardwareDevices/netdetails.c:755
+#: plugins/NetworkTools/whois.c:1210
+#: plugins/Updater/options.c:865
+#: plugins/UserNotes/options.c:264
+#: plugins/WindowExplorer/wndprp.c:2394
+#: plugins/WindowExplorer/wndprp.c:2815
+#: plugins/WindowExplorer/wndprp.c:3089
+#: plugins/WindowExplorer/wndprp.c:3335
+#: plugins/WindowExplorer/wndprp.c:3812
+#: plugins/WindowExplorer/wndprp.c:4191
+#: tools/peview/attributes.c:204
+#: tools/peview/misc.c:361
+#: tools/peview/pemuiprp.c:338
+#: tools/peview/streams.c:260
+msgid "&Copy"
+msgstr "复制(&C)"
+
+#: SystemInformer/findobj.c:1437
+#: SystemInformer/informerwnd.c:2985
+#: SystemInformer/mwpgnet.c:320
+#: SystemInformer/mwpgproc.c:1076
+#: SystemInformer/mwpgsrv.c:416
+#: SystemInformer/mwpgsrv.c:487
+#: SystemInformer/options.c:3813
+#: SystemInformer/prpghndl.c:170
+#: SystemInformer/prpgmem.c:171
+#: SystemInformer/prpgmod.c:134
+#: SystemInformer/prpgthrd.c:567
+#: plugins/ExtendedTools/disktab.c:1500
+#: plugins/ExtendedTools/fwtab.c:2129
+#: plugins/ExtendedTools/objmgr.c:3602
+#: plugins/ExtendedTools/objmgr.c:3769
+#: plugins/ExtendedTools/objprp.c:1762
+#: plugins/ExtendedTools/objprp.c:2239
+#: plugins/ExtendedTools/objprp.c:2467
+#: plugins/ExtendedTools/pooldialog.c:352
+msgid "&Copy\bCtrl+C"
+msgstr "复制(&C)\bCtrl+C"
+
+#: SystemInformer/mainwnd.c:3768
+msgid "&Create live dump..."
+msgstr "创建实时转储(&C)..."
+
+#: SystemInformer/mainwnd.c:3767
+msgid "&Create service..."
+msgstr "创建服务(&C)..."
+
+#: SystemInformer/mwpgproc.c:1046
+#: SystemInformer/procprp.c:609
+msgid "&Critical"
+msgstr "关键(&C)"
+
+#: SystemInformer/mwpgproc.c:1012
+#: SystemInformer/mwpgproc.c:991
+#: SystemInformer/procprp.c:554
+#: SystemInformer/procprp.c:575
+msgid "&Custom..."
+msgstr "自定义(&C)..."
+
+#: SystemInformer/prpgmem.c:167
+msgid "&Decommit"
+msgstr "取消提交(&D)"
+
+#: SystemInformer/envdlg.c:1496
+#: plugins/ExtendedTools/firmware.c:367
+#: plugins/UserNotes/options.c:262
+msgid "&Delete"
+msgstr "删除(&D)"
+
+#: SystemInformer/mwpgsrv.c:408
+#: SystemInformer/mwpgsrv.c:479
+msgid "&Delete\bDel"
+msgstr "删除(&D)\bDel"
+
+#: SystemInformer/mainwnd.c:4113
+msgid "&Deleted services"
+msgstr "已删除的服务(&D)"
+
+#: SystemInformer/mwpgproc.c:1047
+#: SystemInformer/procprp.c:610
+msgid "&Detach from debugger"
+msgstr "从调试器分离(&D)"
+
+#: SystemInformer/tokprp.c:2823
+#: SystemInformer/tokprp.c:2839
+msgid "&Disable"
+msgstr "禁用(&D)"
+
+#: SystemInformer/mainwnd.c:4106
+msgid "&Disable all"
+msgstr "全部禁用(&D)"
+
+#: SystemInformer/actions.c:1333
+msgid "&Disconnect"
+msgstr "断开连接(&D)"
+
+#: SystemInformer/mainwnd.c:3839
+msgid "&Donate"
+msgstr "捐赠(&D)"
+
+#: SystemInformer/envdlg.c:1495
+#: plugins/ExtendedTools/firmware.c:365
+#: plugins/ExtendedTools/tpm.c:1078
+msgid "&Edit"
+msgstr "编辑(&E)"
+
+#: SystemInformer/prpgmem.c:164
+msgid "&Empty working set..."
+msgstr "清空工作集(&E)..."
+
+#: SystemInformer/tokprp.c:2822
+#: SystemInformer/tokprp.c:2838
+msgid "&Enable"
+msgstr "启用(&E)"
+
+#: SystemInformer/mainwnd.c:4105
+msgid "&Enable all"
+msgstr "全部启用(&E)"
+
+#: SystemInformer/mainwnd.c:3773
+msgid "&Environment variables"
+msgstr "环境变量(&E)"
+
+#: SystemInformer/mwpgproc.c:118
+msgid "&Expand all"
+msgstr "全部展开(&E)"
+
+#: SystemInformer/mainwnd.c:3743
+msgid "&Fast (0.5s)"
+msgstr "快 (0.5秒)(&F)"
+
+#: SystemInformer/mainwnd.c:3698
+msgid "&Find handles or DLLs...\bCtrl+F"
+msgstr "查找句柄或 DLL(&F)...\bCtrl+F"
+
+#: SystemInformer/prpgmem.c:166
+msgid "&Free"
+msgstr "释放(&F)"
+
+#: SystemInformer/prpgthrd.c:529
+msgid "&Freeze"
+msgstr "冻结(&F)"
+
+#: SystemInformer/mwpgproc.c:1010
+#: SystemInformer/mwpgproc.c:989
+#: SystemInformer/procprp.c:552
+#: SystemInformer/procprp.c:573
+msgid "&Full..."
+msgstr "完整(&F)..."
+
+#: plugins/ExtendedTools/objmgr.c:3566
+msgid "&Go to device driver"
+msgstr "定位到设备驱动(&G)"
+
+#: plugins/ExtendedTools/objmgr.c:3562
+msgid "&Go to lower device driver"
+msgstr "定位到下层的设备驱动(&G)"
+
+#: SystemInformer/miniinfo.c:2312
+#: SystemInformer/mwpgsrv.c:410
+#: SystemInformer/mwpgsrv.c:481
+#: SystemInformer/ntobjprp.c:763
+#: plugins/ExtendedTools/disktab.c:1493
+#: plugins/ExtendedTools/fwtab.c:2122
+msgid "&Go to process"
+msgstr "定位到进程(&G)"
+
+#: plugins/ExtendedTools/objprp.c:1756
+msgid "&Go to process\bCtrl+Enter"
+msgstr "定位到进程(&G)\bCtrl+Enter"
+
+#: SystemInformer/mwpgnet.c:315
+msgid "&Go to process\bEnter"
+msgstr "定位到进程(&G)\bEnter"
+
+#: plugins/ExtendedTools/objmgr.c:3572
+msgid "&Go to process..."
+msgstr "定位到进程(&G)..."
+
+#: plugins/ExtendedTools/objmgr.c:3577
+msgid "&Go to thread..."
+msgstr "定位到线程(&G)..."
+
+#: SystemInformer/mwpgsrv.c:125
+msgid "&Group services by"
+msgstr "服务分组依据(&G)"
+
+#: plugins/ExtendedTools/objmgr.c:3549
+#: plugins/ExtendedTools/objmgr.c:3762
+msgid "&Handles\bCtrl+H"
+msgstr "句柄(&H)\bCtrl+H"
+
+#: SystemInformer/mainwnd.c:3899
+msgid "&Help"
+msgstr "帮助(&H)"
+
+#: SystemInformer/mainwnd.c:3647
+#: plugins/ToolStatus/main.c:1261
+#: plugins/ToolStatus/main.c:1410
+msgid "&Hibernate"
+msgstr "休眠(&H)"
+
+#: SystemInformer/mwpgsrv.c:114
+msgid "&Hide driver services"
+msgstr "隐藏驱动服务(&H)"
+
+#: SystemInformer/mwpgproc.c:120
+msgid "&Hide processes from other users"
+msgstr "隐藏其他用户的进程(&H)"
+
+#: SystemInformer/mwpgnet.c:128
+msgid "&Hide waiting connections"
+msgstr "隐藏等待中的连接(&H)"
+
+#: SystemInformer/mainwnd.c:5009
+#: SystemInformer/mainwnd.c:5019
+#: SystemInformer/mwpgproc.c:1022
+#: SystemInformer/mwpgproc.c:1030
+#: SystemInformer/procprp.c:585
+#: SystemInformer/procprp.c:593
+#: SystemInformer/prpgthrd.c:552
+msgid "&High"
+msgstr "高(&H)"
+
+#: SystemInformer/prpgthrd.c:543
+msgid "&Highest"
+msgstr "最高(&H)"
+
+#: SystemInformer/mainwnd.c:5017
+#: SystemInformer/mwpgproc.c:1029
+#: SystemInformer/procprp.c:592
+#: SystemInformer/prpgthrd.c:551
+msgid "&I/O priority"
+msgstr "I/O 优先级(&I)"
+
+#: SystemInformer/mainwnd.c:5013
+#: SystemInformer/mwpgproc.c:1026
+#: SystemInformer/procprp.c:589
+#: SystemInformer/prpgthrd.c:548
+msgid "&Idle"
+msgstr "空闲(&I)"
+
+#: SystemInformer/prpghndl.c:164
+#: plugins/ExtendedTools/objprp.c:1754
+msgid "&Inherit"
+msgstr "继承(&I)"
+
+#: SystemInformer/prpgvdm.c:378
+#: SystemInformer/prpgwmi.c:1911
+#: SystemInformer/thrdstk.c:1619
+#: plugins/DotNetTools/asmpage.c:670
+#: plugins/ExtendedTools/disktab.c:1497
+#: plugins/ExtendedTools/fwtab.c:2126
+#: plugins/ExtendedTools/wswatch.c:690
+#: plugins/WindowExplorer/wnddlg.c:549
+msgid "&Inspect"
+msgstr "检查(&I)"
+
+#: SystemInformer/prpgthrd.c:525
+msgid "&Inspect\bEnter"
+msgstr "检查(&I)\bEnter"
+
+#: SystemInformer/mwpgproc.c:1008
+#: SystemInformer/procprp.c:571
+msgid "&Limited..."
+msgstr "受限(&L)..."
+
+#: SystemInformer/mwpgsrv.c:131
+msgid "&Load order group"
+msgstr "加载顺序组(&L)"
+
+#: SystemInformer/mainwnd.c:3643
+#: plugins/ToolStatus/main.c:1257
+#: plugins/ToolStatus/main.c:1406
+msgid "&Lock"
+msgstr "锁定(&L)"
+
+#: SystemInformer/mainwnd.c:3838
+msgid "&Log\bCtrl+L"
+msgstr "日志(&L)\bCtrl+L"
+
+#: SystemInformer/actions.c:1334
+msgid "&Logoff"
+msgstr "注销(&L)"
+
+#: SystemInformer/mainwnd.c:5021
+#: SystemInformer/mwpgproc.c:1032
+#: SystemInformer/mwpgproc.c:1040
+#: SystemInformer/procprp.c:595
+#: SystemInformer/procprp.c:603
+#: SystemInformer/prpgthrd.c:554
+#: SystemInformer/prpgthrd.c:562
+msgid "&Low"
+msgstr "低(&L)"
+
+#: SystemInformer/prpgthrd.c:547
+msgid "&Lowest"
+msgstr "最低(&L)"
+
+#: SystemInformer/mwpgproc.c:1039
+#: SystemInformer/procprp.c:602
+#: SystemInformer/prpgthrd.c:561
+msgid "&Medium"
+msgstr "中(&M)"
+
+#: SystemInformer/mwpgproc.c:1007
+#: SystemInformer/mwpgproc.c:987
+#: SystemInformer/procprp.c:550
+#: SystemInformer/procprp.c:570
+msgid "&Minimal..."
+msgstr "最小(&M)..."
+
+#: SystemInformer/mwpgproc.c:1044
+#: SystemInformer/procprp.c:607
+msgid "&Miscellaneous"
+msgstr "其他(&M)"
+
+#: SystemInformer/mainwnd.c:4114
+msgid "&Modified services"
+msgstr "已修改的服务(&M)"
+
+#: SystemInformer/mwpgsrv.c:129
+msgid "&None"
+msgstr "无(&N)"
+
+#: SystemInformer/mainwnd.c:5011
+#: SystemInformer/mainwnd.c:5020
+#: SystemInformer/mwpgproc.c:1024
+#: SystemInformer/mwpgproc.c:1031
+#: SystemInformer/mwpgproc.c:1037
+#: SystemInformer/procprp.c:587
+#: SystemInformer/procprp.c:594
+#: SystemInformer/procprp.c:600
+#: SystemInformer/prpgthrd.c:545
+#: SystemInformer/prpgthrd.c:553
+#: SystemInformer/prpgthrd.c:559
+msgid "&Normal"
+msgstr "常规(&N)"
+
+#: SystemInformer/mainwnd.c:3744
+msgid "&Normal (1s)"
+msgstr "正常 (1秒)(&N)"
+
+#: SystemInformer/mwpgproc.c:1009
+#: SystemInformer/mwpgproc.c:988
+#: SystemInformer/procprp.c:551
+#: SystemInformer/procprp.c:572
+msgid "&Normal..."
+msgstr "常规(&N)..."
+
+#: plugins/ExtendedTools/cacheprp.c:3429
+msgid "&One graph per row"
+msgstr "每行一个图表(&O)"
+
+#: SystemInformer/mainwnd.c:3726
+#: SystemInformer/miniinfo.c:1304
+#: plugins/WindowExplorer/wnddlg.c:535
+msgid "&Opacity"
+msgstr "不透明度(&O)"
+
+#: SystemInformer/mainwnd.c:3736
+#: plugins/WindowExplorer/wnddlg.c:545
+msgid "&Opaque"
+msgstr "不透明(&O)"
+
+#: tools/peview/start.c:577
+msgid "&Open"
+msgstr "打开(&O)"
+
+#: plugins/ExtendedTools/objmgr.c:3585
+msgid "&Open file location"
+msgstr "打开文件所在位置(&O)"
+
+#: plugins/ExtendedTools/objmgr.c:3555
+msgid "&Open link\bEnter"
+msgstr "打开链接(&O)\bEnter"
+
+#: SystemInformer/mainwnd.c:3699
+msgid "&Options..."
+msgstr "选项(&O)..."
+
+#: SystemInformer/mainwnd.c:3772
+msgid "&Pagefiles"
+msgstr "页面文件(&P)"
+
+#: SystemInformer/mwpgsrv.c:406
+#: SystemInformer/mwpgsrv.c:477
+#: SystemInformer/srvctl.c:144
+#: SystemInformer/srvctl.c:160
+#: SystemInformer/srvctl.c:171
+#: SystemInformer/srvctl.c:192
+msgid "&Pause"
+msgstr "暂停(&P)"
+
+#: SystemInformer/mainwnd.c:3785
+msgid "&Permissions"
+msgstr "权限(&P)"
+
+#: plugins/ExtendedTools/fwtab.c:2118
+msgid "&Ping"
+msgstr "Ping(&P)"
+
+#: SystemInformer/mwpgproc.c:1020
+#: SystemInformer/procprp.c:583
+#: SystemInformer/prpgthrd.c:541
+msgid "&Priority"
+msgstr "优先级(&P)"
+
+#: SystemInformer/mainwnd.c:5006
+msgid "&Priority class"
+msgstr "优先级类(&P)"
+
+#: SystemInformer/mainwnd.c:3774
+msgid "&Process monitor"
+msgstr "进程监视器(&P)"
+
+#: SystemInformer/mainwnd.c:4353
+msgid "&Processes"
+msgstr "进程(&P)"
+
+#: plugins/ExtendedTools/firmware_cert.c:1071
+#: plugins/ExtendedTools/wbcl.c:2527
+#: plugins/WindowExplorer/wndprp.c:4190
+msgid "&Properties"
+msgstr "属性(&P)"
+
+#: SystemInformer/prpghndl.c:163
+#: plugins/ExtendedTools/objprp.c:1753
+msgid "&Protected"
+msgstr "受保护(&P)"
+
+#: SystemInformer/memrslt.c:632
+msgid "&Read/Write memory"
+msgstr "读写内存(&R)"
+
+#: SystemInformer/prpgmem.c:162
+msgid "&Read/Write memory..."
+msgstr "读写内存(&R)..."
+
+#: SystemInformer/mainwnd.c:5008
+#: SystemInformer/mwpgproc.c:1021
+#: SystemInformer/procprp.c:584
+msgid "&Real time"
+msgstr "实时(&R)"
+
+#: SystemInformer/mainwnd.c:3740
+#: SystemInformer/miniinfo.c:1317
+msgid "&Refresh\bF5"
+msgstr "刷新(&R)\bF5"
+
+#: SystemInformer/thrdstk.c:1616
+#: SystemInformer/thrdstk.c:1777
+msgid "&Registers..."
+msgstr "寄存器(&R)..."
+
+#: SystemInformer/tokprp.c:2825
+#: SystemInformer/tokprp.c:2847
+msgid "&Remove"
+msgstr "移除(&R)"
+
+#: tools/peview/start.c:581
+msgid "&Remove from list"
+msgstr "从列表中移除(&R)"
+
+#: SystemInformer/mainwnd.c:4118
+msgid "&Removed devices"
+msgstr "已移除的设备(&R)"
+
+#: SystemInformer/options.c:3811
+#: SystemInformer/options.c:4200
+#: SystemInformer/options.c:4248
+msgid "&Reset"
+msgstr "重置(&R)"
+
+#: plugins/ExtendedTools/objmgr.c:3507
+msgid "&Reset sort"
+msgstr "重置排序(&R)"
+
+#: SystemInformer/mwpgproc.c:1063
+msgid "&Restore"
+msgstr "还原(&R)"
+
+#: SystemInformer/mwpgproc.c:1056
+#: SystemInformer/procprp.c:619
+msgid "&Run as..."
+msgstr "运行身份(&R)..."
+
+#: SystemInformer/mainwnd.c:3692
+msgid "&Run...\bCtrl+R"
+msgstr "运行(&R)...\bCtrl+R"
+
+#: SystemInformer/prpgmem.c:169
+msgid "&Save..."
+msgstr "保存(&S)..."
+
+#: SystemInformer/mainwnd.c:3697
+msgid "&Save...\bCtrl+S"
+msgstr "保存(&S)...\bCtrl+S"
+
+#: SystemInformer/mainwnd.c:3770
+msgid "&Search thread stacks"
+msgstr "搜索线程堆栈(&S)"
+
+#: plugins/ExtendedTools/objprp.c:1758
+msgid "&Security"
+msgstr "安全(&S)"
+
+#: plugins/ExtendedTools/objmgr.c:3597
+#: plugins/ExtendedTools/objmgr.c:3764
+msgid "&Security\bCtrl+Enter"
+msgstr "安全(&S)\bCtrl+Enter"
+
+#: plugins/ExtendedTools/objprp.c:2237
+msgid "&Security\bEnter"
+msgstr "安全(&S)\bEnter"
+
+#: plugins/NetworkTools/whois.c:1212
+msgid "&Select all"
+msgstr "全选(&S)"
+
+#: SystemInformer/mainwnd.c:4349
+msgid "&Show/Hide System Informer"
+msgstr "显示/隐藏 System Informer(&S)"
+
+#: SystemInformer/mainwnd.c:3646
+#: plugins/ToolStatus/main.c:1260
+#: plugins/ToolStatus/main.c:1409
+msgid "&Sleep"
+msgstr "睡眠(&S)"
+
+#: SystemInformer/mainwnd.c:3746
+msgid "&Slow (5s)"
+msgstr "慢 (5秒)(&S)"
+
+#: SystemInformer/mwpgsrv.c:404
+#: SystemInformer/mwpgsrv.c:475
+#: SystemInformer/srvctl.c:159
+#: SystemInformer/srvctl.c:170
+#: SystemInformer/srvctl.c:191
+msgid "&Start"
+msgstr "启动(&S)"
+
+#: SystemInformer/mainwnd.c:5036
+#: SystemInformer/mwpgproc.c:973
+#: SystemInformer/procprp.c:536
+#: SystemInformer/prpgthrd.c:527
+#: SystemInformer/prpgwmi.c:1905
+msgid "&Suspend"
+msgstr "挂起(&S)"
+
+#: SystemInformer/mwpgsrv.c:132
+msgid "&Svchost group"
+msgstr "Svchost 组(&S)"
+
+#: SystemInformer/main.c:102
+#: SystemInformer/mainwnd.c:3875
+msgid "&System"
+msgstr "系统(&S)"
+
+#: SystemInformer/prpgthrd.c:530
+msgid "&Thaw"
+msgstr "解冻(&T)"
+
+#: SystemInformer/prpgthrd.c:539
+msgid "&Token"
+msgstr "令牌(&T)"
+
+#: SystemInformer/mainwnd.c:3887
+msgid "&Tools"
+msgstr "工具(&T)"
+
+#: plugins/ExtendedTools/fwtab.c:2119
+msgid "&Traceroute"
+msgstr "路由跟踪(&T)"
+
+#: SystemInformer/mainwnd.c:3720
+msgid "&Tray icons"
+msgstr "托盘图标(&T)"
+
+#: plugins/ExtendedTools/cacheprp.c:3430
+msgid "&Two graphs per row"
+msgstr "每行两个图表(&T)"
+
+#: SystemInformer/mwpgsrv.c:130
+msgid "&Type"
+msgstr "类型(&T)"
+
+#: SystemInformer/prpgmod.c:129
+msgid "&Unload\bDel"
+msgstr "卸载(&U)\bDel"
+
+#: SystemInformer/mainwnd.c:3893
+msgid "&Users"
+msgstr "用户(&U)"
+
+#: SystemInformer/mainwnd.c:5022
+#: SystemInformer/mwpgproc.c:1033
+#: SystemInformer/mwpgproc.c:1041
+#: SystemInformer/procprp.c:596
+#: SystemInformer/procprp.c:604
+#: SystemInformer/prpgthrd.c:555
+#: SystemInformer/prpgthrd.c:563
+msgid "&Very low"
+msgstr "很低(&V)"
+
+#: SystemInformer/mainwnd.c:3747
+msgid "&Very slow (10s)"
+msgstr "很慢 (10秒)(&V)"
+
+#: SystemInformer/mainwnd.c:3881
+msgid "&View"
+msgstr "视图(&V)"
+
+#: plugins/ExtendedTools/fwtab.c:2120
+msgid "&Whois"
+msgstr "Whois(&W)"
+
+#: SystemInformer/mwpgproc.c:1061
+msgid "&Window"
+msgstr "窗口(&W)"
+
+#: SystemInformer/mainwnd.c:3771
+msgid "&Zombie processes"
+msgstr "僵尸进程(&Z)"
+
+#: SystemInformer/mainwnd.c:3722
+msgid "<section placeholder>"
+msgstr "<节占位符>"
+
+#: SystemInformer/mdump.c:517
+msgid "A 64-bit dump will be created instead. Do you want to continue?"
+msgstr "将改为创建 64 位转储。是否继续？"
+
+#: SystemInformer/memsrcht.c:1828
+#: tools/peview/strings.c:1165
+msgid "ANSI"
+msgstr "ANSI"
+
+#: plugins/OnlineChecks/OnlineChecks.rc:71
+#: plugins/OnlineChecks/OnlineChecks.rc:76
+msgid "API key:"
+msgstr "API 密钥："
+
+#: SystemInformer/modlist.c:103
+#: SystemInformer/proctree.c:166
+msgid "ASLR"
+msgstr "ASLR"
+
+#: plugins/AgentTools/options.c:380
+#: plugins/AgentTools/options.c:618
+msgid "Access"
+msgstr "访问"
+
+#: plugins/ExtendedTools/fwtab.c:330
+msgid "Action"
+msgstr "操作"
+
+#: SystemInformer/mwpgproc.c:1045
+#: SystemInformer/procprp.c:608
+msgid "Activity moderation"
+msgstr "活动节制"
+
+#: plugins/OnlineChecks/OnlineChecks.rc:83
+#: plugins/WindowExplorer/wndprp.c:2806
+msgid "Add"
+msgstr "添加"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:63
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:80
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:97
+msgid "Add/Update"
+msgstr "添加/更新"
+
+#: SystemInformer/memsrcht.c:1290
+#: plugins/DotNetTools/asmpage.c:1115
+msgid "Address"
+msgstr "地址"
+
+#: SystemInformer/SystemInformer.rc:881
+#: SystemInformer/options.c:480
+msgid "Advanced"
+msgstr "高级"
+
+#: plugins/AgentTools/main.c:181
+msgid "Agent Tools"
+msgstr "智能体工具"
+
+#: plugins/AgentTools/main.c:188
+msgid "Agent Tools - Agents"
+msgstr "智能体工具 - 智能体"
+
+#: plugins/ExtendedTools/waitchain.c:941
+msgid "Alertable"
+msgstr "可警报"
+
+#: tools/peview/secprp.c:205
+msgid "Algorithm"
+msgstr "算法"
+
+#: plugins/ExtendedTools/pooltree.c:973
+msgid "Allocations (delta)"
+msgstr "分配（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:961
+msgid "Allocations (total)"
+msgstr "分配（总计）"
+
+#: SystemInformer/options.c:1628
+msgid "Allow only one instance"
+msgstr "仅允许一个实例"
+
+#: plugins/AgentTools/AgentTools.rc:62
+msgid "Allow sandboxed clients (AppContainer or low integrity)"
+msgstr "允许沙箱客户端（AppContainer 或低完整性）"
+
+#: plugins/ToolStatus/toolbar.c:1131
+#: plugins/WindowExplorer/wnddlg.c:533
+msgid "Always on top"
+msgstr "总在最前"
+
+#: SystemInformer/prpgthrd.c:532
+msgid "Analy&ze"
+msgstr "分析(&Z)"
+
+#: SystemInformer/proctree.c:206
+msgid "App ID"
+msgstr "应用 ID"
+
+#: SystemInformer/SystemInformer.rc:757
+msgid "Application font:"
+msgstr "应用字体："
+
+#: SystemInformer/SystemInformer.rc:1685
+msgid "Apply"
+msgstr "应用"
+
+#: SystemInformer/modlist.c:120
+#: SystemInformer/proctree.c:225
+#: SystemInformer/thrdstk.c:1121
+#: SystemInformer/thrdstks.c:1587
+msgid "Architecture"
+msgstr "架构"
+
+#: phlib/util.c:1631
+msgid "Are you sure you want to %s?"
+msgstr "确定要%s吗？"
+
+#: plugins/AgentTools/AgentTools.rc:60
+msgid "Ask before allowing an agent to connect"
+msgstr "允许智能体连接前询问"
+
+#: SystemInformer/informerwnd.c:3056
+msgid "Attached PID"
+msgstr "附加 PID"
+
+#: SystemInformer/informerwnd.c:3055
+msgid "Attached process"
+msgstr "附加进程"
+
+#: SystemInformer/informerwnd.c:3057
+msgid "Attached start key"
+msgstr "附加启动键"
+
+#: SystemInformer/hndllist.c:95
+#: SystemInformer/tokprp.c:3810
+msgid "Attributes"
+msgstr "属性"
+
+#: SystemInformer/usrlist.c:1103
+msgid "Authentication package"
+msgstr "身份验证包"
+
+#: SystemInformer/plugman.c:552
+msgid "Author"
+msgstr "作者"
+
+#: plugins/AgentTools/options.c:381
+#: plugins/AgentTools/options.c:619
+msgid "Authorization"
+msgstr "授权"
+
+#: plugins/ToolStatus/ToolStatus.rc:59
+msgid "Auto-hide main menu (Alt or F10 key toggle)"
+msgstr "自动隐藏主菜单（按 Alt 或 F10 切换）"
+
+#: SystemInformer/SystemInformer.rc:753
+msgid "Automatic"
+msgstr "自动"
+
+#: plugins/OnlineChecks/OnlineChecks.rc:68
+#: plugins/OnlineChecks/OnlineChecks.rc:74
+msgid "Automatic scanning"
+msgstr "自动扫描"
+
+#: plugins/OnlineChecks/OnlineChecks.rc:69
+msgid "Automatic submission"
+msgstr "自动提交"
+
+#: SystemInformer/memlist.c:71
+#: SystemInformer/memsrcht.c:1289
+#: SystemInformer/modlist.c:92
+#: plugins/DotNetTools/asmpage.c:1119
+msgid "Base address"
+msgstr "基址"
+
+#: SystemInformer/proctree.c:148
+#: SystemInformer/thrdlist.c:110
+msgid "Base priority"
+msgstr "基础优先级"
+
+#: SystemInformer/thrdlist.c:147
+msgid "Base priority (actual)"
+msgstr "基础优先级（实际）"
+
+#: SystemInformer/srvlist.c:152
+msgid "Binary path"
+msgstr "二进制文件路径"
+
+#: SystemInformer/proctree.c:168
+msgid "Bits"
+msgstr "位数"
+
+#: plugins/ExtendedTools/wbcl.c:2253
+msgid "Boot log entry"
+msgstr "启动日志条目"
+
+#: SystemInformer/mwpgproc.c:1062
+msgid "Bring to &front"
+msgstr "置于顶层(&F)"
+
+#: plugins/WindowExplorer/wnddlg.c:523
+msgid "Bring to front"
+msgstr "置于顶层"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:110
+msgid "Browse..."
+msgstr "浏览..."
+
+#: plugins/ExtendedTools/pooltree.c:976
+msgid "Bytes (delta)"
+msgstr "字节（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:964
+msgid "Bytes (total)"
+msgstr "字节（总计）"
+
+#: SystemInformer/mwpgnet.c:318
+msgid "C&lose"
+msgstr "关闭(&L)"
+
+#: SystemInformer/findobj.c:1431
+#: SystemInformer/prpghndl.c:162
+#: plugins/ExtendedTools/objprp.c:1752
+msgid "C&lose\bDel"
+msgstr "关闭(&L)\bDel"
+
+#: SystemInformer/mwpgsrv.c:405
+#: SystemInformer/mwpgsrv.c:476
+#: SystemInformer/srvctl.c:152
+msgid "C&ontinue"
+msgstr "继续(&O)"
+
+#: SystemInformer/modlist.c:112
+#: SystemInformer/proctree.c:219
+msgid "CET"
+msgstr "CET"
+
+#: SystemInformer/modlist.c:105
+#: SystemInformer/proctree.c:208
+msgid "CF Guard"
+msgstr "CF Guard"
+
+#: SystemInformer/prpgmem.c:944
+msgid "CFG bitmap..."
+msgstr "CFG 位图..."
+
+#: tools/peview/expprp.c:1144
+msgid "CFG export suppression"
+msgstr "CFG 导出抑制"
+
+#: SystemInformer/thrdstk.c:1127
+msgid "CFG target"
+msgstr "CFG 目标"
+
+#: SystemInformer/mainwnd.c:3790
+msgid "COM Access Permissions"
+msgstr "COM 访问权限"
+
+#: SystemInformer/mainwnd.c:3791
+msgid "COM Access Restrictions"
+msgstr "COM 访问限制"
+
+#: SystemInformer/mainwnd.c:3792
+msgid "COM Launch Permissions"
+msgstr "COM 启动权限"
+
+#: SystemInformer/mainwnd.c:3793
+msgid "COM Launch Restrictions"
+msgstr "COM 启动限制"
+
+#: SystemInformer/thrdlist.c:126
+msgid "COM apartment"
+msgstr "COM 单元"
+
+#: SystemInformer/thrdlist.c:127
+msgid "COM flags"
+msgstr "COM 标志"
+
+#: SystemInformer/proctree.c:126
+#: SystemInformer/thrdlist.c:98
+msgid "CPU"
+msgstr "CPU"
+
+#: SystemInformer/proctree.c:230
+msgid "CPU (average)"
+msgstr "CPU（平均）"
+
+#: SystemInformer/proctree.c:231
+#: SystemInformer/thrdlist.c:131
+msgid "CPU (kernel)"
+msgstr "CPU（内核）"
+
+#: SystemInformer/proctree.c:218
+#: SystemInformer/thrdlist.c:120
+msgid "CPU (relative)"
+msgstr "CPU（相对）"
+
+#: SystemInformer/proctree.c:232
+#: SystemInformer/thrdlist.c:130
+msgid "CPU (user)"
+msgstr "CPU（用户）"
+
+#: SystemInformer/proctree.c:174
+#: SystemInformer/thrdlist.c:132
+msgid "CPU history"
+msgstr "CPU 历史"
+
+#: plugins/AgentTools/options.c:1357
+msgid "Calls"
+msgstr "调用"
+
+#: SystemInformer/tokprp.c:4005
+msgid "Capabilities"
+msgstr "功能"
+
+#: SystemInformer/informerwnd.c:3058
+msgid "Category"
+msgstr "类别"
+
+#: plugins/NetworkTools/NetworkTools.rc:74
+#: plugins/NetworkTools/NetworkTools.rc:78
+#: plugins/OnlineChecks/OnlineChecks.rc:70
+#: plugins/OnlineChecks/OnlineChecks.rc:75
+msgid "Change"
+msgstr "更改"
+
+#: SystemInformer/prpgmem.c:163
+msgid "Change &protection..."
+msgstr "更改保护(&P)..."
+
+#: plugins/ExtendedTools/ExtendedTools.rc:151
+msgid "Changes to settings will require a restart of System Informer."
+msgstr "更改设置后需要重启 System Informer。"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:111
+msgid "Changes will require a restart of System Informer."
+msgstr "更改后需要重启 System Informer。"
+
+#: tools/peview/pesectionprp.c:1315
+msgid "Characteristics"
+msgstr "特征"
+
+#: plugins/Updater/Updater.rc:58
+msgid "Check for updates automatically"
+msgstr "自动检查更新"
+
+#: SystemInformer/options.c:1653
+msgid "Check images for coherency"
+msgstr "检查映像一致性"
+
+#: SystemInformer/options.c:1654
+msgid "Check images for digital signatures"
+msgstr "检查映像的数字签名"
+
+#: SystemInformer/options.c:1655
+msgid "Check services for digital signatures"
+msgstr "检查服务的数字签名"
+
+#: SystemInformer/appsup.c:1879
+#: tools/peview/misc.c:460
+msgid "Choose columns..."
+msgstr "选择列..."
+
+#: plugins/WindowExplorer/wndtree.c:130
+msgid "Class"
+msgstr "类"
+
+#: SystemInformer/SystemInformer.rc:1686
+msgid "Cleanup"
+msgstr "清理"
+
+#: tools/peview/start.c:582
+msgid "Clear &list"
+msgstr "清空列表(&L)"
+
+#: plugins/AgentTools/options.c:1354
+msgid "Client"
+msgstr "客户端"
+
+#: plugins/AgentTools/AgentTools.rc:78
+msgid "Client configuration"
+msgstr "客户端配置"
+
+#: SystemInformer/SystemInformer.rc:1681
+#: plugins/WindowExplorer/wnddlg.c:527
+msgid "Close"
+msgstr "关闭"
+
+#: SystemInformer/proctree.c:222
+msgid "Code page"
+msgstr "代码页"
+
+#: SystemInformer/thrdstks.c:1374
+msgid "Collapse all"
+msgstr "全部折叠"
+
+#: plugins/UserNotes/UserNotes.rc:56
+msgid "Collapse services on start"
+msgstr "启动时折叠服务"
+
+#: SystemInformer/proctree.c:136
+msgid "Command line"
+msgstr "命令行"
+
+#: SystemInformer/main.c:1936
+msgid "Command line options:"
+msgstr "命令行选项："
+
+#: SystemInformer/memlist.c:82
+msgid "Committed"
+msgstr "已提交"
+
+#: SystemInformer/modlist.c:96
+#: SystemInformer/proctree.c:133
+msgid "Company name"
+msgstr "公司名称"
+
+#: plugins/ExtendedTools/fwtab.c:355
+msgid "Compartment ID"
+msgstr "隔离舱 ID"
+
+#: plugins/ToolStatus/toolbar.c:1133
+msgid "Computer"
+msgstr "计算机"
+
+#: plugins/ExtendedServices/svcpnp.c:280
+#: plugins/HardwareDevices/devicetree.c:853
+#: plugins/HardwareDevices/main.c:699
+msgid "Config"
+msgstr "配置"
+
+#: plugins/AgentTools/options.c:1356
+#: plugins/HardwareDevices/netgraph.c:114
+msgid "Connected"
+msgstr "已连接"
+
+#: plugins/AgentTools/AgentTools.rc:74
+msgid "Connected agents"
+msgstr "已连接的智能体"
+
+#: SystemInformer/thrdlist.c:143
+msgid "Container ID"
+msgstr "容器 ID"
+
+#: SystemInformer/memrslt.c:457
+msgid "Contains (case-insensitive)..."
+msgstr "包含（不区分大小写）..."
+
+#: SystemInformer/memrslt.c:456
+msgid "Contains..."
+msgstr "包含..."
+
+#: plugins/ExtendedTools/waitchain.c:938
+msgid "Context Switches"
+msgstr "上下文切换"
+
+#: SystemInformer/proctree.c:179
+#: SystemInformer/thrdlist.c:107
+msgid "Context switches"
+msgstr "上下文切换"
+
+#: SystemInformer/proctree.c:180
+#: SystemInformer/thrdlist.c:108
+msgid "Context switches delta"
+msgstr "上下文切换增量"
+
+#: SystemInformer/thrdstk.c:1117
+#: SystemInformer/thrdstks.c:1595
+msgid "Control address"
+msgstr "控制地址"
+
+#: plugins/OnlineChecks/exclude.c:304
+msgid "Convert it to a regular expression? Backslashes will be escaped and wildcards expanded."
+msgstr "要将其转换为正则表达式吗？反斜杠会被转义，通配符会被展开。"
+
+#: SystemInformer/memrslt.c:634
+#: SystemInformer/memsrcht.c:1758
+#: SystemInformer/thrdstk.c:1624
+#: SystemInformer/thrdstks.c:1384
+#: SystemInformer/tokprp.c:4043
+#: SystemInformer/tokprp.c:4631
+#: SystemInformer/tokprp.c:4807
+#: SystemInformer/tokprp.c:7004
+#: SystemInformer/usrlist.c:1014
+#: phlib/controls/searchbox.c:1295
+#: plugins/AgentTools/AgentTools.rc:82
+#: plugins/HardwareDevices/devicetree.c:858
+#: plugins/NetworkTools/tracert.c:1030
+#: tools/peview/expprp.c:599
+#: tools/peview/impprp.c:568
+#: tools/peview/layout.c:1387
+#: tools/peview/pdbprp.c:1146
+#: tools/peview/pedirprp.c:530
+#: tools/peview/pedynrelocprp.c:1631
+#: tools/peview/pesectionprp.c:653
+#: tools/peview/resprp.c:624
+#: tools/peview/secprp.c:1715
+#: tools/peview/strings.c:1110
+msgid "Copy"
+msgstr "复制"
+
+#: SystemInformer/heapinfo.c:1677
+#: SystemInformer/heapinfo.c:900
+#: plugins/WindowExplorer/wnddlg.c:563
+msgid "Copy\bCtrl+C"
+msgstr "复制\bCtrl+C"
+
+#: plugins/ExtendedTools/objmgr.c:3600
+#: plugins/ExtendedTools/objmgr.c:3767
+msgid "Copy &Full Name\bCtrl+Alt+C"
+msgstr "复制完整名称(&F)\bCtrl+Alt+C"
+
+#: tools/peview/start.c:579
+msgid "Copy &path"
+msgstr "复制路径(&P)"
+
+#: plugins/ExtendedTools/objmgr.c:3599
+#: plugins/ExtendedTools/objmgr.c:3766
+msgid "Copy Object &Address\bCtrl+Shift+C"
+msgstr "复制对象地址(&A)\bCtrl+Shift+C"
+
+#: SystemInformer/thrdstk.c:1622
+msgid "Copy source &link"
+msgstr "复制源链接(&L)"
+
+#: plugins/ExtendedTools/fwtab.c:346
+#: plugins/NetworkTools/tracetree.c:605
+msgid "Country"
+msgstr "国家/地区"
+
+#: SystemInformer/mwpgproc.c:1006
+#: SystemInformer/procprp.c:569
+msgid "Create dump fi&le"
+msgstr "创建转储文件(&L)"
+
+#: SystemInformer/mwpgproc.c:986
+#: SystemInformer/procprp.c:549
+msgid "Create live kernel dump fi&le"
+msgstr "创建实时内核转储文件(&L)"
+
+#: SystemInformer/thrdlist.c:105
+msgid "Created"
+msgstr "创建时间"
+
+#: SystemInformer/mdump.c:648
+msgid "Creating the dump file..."
+msgstr "正在创建转储文件..."
+
+#: SystemInformer/proctree.c:216
+#: SystemInformer/prpgthrd.c:535
+#: SystemInformer/thrdlist.c:118
+msgid "Critical"
+msgstr "关键"
+
+#: plugins/ExtendedTools/pooltree.c:975
+msgid "Current (delta)"
+msgstr "当前（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:963
+msgid "Current (total)"
+msgstr "当前（总计）"
+
+#: SystemInformer/mainwnd.c:3786
+msgid "Current Power Scheme"
+msgstr "当前电源方案"
+
+#: SystemInformer/mainwnd.c:3794
+msgid "Current Window Desktop"
+msgstr "当前窗口桌面"
+
+#: SystemInformer/mainwnd.c:3795
+msgid "Current Window Station"
+msgstr "当前窗口站"
+
+#: plugins/UserNotes/UserNotes.rc:59
+msgid "Current database configuration values:"
+msgstr "当前数据库设置："
+
+#: SystemInformer/proctree.c:241
+msgid "Current directory"
+msgstr "当前目录"
+
+#: SystemInformer/tokprp.c:2555
+msgid "Custom..."
+msgstr "自定义..."
+
+#: plugins/ToolStatus/main.c:227
+#: plugins/ToolStatus/statusbar.c:211
+msgid "Customize..."
+msgstr "自定义..."
+
+#: phlib/controls/searchbox.c:1294
+msgid "Cut"
+msgstr "剪切"
+
+#: SystemInformer/proctree.c:172
+#: SystemInformer/thrdlist.c:113
+msgid "Cycles"
+msgstr "周期"
+
+#: SystemInformer/proctree.c:173
+#: SystemInformer/thrdlist.c:99
+msgid "Cycles delta"
+msgstr "周期增量"
+
+#: SystemInformer/proctree.c:177
+msgid "DEP"
+msgstr "DEP"
+
+#: tools/peview/impprp.c:1087
+msgid "DLL"
+msgstr "DLL"
+
+#: SystemInformer/usrlist.c:1104
+msgid "DNS domain name"
+msgstr "DNS 域名"
+
+#: plugins/WindowExplorer/wnddlg.c:550
+msgid "DPI"
+msgstr "DPI"
+
+#: SystemInformer/proctree.c:207
+msgid "DPI awareness"
+msgstr "DPI 感知"
+
+#: SystemInformer/mwpgproc.c:1016
+#: SystemInformer/procprp.c:579
+msgid "De&bug"
+msgstr "调试(&B)"
+
+#: SystemInformer/mainwnd.c:3840
+msgid "Debu&g console"
+msgstr "调试控制台(&G)"
+
+#: SystemInformer/options.c:3454
+msgid "Default"
+msgstr "默认"
+
+#: plugins/WindowExplorer/wnddlg.c:1371
+#: plugins/WindowExplorer/wnddlg.c:2466
+msgid "Default IME highlight color..."
+msgstr "默认 IME 突出显示颜色..."
+
+#: plugins/AgentTools/AgentTools.rc:66
+msgid "Delegate to client uses the client's prompt. Not required never asks."
+msgstr "“交给客户端”由客户端显示提示，“无需确认”始终不询问。"
+
+#: SystemInformer/SystemInformer.rc:1021
+#: SystemInformer/prpgenv.c:1016
+#: phlib/controls/searchbox.c:1297
+#: plugins/WindowExplorer/wndprp.c:2813
+#: tools/peview/attributes.c:202
+msgid "Delete"
+msgstr "删除"
+
+#: SystemInformer/modlist.c:94
+#: SystemInformer/options.c:3455
+#: SystemInformer/proctree.c:130
+#: SystemInformer/srvlist.c:155
+#: plugins/ExtendedTools/fwtab.c:333
+#: plugins/ExtendedTools/pooltree.c:952
+msgid "Description"
+msgstr "描述"
+
+#: SystemInformer/proctree.c:215
+msgid "Desktop"
+msgstr "桌面"
+
+#: SystemInformer/heapinfo.c:898
+#: plugins/WindowExplorer/wnddlg.c:528
+msgid "Destroy"
+msgstr "销毁"
+
+#: SystemInformer/informerwnd.c:3062
+msgid "Details"
+msgstr "详细信息"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:87
+#: plugins/HardwareDevices/devicetree.c:1575
+#: plugins/HardwareDevices/devicetree.c:60
+msgid "Devices"
+msgstr "设备"
+
+#: plugins/ExtendedTools/fwtab.c:331
+msgid "Direction"
+msgstr "方向"
+
+#: SystemInformer/plugman.c:720
+#: plugins/ExtendedServices/svcpnp.c:272
+#: plugins/HardwareDevices/deviceprops.c:381
+#: plugins/HardwareDevices/devicetree.c:845
+#: plugins/HardwareDevices/main.c:688
+msgid "Disable"
+msgstr "禁用"
+
+#: SystemInformer/SystemInformer.rc:777
+msgid "Disable all"
+msgstr "全部禁用"
+
+#: SystemInformer/syssccpu.c:1146
+msgid "Disabled"
+msgstr "已禁用"
+
+#: SystemInformer/syssccpu.c:1143
+msgid "Disabled / Hyper-V"
+msgstr "已禁用 / Hyper-V"
+
+#: plugins/AgentTools/AgentTools.rc:77
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: plugins/HardwareDevices/netgraph.c:133
+msgid "Disconnected"
+msgstr "已断开"
+
+#: plugins/ExtendedTools/disktab.c:22
+msgid "Disk"
+msgstr "磁盘"
+
+#: plugins/HardwareDevices/main.c:94
+msgid "Disk Devices"
+msgstr "磁盘设备"
+
+#: plugins/HardwareDevices/HardwareDevices.rc:93
+msgid "Disk Drives"
+msgstr "磁盘驱动器"
+
+#: SystemInformer/srvlist.c:147
+msgid "Display name"
+msgstr "显示名称"
+
+#: tools/peview/resprp.c:621
+msgid "Display resource..."
+msgstr "显示资源..."
+
+#: SystemInformer/options.c:616
+#: tools/peview/options.c:323
+msgid "Do you want to clean up unused settings?"
+msgstr "要清理未使用的设置吗？"
+
+#: tools/peview/options.c:302
+msgid "Do you want to reset all settings and restart PE Viewer?"
+msgstr "要重置所有设置并重启 PE Viewer 吗？"
+
+#: SystemInformer/options.c:582
+msgid "Do you want to reset all settings and restart System Informer?"
+msgstr "要重置所有设置并重启 System Informer 吗？"
+
+#: tools/peview/options.c:194
+msgid "Do you want to restart PE Viewer now?"
+msgstr "要立即重启 PE Viewer 吗？"
+
+#: SystemInformer/options.c:1720
+#: SystemInformer/options.c:1758
+msgid "Do you want to restart System Informer now?"
+msgstr "要立即重启 System Informer 吗？"
+
+#: phlib/util.c:1238
+msgid "Don't show this message again"
+msgstr "不再显示此消息"
+
+#: SystemInformer/SystemInformer.rc:775
+msgid "Double-click an item to change it."
+msgstr "双击项目进行更改。"
+
+#: plugins/NetworkTools/NetworkTools.rc:79
+msgid "Download update"
+msgstr "下载更新"
+
+#: plugins/ExtendedTools/pooltree.c:951
+msgid "Driver"
+msgstr "驱动程序"
+
+#: SystemInformer/SystemInformer.rc:1019
+msgid "Duplicate"
+msgstr "复制"
+
+#: SystemInformer/SystemInformer.rc:1018
+msgid "Duplicate to customize"
+msgstr "复制后自定义"
+
+#: SystemInformer/informerwnd.c:3050
+msgid "Duration"
+msgstr "持续时间"
+
+#: SystemInformer/mainwnd.c:3702
+#: SystemInformer/mainwnd.c:4356
+msgid "E&xit"
+msgstr "退出(&X)"
+
+#: SystemInformer/prpgenv.c:1014
+#: plugins/WindowExplorer/wndprp.c:2811
+msgid "Edit"
+msgstr "编辑"
+
+#: SystemInformer/mwpgproc.c:1048
+#: SystemInformer/procprp.c:611
+msgid "Efficiency mode"
+msgstr "效率模式"
+
+#: SystemInformer/proctree.c:169
+msgid "Elevation"
+msgstr "提升"
+
+#: SystemInformer/memlists.c:672
+msgid "Empty &all"
+msgstr "全部清空(&A)"
+
+#: SystemInformer/memlists.c:664
+msgid "Empty &compression cache"
+msgstr "清空压缩缓存(&C)"
+
+#: SystemInformer/memlists.c:669
+msgid "Empty &modified file cache"
+msgstr "清空已修改文件缓存(&M)"
+
+#: SystemInformer/memlists.c:668
+msgid "Empty &modified page list"
+msgstr "清空已修改页列表(&M)"
+
+#: SystemInformer/memlists.c:671
+msgid "Empty &priority 0 standby list"
+msgstr "清空优先级 0 待机列表(&P)"
+
+#: SystemInformer/memlists.c:666
+msgid "Empty &registry cache"
+msgstr "清空注册表缓存(&R)"
+
+#: SystemInformer/memlists.c:670
+msgid "Empty &standby list"
+msgstr "清空待机列表(&S)"
+
+#: SystemInformer/memlists.c:667
+msgid "Empty &working sets"
+msgstr "清空工作集(&W)"
+
+#: SystemInformer/memlists.c:665
+msgid "Empty system &file cache"
+msgstr "清空系统文件缓存(&F)"
+
+#: plugins/ExtendedServices/svcpnp.c:271
+#: plugins/HardwareDevices/deviceprops.c:380
+#: plugins/HardwareDevices/devicetree.c:844
+#: plugins/HardwareDevices/main.c:687
+msgid "Enable"
+msgstr "启用"
+
+#: SystemInformer/options.c:1638
+msgid "Enable AVX extensions (experimental)"
+msgstr "启用 AVX 扩展（实验性）"
+
+#: plugins/ExtendedTools/ExtendedTools.rc:154
+msgid "Enable Disk and Network graphs"
+msgstr "启用磁盘和网络图表"
+
+#: plugins/ExtendedTools/ExtendedTools.rc:152
+msgid "Enable Disk and Network monitoring"
+msgstr "启用磁盘和网络监控"
+
+#: plugins/ExtendedTools/ExtendedTools.rc:160
+msgid "Enable FPS monitoring"
+msgstr "启用帧率监控"
+
+#: plugins/ExtendedTools/ExtendedTools.rc:156
+msgid "Enable GPU monitoring"
+msgstr "启用 GPU 监控"
+
+#: plugins/ExtendedTools/ExtendedTools.rc:157
+msgid "Enable NPU monitoring"
+msgstr "启用 NPU 监控"
+
+#: SystemInformer/SystemInformer.rc:776
+msgid "Enable all"
+msgstr "全部启用"
+
+#: plugins/ToolStatus/ToolStatus.rc:62
+msgid "Enable auto focus to search box"
+msgstr "自动聚焦搜索框"
+
+#: SystemInformer/options.c:1639
+msgid "Enable column header totals (experimental)"
+msgstr "在列标题中显示合计（实验性）"
+
+#: SystemInformer/options.c:1640
+msgid "Enable cycle-based CPU usage"
+msgstr "按 CPU 周期计算使用率"
+
+#: plugins/NetworkTools/NetworkTools.rc:69
+msgid "Enable extended TCP statistics"
+msgstr "启用扩展 TCP 统计"
+
+#: SystemInformer/options.c:1642
+msgid "Enable fixed graph scaling (experimental)"
+msgstr "启用固定图表刻度（实验性）"
+
+#: plugins/WindowExplorer/wnddlg.c:1373
+#: plugins/WindowExplorer/wnddlg.c:2468
+msgid "Enable icons"
+msgstr "启用图标"
+
+#: SystemInformer/mainwnd.c:4241
+msgid "Enable initialization delay"
+msgstr "启用初始化延迟"
+
+#: SystemInformer/options.c:1634
+msgid "Enable kernel-mode driver"
+msgstr "启用内核模式驱动程序"
+
+#: plugins/ToolStatus/ToolStatus.rc:67
+msgid "Enable large toolbar icons"
+msgstr "使用大工具栏图标"
+
+#: SystemInformer/options.c:1641
+msgid "Enable low-latency mode (experimental)"
+msgstr "启用低延迟模式（实验性）"
+
+#: SystemInformer/options.c:1635
+msgid "Enable monospace fonts"
+msgstr "启用等宽字体"
+
+#: SystemInformer/options.c:1644
+msgid "Enable new memory strings dialog"
+msgstr "启用新版内存字符串对话框"
+
+#: plugins/ExtendedTools/ExtendedTools.rc:161
+msgid "Enable per-process GPU adapter statistics"
+msgstr "按进程统计 GPU 适配器使用情况"
+
+#: SystemInformer/mainwnd.c:4242
+msgid "Enable persistent layout"
+msgstr "启用持久布局"
+
+#: SystemInformer/options.c:1636
+msgid "Enable plugins"
+msgstr "启用插件"
+
+#: SystemInformer/options.c:1660
+msgid "Enable process monitor (experimental)"
+msgstr "启用进程监控（实验性）"
+
+#: plugins/OnlineChecks/OnlineChecks.rc:64
+msgid "Enable scanning"
+msgstr "启用扫描"
+
+#: SystemInformer/mainwnd.c:4244
+msgid "Enable single click icons"
+msgstr "启用单击图标"
+
+#: SystemInformer/options.c:1647
+msgid "Enable start as admin (experimental)"
+msgstr "以管理员身份启动（实验性）"
+
+#: plugins/ToolStatus/ToolStatus.rc:56
+msgid "Enable status bar"
+msgstr "启用状态栏"
+
+#: SystemInformer/options.c:1648
+msgid "Enable streamer mode (disable window capture) (experimental)"
+msgstr "启用直播模式（阻止窗口捕获，实验性）"
+
+#: SystemInformer/options.c:1646
+msgid "Enable theme support (experimental)"
+msgstr "启用主题支持（实验性）"
+
+#: plugins/ToolStatus/ToolStatus.rc:55
+msgid "Enable toolbar"
+msgstr "启用工具栏"
+
+#: plugins/ToolStatus/ToolStatus.rc:61
+msgid "Enable toolbar menu bar"
+msgstr "启用工具栏菜单"
+
+#: SystemInformer/mainwnd.c:4243
+msgid "Enable transparent icons"
+msgstr "启用透明图标"
+
+#: SystemInformer/options.c:1643
+msgid "Enable tray information window"
+msgstr "启用托盘信息窗口"
+
+#: SystemInformer/options.c:1637
+msgid "Enable undecorated symbols"
+msgstr "还原修饰过的符号名称"
+
+#: SystemInformer/options.c:1633
+msgid "Enable warnings"
+msgstr "启用警告"
+
+#: SystemInformer/syssccpu.c:1140
+#: plugins/WindowExplorer/wnddlg.c:532
+msgid "Enabled"
+msgstr "已启用"
+
+#: SystemInformer/modlist.c:118
+msgid "Enclave base address"
+msgstr "Enclave 基址"
+
+#: SystemInformer/modlist.c:119
+msgid "Enclave size"
+msgstr "Enclave 大小"
+
+#: SystemInformer/modlist.c:117
+msgid "Enclave type"
+msgstr "Enclave 类型"
+
+#: tools/peview/pedirprp.c:1142
+#: tools/peview/pesectionprp.c:1317
+#: tools/peview/resprp.c:1176
+msgid "Entropy"
+msgstr "熵"
+
+#: SystemInformer/modlist.c:110
+msgid "Entry point"
+msgstr "入口点"
+
+#: plugins/WindowExplorer/wnddlg.c:1366
+#: plugins/WindowExplorer/wnddlg.c:2461
+msgid "Enumerate message-only windows"
+msgstr "枚举仅消息窗口"
+
+#: plugins/WindowExplorer/wnddlg.c:1367
+#: plugins/WindowExplorer/wnddlg.c:2462
+msgid "Enumerate non-visible windows"
+msgstr "枚举不可见窗口"
+
+#: plugins/WindowExplorer/wnddlg.c:1379
+#: plugins/WindowExplorer/wnddlg.c:2472
+msgid "Enumerate windows"
+msgstr "枚举窗口"
+
+#: plugins/WindowExplorer/wnddlg.c:1381
+#: plugins/WindowExplorer/wnddlg.c:2474
+msgid "Enumerate windows by owner"
+msgstr "按所有者枚举窗口"
+
+#: plugins/WindowExplorer/wnddlg.c:1380
+#: plugins/WindowExplorer/wnddlg.c:2473
+msgid "Enumerate windows by z-order"
+msgstr "按 Z 序枚举窗口"
+
+#: SystemInformer/srvlist.c:153
+msgid "Error control"
+msgstr "错误控制"
+
+#: SystemInformer/proctree.c:221
+msgid "Error mode"
+msgstr "错误模式"
+
+#: SystemInformer/informerwnd.c:3059
+msgid "Event"
+msgstr "事件"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:99
+msgid "Examples:\nUSB*\n*Keyboard*"
+msgstr "示例：\nUSB*\n*Keyboard*"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:82
+msgid "Examples:\nWdi*\nseclogon"
+msgstr "示例：\nWdi*\nseclogon"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:65
+msgid "Examples:\nnote*.exe\nC:\\Windows\\system32\\cmd.exe\nC:\\Windows\\*"
+msgstr "示例：\nnote*.exe\nC:\\Windows\\system32\\cmd.exe\nC:\\Windows\\*"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:62
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:79
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:96
+msgid "Exclude"
+msgstr "排除"
+
+#: SystemInformer/mwpgproc.c:1049
+#: SystemInformer/procprp.c:612
+msgid "Execution required"
+msgstr "要求执行"
+
+#: SystemInformer/srvlist.c:161
+msgid "Exit code"
+msgstr "退出代码"
+
+#: SystemInformer/thrdstks.c:1373
+msgid "Expand all"
+msgstr "全部展开"
+
+#: SystemInformer/memsrcht.c:1830
+#: tools/peview/strings.c:1168
+msgid "Extended character set"
+msgstr "扩展字符集"
+
+#: plugins/ExtendedTools/main.c:157
+msgid "ExtendedTools"
+msgstr "扩展工具"
+
+#: plugins/ExtendedTools/fwtab.c:358
+msgid "FQBN name"
+msgstr "FQBN 名称"
+
+#: SystemInformer/usrlist.c:1113
+msgid "Failed logon attempts since"
+msgstr "登录失败次数自"
+
+#: plugins/ExtendedServices/svcpnp.c:43
+#: plugins/ExtendedServices/svcpnp.c:54
+#: plugins/HardwareDevices/main.c:282
+#: plugins/HardwareDevices/main.c:293
+msgid "Failed to change the device state."
+msgstr "更改设备状态失败。"
+
+#: SystemInformer/informerwnd.c:4101
+msgid "Failed to get process start key."
+msgstr "获取进程启动键失败。"
+
+#: plugins/ExtendedTools/tpm_editor.c:111
+msgid "Failed to read TPM"
+msgstr "读取 TPM 失败"
+
+#: plugins/ExtendedServices/svcpnp.c:102
+#: plugins/ExtendedServices/svcpnp.c:77
+#: plugins/ExtendedServices/svcpnp.c:91
+#: plugins/HardwareDevices/main.c:316
+#: plugins/HardwareDevices/main.c:330
+#: plugins/HardwareDevices/main.c:341
+msgid "Failed to restart the device."
+msgstr "重启设备失败。"
+
+#: plugins/ExtendedServices/svcpnp.c:125
+#: plugins/ExtendedServices/svcpnp.c:133
+#: plugins/HardwareDevices/main.c:364
+#: plugins/HardwareDevices/main.c:372
+msgid "Failed to uninstall the device."
+msgstr "卸载设备失败。"
+
+#: SystemInformer/thrdlist.c:128
+msgid "Fiber"
+msgstr "纤程"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:107
+#: plugins/ExtendedTools/disktab.c:311
+msgid "File"
+msgstr "文件"
+
+#: SystemInformer/modlist.c:108
+#: SystemInformer/proctree.c:210
+msgid "File modified time"
+msgstr "文件修改时间"
+
+#: SystemInformer/modlist.c:98
+#: SystemInformer/proctree.c:135
+#: SystemInformer/prpgwmi.c:2546
+#: SystemInformer/srvlist.c:159
+#: SystemInformer/thrdstk.c:1119
+#: SystemInformer/thrdstks.c:1597
+#: plugins/DotNetTools/asmpage.c:1117
+msgid "File name"
+msgstr "文件名"
+
+#: plugins/ExtendedTools/fwtab.c:343
+msgid "File path"
+msgstr "文件路径"
+
+#: SystemInformer/hndlmenu.c:44
+msgid "File propert&ies"
+msgstr "文件属性(&I)"
+
+#: SystemInformer/hndllist.c:98
+msgid "File share access"
+msgstr "文件共享访问"
+
+#: SystemInformer/modlist.c:109
+#: SystemInformer/proctree.c:211
+msgid "File size"
+msgstr "文件大小"
+
+#: tools/peview/pdbprp.c:1042
+msgid "Filter non-writable"
+msgstr "筛选不可写项"
+
+#: plugins/ExtendedTools/fwtab.c:334
+msgid "Filter origin"
+msgstr "筛选来源"
+
+#: plugins/ToolStatus/toolbar.c:1137
+msgid "Find"
+msgstr "查找"
+
+#: plugins/ExtendedTools/reparse.c:1425
+msgid "Find files..."
+msgstr "查找文件..."
+
+#: plugins/ToolStatus/toolbar.c:1121
+msgid "Find handles or DLLs"
+msgstr "查找句柄或 DLL"
+
+#: plugins/ToolStatus/toolbar.c:1125
+msgid "Find window"
+msgstr "查找窗口"
+
+#: plugins/ToolStatus/toolbar.c:1129
+msgid "Find window and kill"
+msgstr "查找窗口并结束进程"
+
+#: plugins/ToolStatus/toolbar.c:1127
+msgid "Find window and thread"
+msgstr "查找窗口及线程"
+
+#: plugins/ExtendedTools/fwtab.c:58
+msgid "Firewall"
+msgstr "防火墙"
+
+#: plugins/DotNetTools/asmpage.c:1116
+msgid "Flags"
+msgstr "标志"
+
+#: SystemInformer/mwpgproc.c:1053
+#: SystemInformer/procprp.c:616
+msgid "Flush heaps"
+msgstr "刷新堆"
+
+#: SystemInformer/options.c:1994
+msgid "Follow system"
+msgstr "跟随系统"
+
+#: SystemInformer/SystemInformer.rc:748
+msgid "Font..."
+msgstr "字体..."
+
+#: tools/peview/expprp.c:1141
+msgid "Forwarded name"
+msgstr "转发名称"
+
+#: SystemInformer/thrdstks.c:1586
+msgid "Frame"
+msgstr "帧"
+
+#: SystemInformer/thrdstk.c:1112
+#: SystemInformer/thrdstks.c:1590
+msgid "Frame address"
+msgstr "帧地址"
+
+#: SystemInformer/thrdstk.c:1122
+#: SystemInformer/thrdstks.c:1599
+msgid "Frame distance"
+msgstr "帧间距"
+
+#: plugins/ExtendedTools/pooltree.c:974
+msgid "Frees (delta)"
+msgstr "释放（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:962
+msgid "Frees (total)"
+msgstr "释放（总计）"
+
+#: SystemInformer/mwpgproc.c:977
+#: SystemInformer/procprp.c:540
+msgid "Freeze"
+msgstr "冻结"
+
+#: tools/peview/secprp.c:201
+msgid "From"
+msgstr "始于"
+
+#: SystemInformer/mwpgproc.c:1050
+#: SystemInformer/procprp.c:613
+msgid "GDI &handles..."
+msgstr "GDI 句柄(&H)..."
+
+#: SystemInformer/proctree.c:153
+msgid "GDI handles"
+msgstr "GDI 句柄"
+
+#: plugins/ExtendedTools/ExtendedTools.rc:158
+msgid "GPU/NPU temperature unit:"
+msgstr "GPU/NPU 温度单位："
+
+#: SystemInformer/SystemInformer.rc:737
+#: SystemInformer/options.c:479
+msgid "General"
+msgstr "常规"
+
+#: plugins/NetworkTools/NetworkTools.rc:81
+msgid "GeoLite Update"
+msgstr "GeoLite 更新"
+
+#: SystemInformer/findobj.c:1433
+msgid "Go to &process..."
+msgstr "定位到进程(&P)..."
+
+#: plugins/ExtendedTools/objmgr.c:3561
+msgid "Go to &upper device driver"
+msgstr "定位到上层的设备驱动(&U)"
+
+#: plugins/ExtendedTools/waitchain.c:484
+msgid "Go to Process..."
+msgstr "定位到进程..."
+
+#: plugins/ExtendedTools/waitchain.c:485
+msgid "Go to Thread..."
+msgstr "定位到线程..."
+
+#: SystemInformer/hndlmenu.c:61
+#: SystemInformer/thrdstks.c:1370
+#: plugins/WindowExplorer/wnddlg.c:555
+msgid "Go to process..."
+msgstr "定位到进程..."
+
+#: SystemInformer/mwpgnet.c:316
+#: SystemInformer/srvctl.c:580
+msgid "Go to service"
+msgstr "定位到服务"
+
+#: plugins/HardwareDevices/devicetree.c:839
+msgid "Go to service..."
+msgstr "定位到服务..."
+
+#: SystemInformer/thrdstks.c:1371
+#: plugins/WindowExplorer/wnddlg.c:556
+msgid "Go to thread..."
+msgstr "定位到线程..."
+
+#: SystemInformer/findobj.c:576
+#: SystemInformer/hndllist.c:96
+msgid "Granted access"
+msgstr "已授予访问权限"
+
+#: SystemInformer/hndllist.c:91
+#: SystemInformer/proctree.c:233
+msgid "Granted access (symbolic)"
+msgstr "已授予访问权限（符号）"
+
+#: SystemInformer/SystemInformer.rc:751
+msgid "Graph history length:"
+msgstr "图表历史长度："
+
+#: plugins/HardwareDevices/HardwareDevices.rc:265
+#: plugins/HardwareDevices/main.c:102
+msgid "Graphics Devices"
+msgstr "图形设备"
+
+#: SystemInformer/SystemInformer.rc:1008
+#: SystemInformer/options.c:483
+msgid "Graphs"
+msgstr "图表"
+
+#: SystemInformer/srvlist.c:154
+msgid "Group"
+msgstr "组"
+
+#: SystemInformer/mainwnd.c:3666
+#: plugins/ToolStatus/main.c:1272
+#: plugins/ToolStatus/main.c:1421
+msgid "H&ybrid shut down"
+msgstr "混合关机(&Y)"
+
+#: SystemInformer/findobj.c:572
+#: SystemInformer/hndllist.c:93
+#: plugins/WindowExplorer/wndtree.c:131
+msgid "Handle"
+msgstr "句柄"
+
+#: SystemInformer/hndllist.c:100
+msgid "Handle count"
+msgstr "句柄数"
+
+#: SystemInformer/prpghndl.c:815
+msgid "Handle snapshots"
+msgstr "句柄快照"
+
+#: SystemInformer/hndllist.c:99
+msgid "Handle value"
+msgstr "句柄值"
+
+#: SystemInformer/proctree.c:152
+msgid "Handles"
+msgstr "句柄"
+
+#: plugins/ExtendedServices/svcpnp.c:277
+#: plugins/HardwareDevices/devicetree.c:850
+#: plugins/HardwareDevices/main.c:696
+msgid "Hardware"
+msgstr "硬件"
+
+#: tools/peview/pedirprp.c:1141
+#: tools/peview/pesectionprp.c:1316
+#: tools/peview/resprp.c:1175
+msgid "Hash"
+msgstr "哈希"
+
+#: SystemInformer/mwpgproc.c:1051
+#: SystemInformer/procprp.c:614
+#: SystemInformer/prpgmem.c:940
+msgid "Heaps..."
+msgstr "堆..."
+
+#: SystemInformer/mwpgproc.c:122
+msgid "Hide &system processes"
+msgstr "隐藏系统进程(&S)"
+
+#: SystemInformer/prpgenv.c:1841
+msgid "Hide cmd"
+msgstr "隐藏控制台窗口"
+
+#: tools/peview/pdbprp.c:1039
+#: tools/peview/pesectionprp.c:573
+msgid "Hide code"
+msgstr "隐藏代码"
+
+#: SystemInformer/appsup.c:1878
+#: tools/peview/misc.c:459
+msgid "Hide column"
+msgstr "隐藏列"
+
+#: SystemInformer/options.c:3687
+msgid "Hide default"
+msgstr "隐藏默认项"
+
+#: SystemInformer/prpgwmi.c:2787
+msgid "Hide default namespace"
+msgstr "隐藏默认命名空间"
+
+#: SystemInformer/mwpgsrv.c:113
+msgid "Hide default services"
+msgstr "隐藏默认服务"
+
+#: SystemInformer/prpgmod.c:989
+#: plugins/DotNetTools/asmpage.c:2463
+msgid "Hide dynamic"
+msgstr "隐藏动态"
+
+#: SystemInformer/prpghndl.c:813
+msgid "Hide etw handles"
+msgstr "隐藏 ETW 句柄"
+
+#: tools/peview/pdbprp.c:1038
+#: tools/peview/pesectionprp.c:572
+msgid "Hide executable"
+msgstr "隐藏可执行"
+
+#: SystemInformer/prpgmem.c:927
+msgid "Hide free pages"
+msgstr "隐藏空闲页"
+
+#: SystemInformer/prpgmem.c:929
+msgid "Hide guard pages"
+msgstr "隐藏保护页"
+
+#: SystemInformer/prpgthrd.c:1687
+msgid "Hide gui"
+msgstr "隐藏图形界面"
+
+#: SystemInformer/prpghndl.c:811
+msgid "Hide inherit handles"
+msgstr "隐藏可继承句柄"
+
+#: SystemInformer/thrdstk.c:1762
+#: SystemInformer/thrdstks.c:1378
+msgid "Hide inline frames"
+msgstr "隐藏内联帧"
+
+#: SystemInformer/prpgmod.c:995
+msgid "Hide knowndlls images"
+msgstr "隐藏 KnownDLLs 映像"
+
+#: SystemInformer/prpgmod.c:994
+msgid "Hide low image coherency"
+msgstr "隐藏低映像一致性"
+
+#: SystemInformer/prpgmod.c:990
+msgid "Hide mapped"
+msgstr "隐藏已映射"
+
+#: SystemInformer/options.c:3686
+msgid "Hide modified"
+msgstr "隐藏已修改"
+
+#: plugins/DotNetTools/asmpage.c:2464
+msgid "Hide native"
+msgstr "隐藏原生"
+
+#: tools/peview/pdbprp.c:1041
+msgid "Hide parameters"
+msgstr "隐藏参数"
+
+#: SystemInformer/prpgenv.c:1838
+msgid "Hide process"
+msgstr "隐藏进程"
+
+#: SystemInformer/prpghndl.c:810
+msgid "Hide protected handles"
+msgstr "隐藏受保护句柄"
+
+#: tools/peview/pdbprp.c:1040
+#: tools/peview/pesectionprp.c:574
+msgid "Hide readable"
+msgstr "隐藏可读"
+
+#: SystemInformer/prpgmem.c:928
+msgid "Hide reserved pages"
+msgstr "隐藏保留页"
+
+#: SystemInformer/mwpgproc.c:121
+msgid "Hide si&gned processes"
+msgstr "隐藏已签名进程(&G)"
+
+#: SystemInformer/prpgmod.c:991
+msgid "Hide static"
+msgstr "隐藏静态"
+
+#: SystemInformer/prpgthrd.c:1686
+msgid "Hide suspended"
+msgstr "隐藏已挂起"
+
+#: SystemInformer/prpgenv.c:1840
+#: SystemInformer/prpgmod.c:993
+msgid "Hide system"
+msgstr "隐藏系统"
+
+#: SystemInformer/thrdstk.c:1761
+#: SystemInformer/thrdstks.c:1377
+msgid "Hide system frames"
+msgstr "隐藏系统帧"
+
+#: SystemInformer/prpghndl.c:812
+msgid "Hide unnamed handles"
+msgstr "隐藏未命名句柄"
+
+#: SystemInformer/prpgenv.c:1839
+msgid "Hide user"
+msgstr "隐藏用户"
+
+#: SystemInformer/thrdstk.c:1760
+#: SystemInformer/thrdstks.c:1376
+msgid "Hide user frames"
+msgstr "隐藏用户帧"
+
+#: SystemInformer/prpgmod.c:992
+msgid "Hide verified"
+msgstr "隐藏已验证"
+
+#: SystemInformer/options.c:1629
+msgid "Hide when closed"
+msgstr "关闭时隐藏"
+
+#: SystemInformer/options.c:1630
+msgid "Hide when minimized"
+msgstr "最小化时隐藏"
+
+#: tools/peview/pdbprp.c:1037
+#: tools/peview/pesectionprp.c:571
+msgid "Hide writable"
+msgstr "隐藏可写"
+
+#: SystemInformer/tokprp.c:2549
+msgid "High"
+msgstr "高"
+
+#: plugins/WindowExplorer/wnddlg.c:554
+msgid "Highlight"
+msgstr "突出显示"
+
+#: SystemInformer/prpgmod.c:997
+msgid "Highlight .NET modules"
+msgstr "突出显示 .NET 模块"
+
+#: SystemInformer/prpgmem.c:933
+msgid "Highlight CFG pages"
+msgstr "突出显示 CFG 页"
+
+#: SystemInformer/prpgthrd.c:1691
+msgid "Highlight alert by thread ID"
+msgstr "按线程 ID 突出显示警报"
+
+#: SystemInformer/prpgenv.c:1845
+msgid "Highlight cmd"
+msgstr "突出显示控制台窗口"
+
+#: tools/peview/pdbprp.c:1045
+#: tools/peview/pesectionprp.c:577
+msgid "Highlight code"
+msgstr "突出显示代码"
+
+#: SystemInformer/options.c:3690
+msgid "Highlight default"
+msgstr "突出显示默认项"
+
+#: plugins/WindowExplorer/wnddlg.c:1370
+#: plugins/WindowExplorer/wnddlg.c:2465
+msgid "Highlight default IME windows"
+msgstr "突出显示默认 IME 窗口"
+
+#: SystemInformer/prpgwmi.c:2788
+msgid "Highlight default namespace"
+msgstr "突出显示默认命名空间"
+
+#: SystemInformer/prpgthrd.c:1689
+msgid "Highlight delay execution"
+msgstr "突出显示延迟执行"
+
+#: plugins/DotNetTools/asmpage.c:2466
+msgid "Highlight dynamic"
+msgstr "突出显示动态"
+
+#: tools/peview/pdbprp.c:1044
+#: tools/peview/pesectionprp.c:576
+msgid "Highlight executable"
+msgstr "突出显示可执行"
+
+#: SystemInformer/prpgmem.c:934
+msgid "Highlight executable pages"
+msgstr "突出显示可执行页"
+
+#: SystemInformer/prpgthrd.c:1693
+msgid "Highlight executive"
+msgstr "突出显示执行体"
+
+#: tools/peview/expprp.c:529
+msgid "Highlight forwarded exports"
+msgstr "突出显示转发导出"
+
+#: SystemInformer/prpgthrd.c:1694
+msgid "Highlight gui"
+msgstr "突出显示图形界面"
+
+#: SystemInformer/prpgmod.c:998
+msgid "Highlight immersive modules"
+msgstr "突出显示沉浸式模块"
+
+#: SystemInformer/prpghndl.c:818
+msgid "Highlight inherit handles"
+msgstr "突出显示可继承句柄"
+
+#: SystemInformer/thrdstk.c:1766
+#: SystemInformer/thrdstks.c:1382
+msgid "Highlight inline frames"
+msgstr "突出显示内联帧"
+
+#: SystemInformer/prpgmod.c:1003
+msgid "Highlight knowndlls images"
+msgstr "突出显示 KnownDLLs 映像"
+
+#: SystemInformer/prpgmod.c:1002
+msgid "Highlight low image coherency"
+msgstr "突出显示低映像一致性"
+
+#: SystemInformer/prpgmod.c:1005
+msgid "Highlight mapped modules"
+msgstr "突出显示已映射模块"
+
+#: plugins/WindowExplorer/wnddlg.c:1369
+#: plugins/WindowExplorer/wnddlg.c:2464
+msgid "Highlight message-only windows"
+msgstr "突出显示仅消息窗口"
+
+#: SystemInformer/options.c:3689
+msgid "Highlight modified"
+msgstr "突出显示已修改"
+
+#: SystemInformer/prpgmem.c:935
+msgid "Highlight modified/COW pages"
+msgstr "突出显示已修改/写时复制页"
+
+#: plugins/DotNetTools/asmpage.c:2467
+msgid "Highlight native"
+msgstr "突出显示原生"
+
+#: SystemInformer/prpgmod.c:1004
+msgid "Highlight native modules"
+msgstr "突出显示原生模块"
+
+#: tools/peview/expprp.c:530
+msgid "Highlight ordinal exports"
+msgstr "突出显示序号导出"
+
+#: SystemInformer/prpgmem.c:931
+msgid "Highlight private pages"
+msgstr "突出显示私有页"
+
+#: SystemInformer/prpgenv.c:1842
+msgid "Highlight process"
+msgstr "突出显示进程"
+
+#: SystemInformer/prpghndl.c:817
+msgid "Highlight protected handles"
+msgstr "突出显示受保护句柄"
+
+#: SystemInformer/prpgthrd.c:1692
+msgid "Highlight queue"
+msgstr "突出显示队列"
+
+#: tools/peview/pdbprp.c:1046
+#: tools/peview/pesectionprp.c:578
+msgid "Highlight readable"
+msgstr "突出显示可读"
+
+#: SystemInformer/prpgmod.c:999
+msgid "Highlight relocated modules"
+msgstr "突出显示已重定位模块"
+
+#: SystemInformer/prpgthrd.c:1688
+msgid "Highlight suspended"
+msgstr "突出显示已挂起"
+
+#: SystemInformer/prpgenv.c:1844
+msgid "Highlight system"
+msgstr "突出显示系统"
+
+#: SystemInformer/thrdstk.c:1765
+#: SystemInformer/thrdstks.c:1381
+msgid "Highlight system frames"
+msgstr "突出显示系统帧"
+
+#: SystemInformer/prpgmod.c:1001
+msgid "Highlight system modules"
+msgstr "突出显示系统模块"
+
+#: SystemInformer/prpgmem.c:932
+msgid "Highlight system pages"
+msgstr "突出显示系统页"
+
+#: SystemInformer/prpgmod.c:1000
+msgid "Highlight untrusted modules"
+msgstr "突出显示不受信任的模块"
+
+#: SystemInformer/prpgenv.c:1843
+msgid "Highlight user"
+msgstr "突出显示用户"
+
+#: SystemInformer/thrdstk.c:1764
+#: SystemInformer/thrdstks.c:1380
+msgid "Highlight user frames"
+msgstr "突出显示用户帧"
+
+#: SystemInformer/prpgthrd.c:1690
+msgid "Highlight user request"
+msgstr "突出显示用户请求"
+
+#: tools/peview/pdbprp.c:1043
+#: tools/peview/pesectionprp.c:575
+msgid "Highlight writable"
+msgstr "突出显示可写"
+
+#: SystemInformer/SystemInformer.rc:765
+#: SystemInformer/options.c:481
+msgid "Highlighting"
+msgstr "突出显示"
+
+#: SystemInformer/SystemInformer.rc:768
+msgid "Highlighting duration:"
+msgstr "突出显示时长："
+
+#: tools/peview/expprp.c:1140
+#: tools/peview/impprp.c:1089
+msgid "Hint"
+msgstr "提示"
+
+#: SystemInformer/usrlist.c:1118
+msgid "Home directory"
+msgstr "主目录"
+
+#: SystemInformer/usrlist.c:1119
+msgid "Home directory drive"
+msgstr "主目录驱动器"
+
+#: plugins/NetworkTools/tracetree.c:604
+msgid "Hostname"
+msgstr "主机名"
+
+#: plugins/OnlineChecks/OnlineChecks.rc:67
+msgid "Hybrid-Analysis"
+msgstr "Hybrid Analysis"
+
+#: SystemInformer/netlist.c:143
+msgid "Hyper-V service"
+msgstr "Hyper-V 服务"
+
+#: SystemInformer/proctree.c:176
+msgid "I/O history"
+msgstr "I/O 历史"
+
+#: SystemInformer/proctree.c:186
+#: SystemInformer/thrdlist.c:137
+msgid "I/O other"
+msgstr "I/O 其他"
+
+#: SystemInformer/proctree.c:189
+#: SystemInformer/thrdlist.c:140
+msgid "I/O other bytes"
+msgstr "I/O 其他字节"
+
+#: SystemInformer/proctree.c:193
+msgid "I/O other delta"
+msgstr "I/O 其他增量"
+
+#: SystemInformer/proctree.c:158
+#: SystemInformer/thrdlist.c:112
+#: plugins/ExtendedTools/disktab.c:321
+msgid "I/O priority"
+msgstr "I/O 优先级"
+
+#: SystemInformer/proctree.c:187
+#: SystemInformer/thrdlist.c:138
+msgid "I/O read bytes"
+msgstr "I/O 读取字节"
+
+#: SystemInformer/proctree.c:155
+msgid "I/O read+other rate"
+msgstr "I/O 读取+其他速率"
+
+#: SystemInformer/proctree.c:184
+#: SystemInformer/thrdlist.c:135
+msgid "I/O reads"
+msgstr "I/O 读取"
+
+#: SystemInformer/proctree.c:191
+msgid "I/O reads delta"
+msgstr "I/O 读取增量"
+
+#: SystemInformer/proctree.c:190
+msgid "I/O total bytes"
+msgstr "I/O 总字节"
+
+#: SystemInformer/proctree.c:127
+msgid "I/O total rate"
+msgstr "I/O 总速率"
+
+#: SystemInformer/proctree.c:188
+#: SystemInformer/thrdlist.c:139
+msgid "I/O write bytes"
+msgstr "I/O 写入字节"
+
+#: SystemInformer/proctree.c:156
+msgid "I/O write rate"
+msgstr "I/O 写入速率"
+
+#: SystemInformer/proctree.c:185
+#: SystemInformer/thrdlist.c:136
+msgid "I/O writes"
+msgstr "I/O 写入"
+
+#: SystemInformer/proctree.c:192
+msgid "I/O writes delta"
+msgstr "I/O 写入增量"
+
+#: plugins/NetworkTools/tracetree.c:603
+msgid "IP Address"
+msgstr "IP 地址"
+
+#: SystemInformer/options.c:1657
+msgid "Icon click toggles visibility"
+msgstr "单击托盘图标切换窗口可见性"
+
+#: SystemInformer/SystemInformer.rc:746
+msgid "Icon processes:"
+msgstr "托盘进程数："
+
+#: plugins/AgentTools/options.c:1352
+msgid "Id"
+msgstr "ID"
+
+#: SystemInformer/thrdlist.c:117
+msgid "Ideal processor"
+msgstr "理想处理器"
+
+#: SystemInformer/main.c:1558
+#: tools/peview/settings.c:181
+msgid "If you select No, the settings system will not function properly."
+msgstr "如果选择“否”，设置系统将无法正常工作。"
+
+#: SystemInformer/memsrcht.c:1832
+msgid "Image"
+msgstr "映像"
+
+#: SystemInformer/modlist.c:113
+#: SystemInformer/proctree.c:220
+msgid "Image coherency"
+msgstr "映像一致性"
+
+#: SystemInformer/thrdlist.c:121
+msgid "Impersonation"
+msgstr "模拟"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:61
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:78
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:95
+msgid "Include"
+msgstr "包含"
+
+#: SystemInformer/options.c:1658
+msgid "Include usage of collapsed processes"
+msgstr "计入折叠的子进程用量"
+
+#: tools/peview/pedynrelocprp.c:1158
+msgid "Info"
+msgstr "信息"
+
+#: SystemInformer/mainwnd.c:3769
+msgid "Inspect e&xecutable file..."
+msgstr "检查可执行文件(&X)..."
+
+#: plugins/DotNetTools/asmpage.c:671
+msgid "Inspect native image"
+msgstr "检查原生映像"
+
+#: SystemInformer/proctree.c:157
+msgid "Integrity"
+msgstr "完整性"
+
+#: plugins/ExtendedTools/fwtab.c:354
+msgid "Interface LUID"
+msgstr "接口 LUID"
+
+#: SystemInformer/tokprp.c:2596
+msgid "Intermediate level"
+msgstr "中间级别"
+
+#: tools/peview/strings.c:947
+msgid "Invalid minimum length"
+msgstr "最小长度无效"
+
+#: SystemInformer/memsrcht.c:1436
+msgid "Invalid value."
+msgstr "值无效。"
+
+#: tools/peview/secprp.c:200
+msgid "Issuer"
+msgstr "颁发者"
+
+#: SystemInformer/proctree.c:213
+msgid "Job Object ID"
+msgstr "作业对象 ID"
+
+#: SystemInformer/proctree.c:162
+msgid "Kernel CPU time"
+msgstr "内核 CPU 时间"
+
+#: SystemInformer/thrdlist.c:145
+msgid "Kernel stack usage"
+msgstr "内核堆栈使用"
+
+#: SystemInformer/thrdlist.c:115
+msgid "Kernel time"
+msgstr "内核时间"
+
+#: SystemInformer/srvlist.c:156
+msgid "Key modified time"
+msgstr "注册表项修改时间"
+
+#: SystemInformer/usrlist.c:1121
+msgid "Kickoff time"
+msgstr "启动时间"
+
+#: SystemInformer/modlist.c:121
+msgid "LDR flags"
+msgstr "LDR 标志"
+
+#: SystemInformer/thrdstk.c:1128
+#: tools/peview/resprp.c:1174
+msgid "Language"
+msgstr "语言"
+
+#: SystemInformer/SystemInformer.rc:754
+msgid "Language:"
+msgstr "语言："
+
+#: SystemInformer/usrlist.c:1115
+msgid "Last failed logon"
+msgstr "上次登录失败"
+
+#: SystemInformer/thrdlist.c:124
+msgid "Last status code"
+msgstr "上次状态代码"
+
+#: SystemInformer/usrlist.c:1114
+msgid "Last successful logon"
+msgstr "上次成功登录"
+
+#: SystemInformer/thrdlist.c:123
+msgid "Last system call"
+msgstr "上次系统调用"
+
+#: plugins/Updater/Updater.rc:61
+msgid "Last update check: N/A"
+msgstr "上次检查更新：无"
+
+#: plugins/AgentTools/options.c:1355
+msgid "Launcher"
+msgstr "启动器"
+
+#: SystemInformer/SystemInformer.rc:785
+msgid "Lazy start"
+msgstr "延迟加载"
+
+#: SystemInformer/memsrcht.c:1292
+#: tools/peview/strings.c:874
+msgid "Length"
+msgstr "长度"
+
+#: SystemInformer/thrdstk.c:1120
+#: SystemInformer/thrdstks.c:1598
+msgid "Line number"
+msgstr "行号"
+
+#: SystemInformer/tokprp.c:1992
+msgid "Linked Token"
+msgstr "链接令牌"
+
+#: SystemInformer/mwpgproc.c:157
+msgid "Loa&d column set"
+msgstr "加载列集(&D)"
+
+#: SystemInformer/modlist.c:100
+msgid "Load count"
+msgstr "加载计数"
+
+#: SystemInformer/prpgmod.c:1009
+msgid "Load module..."
+msgstr "加载模块..."
+
+#: SystemInformer/modlist.c:107
+msgid "Load reason"
+msgstr "加载原因"
+
+#: SystemInformer/modlist.c:106
+msgid "Load time"
+msgstr "加载时间"
+
+#: SystemInformer/netlist.c:131
+#: plugins/ExtendedTools/fwtab.c:335
+msgid "Local address"
+msgstr "本地地址"
+
+#: plugins/ExtendedTools/fwtab.c:347
+msgid "Local address class"
+msgstr "本地地址类"
+
+#: plugins/ExtendedTools/fwtab.c:349
+msgid "Local address scope"
+msgstr "本地地址作用域"
+
+#: SystemInformer/netlist.c:140
+#: plugins/ExtendedTools/fwtab.c:337
+msgid "Local hostname"
+msgstr "本地主机名"
+
+#: SystemInformer/netlist.c:132
+#: plugins/ExtendedTools/fwtab.c:336
+msgid "Local port"
+msgstr "本地端口"
+
+#: plugins/ExtendedTools/fwtab.c:352
+msgid "Local port service"
+msgstr "本地端口服务"
+
+#: plugins/ToolStatus/main.c:226
+msgid "Lock the toolbar"
+msgstr "锁定工具栏"
+
+#: SystemInformer/memlist.c:80
+msgid "Locked WS"
+msgstr "锁定工作集"
+
+#: SystemInformer/mwpgproc.c:1052
+#: SystemInformer/procprp.c:615
+msgid "Locks..."
+msgstr "锁..."
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:108
+msgid "Log all events to this file (leave blank to disable this feature):"
+msgstr "将所有事件写入此文件（留空可禁用）："
+
+#: SystemInformer/mainwnd.c:3644
+#: plugins/ToolStatus/main.c:1258
+#: plugins/ToolStatus/main.c:1407
+msgid "Log o&ff"
+msgstr "注销(&F)"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:104
+msgid "Logging"
+msgstr "日志记录"
+
+#: SystemInformer/usrlist.c:1120
+msgid "Logoff time"
+msgstr "注销时间"
+
+#: SystemInformer/usrlist.c:1109
+msgid "Logon ID"
+msgstr "登录 ID"
+
+#: SystemInformer/usrlist.c:1100
+msgid "Logon domain"
+msgstr "登录域"
+
+#: SystemInformer/usrlist.c:1110
+msgid "Logon server"
+msgstr "登录服务器"
+
+#: SystemInformer/usrlist.c:1105
+msgid "Logon time"
+msgstr "登录时间"
+
+#: SystemInformer/usrlist.c:1102
+msgid "Logon type"
+msgstr "登录类型"
+
+#: SystemInformer/usrlist.c:1116
+msgid "Longon script"
+msgstr "登录脚本"
+
+#: SystemInformer/tokprp.c:2552
+msgid "Low"
+msgstr "低"
+
+#: SystemInformer/mwpgproc.c:1065
+msgid "M&aximize"
+msgstr "最大化(&A)"
+
+#: SystemInformer/mwpgproc.c:1064
+msgid "M&inimize"
+msgstr "最小化(&I)"
+
+#: plugins/DotNetTools/asmpage.c:1120
+msgid "MVID"
+msgstr "MVID"
+
+#: plugins/ToolStatus/main.c:218
+msgid "Main menu (auto-hide)"
+msgstr "主菜单（自动隐藏）"
+
+#: SystemInformer/SystemInformer.rc:750
+#: SystemInformer/options.c:1571
+msgid "Make default..."
+msgstr "设为默认..."
+
+#: SystemInformer/actions.c:6838
+#: SystemInformer/actions.c:755
+#: SystemInformer/actions.c:767
+msgid "Make sure System Informer is running with administrative privileges."
+msgstr "请确保 System Informer 以管理员权限运行。"
+
+#: SystemInformer/memsrcht.c:1833
+msgid "Mapped"
+msgstr "已映射"
+
+#: plugins/NetworkTools/NetworkTools.rc:68
+msgid "Max Tracert Hops:"
+msgstr "跟踪路由最大跳数："
+
+#: SystemInformer/SystemInformer.rc:744
+msgid "Max. size unit:"
+msgstr "最大容量单位："
+
+#: plugins/NetworkTools/NetworkTools.rc:72
+msgid "MaxMind GeoLite Account ID:"
+msgstr "MaxMind GeoLite 账号 ID："
+
+#: plugins/NetworkTools/NetworkTools.rc:77
+msgid "MaxMind GeoLite License Key:"
+msgstr "MaxMind GeoLite 许可密钥："
+
+#: plugins/WindowExplorer/wnddlg.c:526
+msgid "Maximize"
+msgstr "最大化"
+
+#: SystemInformer/proctree.c:202
+msgid "Maximum working set"
+msgstr "最大工作集"
+
+#: SystemInformer/tokprp.c:2551
+msgid "Medium"
+msgstr "中"
+
+#: SystemInformer/tokprp.c:2550
+msgid "Medium +"
+msgstr "中 +"
+
+#: SystemInformer/memsrcht.c:1295
+msgid "Memory type"
+msgstr "内存类型"
+
+#: plugins/ToolStatus/main.c:221
+msgid "Menu bar"
+msgstr "菜单栏"
+
+#: plugins/WindowExplorer/wnddlg.c:525
+msgid "Minimize"
+msgstr "最小化"
+
+#: SystemInformer/memsrcht.c:1834
+#: tools/peview/strings.c:1173
+msgid "Minimum length..."
+msgstr "最小长度..."
+
+#: SystemInformer/proctree.c:201
+msgid "Minimum working set"
+msgstr "最小工作集"
+
+#: SystemInformer/proctree.c:238
+msgid "Mitigation policies"
+msgstr "缓解策略"
+
+#: SystemInformer/memlist.c:87
+msgid "Modified pages"
+msgstr "已修改页"
+
+#: SystemInformer/mwpgproc.c:1054
+#: SystemInformer/procprp.c:617
+msgid "Modified pages..."
+msgstr "已修改页..."
+
+#: SystemInformer/prpgmem.c:941
+msgid "Modified..."
+msgstr "修改时间..."
+
+#: plugins/WindowExplorer/wndtree.c:135
+msgid "Module"
+msgstr "模块"
+
+#: SystemInformer/SystemInformer.rc:749
+msgid "Monospace..."
+msgstr "等宽字体..."
+
+#: SystemInformer/sysinfo.c:217
+msgid "Move Down"
+msgstr "下移"
+
+#: SystemInformer/sysinfo.c:216
+msgid "Move Up"
+msgstr "上移"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:59
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:76
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:93
+msgid "Move down"
+msgstr "下移"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:58
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:75
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:92
+msgid "Move up"
+msgstr "上移"
+
+#: SystemInformer/mainwnd.c:4104
+msgid "N&otifications"
+msgstr "通知(&O)"
+
+#: plugins/HardwareDevices/netgraph.c:134
+#: plugins/HardwareDevices/powergraph.c:283
+#: plugins/HardwareDevices/powergraph.c:291
+#: plugins/HardwareDevices/powergraph.c:299
+#: plugins/HardwareDevices/powergraph.c:307
+#: plugins/HardwareDevices/powergraph.c:315
+#: plugins/HardwareDevices/powergraph.c:323
+msgid "N/A"
+msgstr "不适用"
+
+#: plugins/ExtendedTools/reparse.c:1166
+msgid "NTFS Object Identifiers"
+msgstr "NTFS 对象标识符"
+
+#: plugins/ExtendedTools/reparse.c:1163
+msgid "NTFS Reparse Points"
+msgstr "NTFS 重解析点"
+
+#: plugins/ExtendedTools/reparse.c:1169
+msgid "NTFS Security Descriptors"
+msgstr "NTFS 安全描述符"
+
+#: plugins/ExtendedTools/reparse.c:998
+msgid "NTFS SecurityID"
+msgstr "NTFS 安全 ID"
+
+#: SystemInformer/findobj.c:571
+#: SystemInformer/hndllist.c:90
+#: SystemInformer/modlist.c:91
+#: SystemInformer/netlist.c:129
+#: SystemInformer/options.c:2014
+#: SystemInformer/options.c:3451
+#: SystemInformer/proctree.c:124
+#: SystemInformer/prpgenv.c:1617
+#: SystemInformer/srvlist.c:145
+#: SystemInformer/thrdlist.c:104
+#: SystemInformer/thrdstk.c:1110
+#: plugins/ExtendedTools/disktab.c:309
+#: plugins/ExtendedTools/fwtab.c:328
+#: plugins/ExtendedTools/waitchain.c:942
+#: tools/peview/expprp.c:1138
+#: tools/peview/impprp.c:1088
+#: tools/peview/layout.c:96
+#: tools/peview/pedirprp.c:1133
+#: tools/peview/pesectionprp.c:1307
+#: tools/peview/resprp.c:1170
+#: tools/peview/secprp.c:197
+msgid "Name"
+msgstr "名称"
+
+#: phlib/mapldr.c:2444
+msgid "Name: %s\r\nFunction: %hs\r\nModule: %hs"
+msgstr "名称：%s\r\n函数：%hs\r\n模块：%hs"
+
+#: phlib/mapldr.c:2429
+msgid "Name: %s\r\nOrdinal: %u\r\nModule: %hs"
+msgstr "名称：%s\r\n序号：%u\r\n模块：%hs"
+
+#: SystemInformer/prpgwmi.c:2545
+msgid "Namespace"
+msgstr "命名空间"
+
+#: plugins/DotNetTools/asmpage.c:1118
+msgid "Native image path"
+msgstr "原生映像路径"
+
+#: SystemInformer/mainwnd.c:707
+#: SystemInformer/mwpgnet.c:125
+msgid "Network"
+msgstr "网络"
+
+#: plugins/HardwareDevices/HardwareDevices.rc:52
+msgid "Network Adapters"
+msgstr "网络适配器"
+
+#: plugins/HardwareDevices/main.c:110
+msgid "Network Devices"
+msgstr "网络设备"
+
+#: plugins/NetworkTools/NetworkTools.rc:80
+msgid "Network Tools"
+msgstr "网络工具"
+
+#: plugins/NetworkTools/main.c:62
+msgid "NetworkTools"
+msgstr "网络工具"
+
+#: SystemInformer/mainwnd.c:4108
+msgid "New &processes"
+msgstr "新建进程(&P)"
+
+#: SystemInformer/mainwnd.c:4110
+msgid "New &services"
+msgstr "新建服务(&S)"
+
+#: SystemInformer/SystemInformer.rc:770
+msgid "New objects:"
+msgstr "新增对象："
+
+#: SystemInformer/prpgenv.c:1846
+msgid "New variable..."
+msgstr "新建变量..."
+
+#: plugins/Updater/Updater.rc:62
+msgid "Next update check: N/A"
+msgstr "下次检查更新：无"
+
+#: tools/peview/start.c:486
+msgid "No recent files"
+msgstr "没有最近的文件"
+
+#: SystemInformer/prpggen.c:953
+msgid "No-Execute-Up"
+msgstr "不可执行-上"
+
+#: SystemInformer/prpggen.c:952
+msgid "No-Read-Up"
+msgstr "不可读-上"
+
+#: SystemInformer/prpggen.c:951
+msgid "No-Write-Up"
+msgstr "不可写-上"
+
+#: plugins/ExtendedTools/pooltree.c:969
+msgid "Non-paged allocations (delta)"
+msgstr "非分页分配（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:957
+msgid "Non-paged allocations (total)"
+msgstr "非分页分配（总计）"
+
+#: plugins/ExtendedTools/pooltree.c:972
+msgid "Non-paged bytes (delta)"
+msgstr "非分页字节（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:960
+msgid "Non-paged bytes (total)"
+msgstr "非分页字节（总计）"
+
+#: plugins/ExtendedTools/pooltree.c:971
+msgid "Non-paged current (delta)"
+msgstr "非分页当前（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:959
+msgid "Non-paged current (total)"
+msgstr "非分页当前（总计）"
+
+#: plugins/ExtendedTools/pooltree.c:970
+msgid "Non-paged frees (delta)"
+msgstr "非分页释放（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:958
+msgid "Non-paged frees (total)"
+msgstr "非分页释放（总计）"
+
+#: SystemInformer/proctree.c:199
+msgid "Non-paged pool"
+msgstr "非分页池"
+
+#: SystemInformer/hndllist.c:103
+msgid "Nonpaged size"
+msgstr "非分页大小"
+
+#: SystemInformer/syssccpu.c:1150
+msgid "Not capable"
+msgstr "不具备能力"
+
+#: plugins/ExtendedTools/ExtendedTools.rc:162
+msgid "Note: FPS monitoring requires either administrative privileges or the current user a member of the \"Performance Log Users\" group."
+msgstr "帧率监控需要管理员权限，或当前用户属于“Performance Log Users”组。"
+
+#: plugins/ToolStatus/ToolStatus.rc:64
+msgid "Note: Right-click the toolbar on the main window to customize the icons and graphs."
+msgstr "右键单击主窗口工具栏可自定义图标和图表。"
+
+#: plugins/NetworkTools/NetworkTools.rc:75
+msgid "Note: You can also download GeoLite updates from the Main menu > Tools > Network Tools > Update GeoLite..."
+msgstr "也可通过主菜单 > 工具 > 网络工具 > 更新 GeoLite... 下载更新。"
+
+#: plugins/ExtendedNotifications/main.c:344
+msgid "Notifications - Devices"
+msgstr "通知 - 设备"
+
+#: plugins/ExtendedNotifications/main.c:351
+msgid "Notifications - Logging"
+msgstr "通知 - 日志"
+
+#: plugins/ExtendedNotifications/main.c:330
+msgid "Notifications - Processes"
+msgstr "通知 - 进程"
+
+#: plugins/ExtendedNotifications/main.c:337
+msgid "Notifications - Services"
+msgstr "通知 - 服务"
+
+#: SystemInformer/proctree.c:196
+msgid "OS context"
+msgstr "操作系统上下文"
+
+#: SystemInformer/findobj.c:574
+#: SystemInformer/hndllist.c:94
+msgid "Object address"
+msgstr "对象地址"
+
+#: tools/peview/pdbprp.c:677
+msgid "Offset"
+msgstr "偏移"
+
+#: tools/peview/options.c:194
+msgid "One or more options you have changed requires a restart of PE Viewer."
+msgstr "您更改的一个或多个选项需要重启 PE Viewer 才能生效。"
+
+#: SystemInformer/options.c:1720
+#: SystemInformer/options.c:1758
+msgid "One or more options you have changed requires a restart of System Informer."
+msgstr "您更改的一个或多个选项需要重启 System Informer 才能生效。"
+
+#: plugins/OnlineChecks/main.c:304
+msgid "OnlineChecks"
+msgstr "在线检查"
+
+#: SystemInformer/miniinfo.c:1314
+msgid "Opaque"
+msgstr "不透明"
+
+#: tools/peview/start.c:578
+msgid "Open &containing folder"
+msgstr "打开所在文件夹(&C)"
+
+#: SystemInformer/prpgvdm.c:376
+#: SystemInformer/prpgwmi.c:1915
+#: SystemInformer/thrdstk.c:1620
+#: plugins/DotNetTools/asmpage.c:673
+#: plugins/ExtendedTools/wswatch.c:692
+#: plugins/WindowExplorer/wnddlg.c:551
+msgid "Open &file location"
+msgstr "打开文件所在位置(&F)"
+
+#: SystemInformer/mwpgproc.c:1073
+#: SystemInformer/mwpgsrv.c:413
+#: SystemInformer/mwpgsrv.c:484
+#: SystemInformer/procprp.c:627
+#: SystemInformer/prpgmod.c:131
+msgid "Open &file location\bCtrl+Enter"
+msgstr "打开文件所在位置(&F)\bCtrl+Enter"
+
+#: plugins/ExtendedTools/disktab.c:1495
+#: plugins/ExtendedTools/fwtab.c:2124
+msgid "Open &file location\bEnter"
+msgstr "打开文件所在位置(&F)\bEnter"
+
+#: SystemInformer/mwpgsrv.c:412
+#: SystemInformer/mwpgsrv.c:483
+msgid "Open &key"
+msgstr "打开注册表项(&K)"
+
+#: SystemInformer/thrdstk.c:1621
+msgid "Open &source link"
+msgstr "打开源链接(&S)"
+
+#: plugins/NetworkTools/NetworkTools.rc:73
+msgid "Open GeoIP.conf"
+msgstr "打开 GeoIP.conf"
+
+#: plugins/ExtendedServices/svcpnp.c:276
+#: plugins/HardwareDevices/devicetree.c:849
+#: plugins/HardwareDevices/main.c:695
+msgid "Open key"
+msgstr "打开注册表项"
+
+#: plugins/DotNetTools/asmpage.c:674
+msgid "Open native file location"
+msgstr "打开原生文件所在位置"
+
+#: tools/peview/start.c:490
+msgid "Open recent"
+msgstr "打开最近文件"
+
+#: SystemInformer/SystemInformer.rc:1678
+#: SystemInformer/SystemInformer.rc:885
+#: plugins/ExtendedTools/ExtendedTools.rc:148
+#: plugins/NetworkTools/NetworkTools.rc:62
+#: plugins/OnlineChecks/OnlineChecks.rc:61
+#: plugins/ToolStatus/ToolStatus.rc:52
+#: plugins/ToolStatus/toolbar.c:1119
+#: plugins/UserNotes/UserNotes.rc:53
+msgid "Options"
+msgstr "选项"
+
+#: tools/peview/expprp.c:1139
+#: tools/peview/impprp.c:1090
+msgid "Ordinal"
+msgstr "序号"
+
+#: tools/peview/impprp.c:1091
+msgid "Ordinal name"
+msgstr "序号名称"
+
+#: SystemInformer/mwpgproc.c:155
+msgid "Organi&ze column sets..."
+msgstr "管理列集(&Z)..."
+
+#: SystemInformer/findobj.c:575
+#: SystemInformer/hndllist.c:97
+#: SystemInformer/modlist.c:115
+#: plugins/ExtendedTools/disktab.c:323
+#: plugins/ExtendedTools/fwtab.c:351
+msgid "Original name"
+msgstr "原始名称"
+
+#: SystemInformer/memlist.c:86
+msgid "Original pages"
+msgstr "原始页"
+
+#: SystemInformer/memlist.c:85
+msgid "Original protection"
+msgstr "原始保护"
+
+#: SystemInformer/netlist.c:137
+msgid "Owner"
+msgstr "所有者"
+
+#: SystemInformer/actions.c:1338
+#: SystemInformer/mainwnd.c:5049
+#: SystemInformer/prpgmod.c:132
+#: plugins/ExtendedTools/disktab.c:1498
+#: plugins/ExtendedTools/fwtab.c:2127
+msgid "P&roperties"
+msgstr "属性(&R)"
+
+#: SystemInformer/mwpgproc.c:1074
+#: SystemInformer/mwpgsrv.c:414
+#: SystemInformer/mwpgsrv.c:485
+msgid "P&roperties\bEnter"
+msgstr "属性(&R)\bEnter"
+
+#: tools/peview/settings.c:181
+msgid "PE View's settings file is corrupt. Do you want to reset it?"
+msgstr "PE Viewer 的设置文件已损坏。要重置它吗？"
+
+#: tools/peview/main.c:346
+msgid "PE Viewer has crashed :(\r\n\r\n%s"
+msgstr "PE Viewer 已崩溃 :(\r\n\r\n%s"
+
+#: SystemInformer/SystemInformer.rc:742
+msgid "PE viewer:"
+msgstr "PE 查看器："
+
+#: SystemInformer/informerwnd.c:3052
+#: SystemInformer/netlist.c:130
+#: SystemInformer/proctree.c:125
+#: SystemInformer/srvlist.c:146
+#: SystemInformer/thrdstks.c:1584
+#: plugins/ExtendedTools/disktab.c:310
+#: plugins/ExtendedTools/fwtab.c:329
+msgid "PID"
+msgstr "PID"
+
+#: SystemInformer/proctree.c:217
+msgid "PID (Hex)"
+msgstr "PID（十六进制）"
+
+#: SystemInformer/proctree.c:236
+msgid "PID (LXSS)"
+msgstr "PID (LXSS)"
+
+#: SystemInformer/mwpgproc.c:1036
+#: SystemInformer/procprp.c:599
+#: SystemInformer/prpgthrd.c:558
+msgid "Pa&ge priority"
+msgstr "页优先级(&G)"
+
+#: SystemInformer/runaspkg.c:599
+#: plugins/ExtendedTools/fwtab.c:345
+msgid "Package"
+msgstr "包"
+
+#: SystemInformer/proctree.c:205
+msgid "Package name"
+msgstr "包名称"
+
+#: SystemInformer/proctree.c:145
+msgid "Page faults"
+msgstr "页面错误"
+
+#: SystemInformer/proctree.c:181
+msgid "Page faults delta"
+msgstr "页面错误增量"
+
+#: SystemInformer/proctree.c:159
+#: SystemInformer/thrdlist.c:111
+msgid "Page priority"
+msgstr "页优先级"
+
+#: plugins/ExtendedTools/pooltree.c:965
+msgid "Paged allocations (delta)"
+msgstr "分页分配（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:953
+msgid "Paged allocations (total)"
+msgstr "分页分配（总计）"
+
+#: plugins/ExtendedTools/pooltree.c:968
+msgid "Paged bytes (delta)"
+msgstr "分页字节（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:956
+msgid "Paged bytes (total)"
+msgstr "分页字节（总计）"
+
+#: plugins/ExtendedTools/pooltree.c:967
+msgid "Paged current (delta)"
+msgstr "分页当前（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:955
+msgid "Paged current (total)"
+msgstr "分页当前（总计）"
+
+#: plugins/ExtendedTools/pooltree.c:966
+msgid "Paged frees (delta)"
+msgstr "分页释放（增量）"
+
+#: plugins/ExtendedTools/pooltree.c:954
+msgid "Paged frees (total)"
+msgstr "分页释放（总计）"
+
+#: SystemInformer/proctree.c:197
+msgid "Paged pool"
+msgstr "分页池"
+
+#: SystemInformer/hndllist.c:102
+msgid "Paged size"
+msgstr "分页大小"
+
+#: SystemInformer/proctree.c:226
+msgid "Parent PID"
+msgstr "父进程 PID"
+
+#: SystemInformer/modlist.c:111
+msgid "Parent base address"
+msgstr "父基址"
+
+#: SystemInformer/proctree.c:227
+msgid "Parent console PID"
+msgstr "父控制台 PID"
+
+#: SystemInformer/usrlist.c:1122
+msgid "Password can set"
+msgstr "可设置密码"
+
+#: SystemInformer/usrlist.c:1106
+msgid "Password last set"
+msgstr "上次设置密码"
+
+#: SystemInformer/usrlist.c:1123
+msgid "Password must set"
+msgstr "必须设置密码"
+
+#: phlib/controls/searchbox.c:1296
+msgid "Paste"
+msgstr "粘贴"
+
+#: SystemInformer/informerwnd.c:3060
+msgid "Path"
+msgstr "路径"
+
+#: SystemInformer/proctree.c:200
+msgid "Peak non-paged pool"
+msgstr "峰值非分页池"
+
+#: SystemInformer/proctree.c:198
+msgid "Peak paged pool"
+msgstr "峰值分页池"
+
+#: SystemInformer/proctree.c:137
+msgid "Peak private bytes"
+msgstr "峰值私有字节"
+
+#: SystemInformer/proctree.c:144
+msgid "Peak virtual size"
+msgstr "峰值虚拟大小"
+
+#: SystemInformer/proctree.c:139
+msgid "Peak working set"
+msgstr "峰值工作集"
+
+#: SystemInformer/thrdlist.c:122
+msgid "Pending IRP"
+msgstr "挂起的 IRP"
+
+#: plugins/HardwareDevices/diskgraph.c:101
+#: plugins/HardwareDevices/diskgraph.c:99
+#: plugins/HardwareDevices/netgraph.c:592
+#: plugins/HardwareDevices/netgraph.c:594
+msgid "Pending..."
+msgstr "待处理..."
+
+#: SystemInformer/prpgthrd.c:536
+msgid "Per&missions"
+msgstr "权限(&M)"
+
+#: SystemInformer/SystemInformer.rc:788
+msgid "Persist tray icon layout"
+msgstr "记住托盘图标布局"
+
+#: plugins/NetworkTools/tracert.c:1026
+msgid "Ping"
+msgstr "Ping"
+
+#: plugins/NetworkTools/NetworkTools.rc:65
+msgid "Ping packet length:"
+msgstr "Ping 数据包长度："
+
+#: SystemInformer/plugman.c:551
+msgid "Plugin"
+msgstr "插件"
+
+#: SystemInformer/options.c:484
+msgid "Plugins"
+msgstr "插件"
+
+#: SystemInformer/tokprp.c:6956
+msgid "Policy"
+msgstr "策略"
+
+#: plugins/ExtendedTools/fwtab.c:356
+msgid "Policy app ID"
+msgstr "策略应用 ID"
+
+#: SystemInformer/proctree.c:224
+#: SystemInformer/thrdlist.c:142
+msgid "Power throttling"
+msgstr "电源限制"
+
+#: SystemInformer/memlist.c:89
+#: SystemInformer/thrdlist.c:109
+msgid "Priority"
+msgstr "优先级"
+
+#: SystemInformer/thrdlist.c:101
+msgid "Priority (symbolic)"
+msgstr "优先级（符号）"
+
+#: SystemInformer/proctree.c:229
+#: SystemInformer/thrdlist.c:129
+msgid "Priority boost"
+msgstr "优先级提升"
+
+#: SystemInformer/proctree.c:147
+msgid "Priority class"
+msgstr "优先级类"
+
+#: SystemInformer/memlist.c:83
+#: SystemInformer/memsrcht.c:1831
+msgid "Private"
+msgstr "专用"
+
+#: SystemInformer/memlist.c:77
+#: SystemInformer/proctree.c:140
+msgid "Private WS"
+msgstr "私有工作集"
+
+#: SystemInformer/proctree.c:128
+msgid "Private bytes"
+msgstr "私有字节"
+
+#: SystemInformer/proctree.c:203
+msgid "Private bytes delta"
+msgstr "私有字节增量"
+
+#: SystemInformer/proctree.c:175
+msgid "Private bytes history"
+msgstr "私有字节历史"
+
+#: SystemInformer/findobj.c:569
+#: SystemInformer/informerwnd.c:3051
+#: SystemInformer/miniinfo.c:1660
+#: plugins/WindowExplorer/wndtree.c:133
+msgid "Process"
+msgstr "进程"
+
+#: SystemInformer/thrdstks.c:1602
+msgid "Process name"
+msgstr "进程名称"
+
+#: plugins/ExtendedTools/waitchain.c:936
+msgid "ProcessId"
+msgstr "进程 ID"
+
+#: SystemInformer/mainwnd.c:699
+#: SystemInformer/mwpgproc.c:114
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:53
+msgid "Processes"
+msgstr "进程"
+
+#: SystemInformer/usrlist.c:1117
+msgid "Profile path"
+msgstr "配置文件路径"
+
+#: SystemInformer/findobj.c:1435
+msgid "Prope&rties"
+msgstr "属性(&R)"
+
+#: SystemInformer/prpghndl.c:168
+#: plugins/ExtendedTools/objprp.c:1760
+msgid "Prope&rties\bEnter"
+msgstr "属性(&R)\bEnter"
+
+#: plugins/ExtendedTools/objmgr.c:3760
+msgid "Prope&rties\bShift+Enter"
+msgstr "属性(&R)\bShift+Enter"
+
+#: SystemInformer/plugman.c:722
+#: plugins/ExtendedServices/svcpnp.c:283
+#: plugins/HardwareDevices/devicetree.c:856
+#: plugins/HardwareDevices/main.c:704
+#: plugins/WindowExplorer/wnddlg.c:558
+msgid "Properties"
+msgstr "属性"
+
+#: plugins/WindowExplorer/wndprp.c:2525
+msgid "Property Editor"
+msgstr "属性编辑器"
+
+#: SystemInformer/tokprp.c:2547
+msgid "Protected"
+msgstr "受保护"
+
+#: SystemInformer/memlist.c:74
+#: SystemInformer/memsrcht.c:1294
+#: SystemInformer/proctree.c:214
+#: SystemInformer/thrdstk.c:1123
+msgid "Protection"
+msgstr "保护"
+
+#: SystemInformer/netlist.c:135
+#: plugins/ExtendedTools/fwtab.c:341
+msgid "Protocol"
+msgstr "协议"
+
+#: SystemInformer/prpgwmi.c:2544
+msgid "Provider"
+msgstr "提供程序"
+
+#: SystemInformer/mainwnd.c:3652
+#: plugins/ToolStatus/main.c:1266
+#: plugins/ToolStatus/main.c:1415
+msgid "R&estart"
+msgstr "重启(&E)"
+
+#: SystemInformer/mainwnd.c:3673
+msgid "R&estart (Critical)"
+msgstr "重启（关键）(&E)"
+
+#: SystemInformer/mainwnd.c:3670
+msgid "R&estart (Native)"
+msgstr "重启（原生）(&E)"
+
+#: plugins/HardwareDevices/HardwareDevices.rc:205
+#: plugins/HardwareDevices/main.c:118
+msgid "RAPL Devices"
+msgstr "RAPL 能耗设备"
+
+#: tools/peview/pedirprp.c:1135
+#: tools/peview/pesectionprp.c:1309
+msgid "RAW (end)"
+msgstr "RAW（结束）"
+
+#: tools/peview/pesectionprp.c:1310
+msgid "RAW (size)"
+msgstr "RAW（大小）"
+
+#: tools/peview/pedirprp.c:1134
+#: tools/peview/pesectionprp.c:1308
+msgid "RAW (start)"
+msgstr "RAW（起始）"
+
+#: SystemInformer/thrdlist.c:146
+msgid "RPC usage"
+msgstr "RPC 使用"
+
+#: tools/peview/expprp.c:1137
+#: tools/peview/impprp.c:1086
+#: tools/peview/pdbprp.c:673
+#: tools/peview/pedynrelocprp.c:1156
+#: tools/peview/strings.c:872
+msgid "RVA"
+msgstr "RVA"
+
+#: tools/peview/pedirprp.c:1137
+#: tools/peview/pesectionprp.c:1313
+#: tools/peview/resprp.c:1172
+msgid "RVA (end)"
+msgstr "RVA（结束）"
+
+#: tools/peview/pesectionprp.c:1314
+msgid "RVA (size)"
+msgstr "RVA（大小）"
+
+#: tools/peview/pedirprp.c:1136
+#: tools/peview/pesectionprp.c:1312
+#: tools/peview/resprp.c:1171
+msgid "RVA (start)"
+msgstr "RVA（起始）"
+
+#: SystemInformer/tokprp.c:2824
+#: SystemInformer/tokprp.c:2840
+msgid "Re&set"
+msgstr "重置(&S)"
+
+#: plugins/ExtendedTools/disktab.c:318
+msgid "Read bytes"
+msgstr "读取字节"
+
+#: plugins/ExtendedTools/disktab.c:315
+msgid "Read rate"
+msgstr "读取速率"
+
+#: plugins/ExtendedTools/disktab.c:312
+msgid "Read rate average"
+msgstr "平均读取速率"
+
+#: SystemInformer/prpgmem.c:939
+msgid "Read/Write &address..."
+msgstr "读写地址(&A)..."
+
+#: SystemInformer/memsrcht.c:1754
+msgid "Read/Write memory"
+msgstr "读写内存"
+
+#: SystemInformer/mwpgproc.c:1055
+#: SystemInformer/procprp.c:618
+msgid "Reduce working &set"
+msgstr "缩减工作集(&S)"
+
+#: SystemInformer/hndllist.c:101
+msgid "Reference count"
+msgstr "引用计数"
+
+#: SystemInformer/proctree.c:235
+msgid "References"
+msgstr "引用"
+
+#: SystemInformer/SystemInformer.rc:887
+#: plugins/ToolStatus/toolbar.c:1117
+#: tools/peview/strings.c:1174
+msgid "Refresh"
+msgstr "刷新"
+
+#: SystemInformer/memsrcht.c:1836
+msgid "Refresh\bF5"
+msgstr "刷新\bF5"
+
+#: SystemInformer/mainwnd.c:3750
+#: SystemInformer/miniinfo.c:1318
+msgid "Refresh a&utomatically\bF6"
+msgstr "自动刷新(&U)\bF6"
+
+#: SystemInformer/mainwnd.c:3742
+msgid "Refresh i&nterval"
+msgstr "刷新间隔(&N)"
+
+#: SystemInformer/memrslt.c:459
+msgid "Regex (case-insensitive)..."
+msgstr "正则表达式（不区分大小写）..."
+
+#: plugins/OnlineChecks/OnlineChecks.rc:79
+msgid "Regex matched against the full file path; automatic scanning only."
+msgstr "使用正则表达式匹配完整文件路径，仅适用于自动扫描。"
+
+#: SystemInformer/memrslt.c:458
+msgid "Regex..."
+msgstr "正则表达式..."
+
+#: SystemInformer/memlist.c:88
+msgid "Region type"
+msgstr "区域类型"
+
+#: SystemInformer/prpgthrd.c:537
+msgid "Registe&rs"
+msgstr "寄存器(&R)"
+
+#: SystemInformer/proctree.c:167
+msgid "Relative start time"
+msgstr "相对启动时间"
+
+#: SystemInformer/actions.c:1335
+msgid "Rem&ote control"
+msgstr "远程控制(&O)"
+
+#: SystemInformer/options.c:1645
+msgid "Remember last selected window"
+msgstr "记住上次选择的页签"
+
+#: SystemInformer/netlist.c:133
+#: plugins/ExtendedTools/fwtab.c:338
+msgid "Remote address"
+msgstr "远程地址"
+
+#: plugins/ExtendedTools/fwtab.c:348
+msgid "Remote address class"
+msgstr "远程地址类"
+
+#: plugins/ExtendedTools/fwtab.c:350
+msgid "Remote address scope"
+msgstr "远程地址作用域"
+
+#: SystemInformer/netlist.c:141
+#: plugins/ExtendedTools/fwtab.c:340
+msgid "Remote hostname"
+msgstr "远程主机名"
+
+#: SystemInformer/netlist.c:134
+#: plugins/ExtendedTools/fwtab.c:339
+msgid "Remote port"
+msgstr "远程端口"
+
+#: plugins/ExtendedTools/fwtab.c:353
+msgid "Remote port service"
+msgstr "远程端口服务"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:64
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:81
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:98
+#: plugins/OnlineChecks/OnlineChecks.rc:81
+msgid "Remove"
+msgstr "移除"
+
+#: plugins/ExtendedTools/reparse.c:1422
+msgid "Remove..."
+msgstr "移除..."
+
+#: SystemInformer/SystemInformer.rc:772
+msgid "Removed objects:"
+msgstr "已移除对象："
+
+#: SystemInformer/SystemInformer.rc:1020
+msgid "Rename"
+msgstr "重命名"
+
+#: SystemInformer/mainwnd.c:5040
+#: SystemInformer/mwpgproc.c:979
+#: SystemInformer/procprp.c:542
+msgid "Res&tart"
+msgstr "重启(&T)"
+
+#: SystemInformer/mainwnd.c:5038
+#: SystemInformer/mwpgproc.c:975
+#: SystemInformer/procprp.c:538
+#: SystemInformer/prpgthrd.c:528
+#: SystemInformer/prpgwmi.c:1906
+msgid "Res&ume"
+msgstr "恢复(&U)"
+
+#: SystemInformer/SystemInformer.rc:1684
+msgid "Reset"
+msgstr "重置"
+
+#: SystemInformer/SystemInformer.rc:792
+msgid "Reset layout"
+msgstr "重置布局"
+
+#: SystemInformer/mainwnd.c:4246
+msgid "Reset persistent layout"
+msgstr "重置持久布局"
+
+#: SystemInformer/appsup.c:1890
+#: phlib/extlv.c:251
+#: tools/peview/misc.c:471
+msgid "Reset sort"
+msgstr "重置排序"
+
+#: SystemInformer/options.c:1651
+msgid "Resolve DNS over HTTPS (DoH)"
+msgstr "通过 HTTPS (DoH) 解析 DNS"
+
+#: plugins/ToolStatus/ToolStatus.rc:57
+msgid "Resolve ghost windows to hung windows"
+msgstr "定位幽灵窗口对应的无响应窗口"
+
+#: SystemInformer/options.c:1650
+msgid "Resolve network addresses"
+msgstr "解析网络地址"
+
+#: plugins/ExtendedTools/disktab.c:322
+msgid "Response time (ms)"
+msgstr "响应时间（毫秒）"
+
+#: plugins/ExtendedServices/svcpnp.c:273
+#: plugins/HardwareDevices/deviceprops.c:382
+#: plugins/HardwareDevices/devicetree.c:846
+#: plugins/HardwareDevices/main.c:689
+msgid "Restart"
+msgstr "重启"
+
+#: SystemInformer/mainwnd.c:3653
+#: plugins/ToolStatus/main.c:1267
+#: plugins/ToolStatus/main.c:1416
+msgid "Restart to advanced options"
+msgstr "重启到高级选项"
+
+#: plugins/ToolStatus/main.c:1268
+#: plugins/ToolStatus/main.c:1417
+msgid "Restart to boot &options"
+msgstr "重启到启动选项(&O)"
+
+#: SystemInformer/actions.c:1015
+msgid "Restart to boot application"
+msgstr "重启到启动应用程序"
+
+#: SystemInformer/mainwnd.c:3654
+msgid "Restart to boot options"
+msgstr "重启到启动选项"
+
+#: SystemInformer/actions.c:1066
+msgid "Restart to firmware application"
+msgstr "重启到固件应用程序"
+
+#: SystemInformer/mainwnd.c:3655
+#: plugins/ToolStatus/main.c:1269
+#: plugins/ToolStatus/main.c:1418
+msgid "Restart to firmware options"
+msgstr "重启到固件选项"
+
+#: plugins/WindowExplorer/wnddlg.c:524
+msgid "Restore"
+msgstr "还原"
+
+#: SystemInformer/options.c:1566
+msgid "Restore default..."
+msgstr "恢复默认..."
+
+#: SystemInformer/informerwnd.c:3061
+msgid "Result"
+msgstr "结果"
+
+#: SystemInformer/mwpgproc.c:976
+#: SystemInformer/procprp.c:539
+msgid "Resume tree"
+msgstr "恢复树"
+
+#: SystemInformer/thrdstk.c:1118
+#: SystemInformer/thrdstks.c:1596
+msgid "Return address"
+msgstr "返回地址"
+
+#: plugins/AgentTools/AgentTools.rc:76
+msgid "Revoke grants"
+msgstr "撤销授权"
+
+#: plugins/ExtendedTools/fwtab.c:332
+msgid "Rule"
+msgstr "规则"
+
+#: SystemInformer/mwpgproc.c:1057
+#: SystemInformer/procprp.c:620
+msgid "Run &as this user..."
+msgstr "以该用户身份运行(&A)..."
+
+#: SystemInformer/mainwnd.c:3693
+msgid "Run &as...\bCtrl+Shift+R"
+msgstr "运行身份(&A)...\bCtrl+Shift+R"
+
+#: SystemInformer/mainwnd.c:3694
+msgid "Run as &package...\bCtrl+Shift+P"
+msgstr "以包身份运行(&P)...\bCtrl+Shift+P"
+
+#: SystemInformer/thrdstk.c:1617
+msgid "S&hadow stack..."
+msgstr "影子堆栈(&H)..."
+
+#: SystemInformer/prpgwmi.c:1913
+msgid "S&tatistics"
+msgstr "统计信息(&T)"
+
+#: SystemInformer/mwpgsrv.c:407
+#: SystemInformer/mwpgsrv.c:478
+#: SystemInformer/srvctl.c:143
+#: SystemInformer/srvctl.c:151
+msgid "S&top"
+msgstr "停止(&T)"
+
+#: SystemInformer/usrlist.c:1107
+msgid "SID"
+msgstr "SID"
+
+#: tools/peview/secprp.c:207
+msgid "SPC program name"
+msgstr "SPC 程序名称"
+
+#: tools/peview/secprp.c:208
+msgid "SPC publisher/more-information URL"
+msgstr "SPC 发布者/详细信息 URL"
+
+#: tools/peview/pedirprp.c:1143
+#: tools/peview/pesectionprp.c:1318
+msgid "SSDEEP"
+msgstr "SSDEEP"
+
+#: SystemInformer/mwpgproc.c:156
+msgid "Sa&ve column set..."
+msgstr "保存列集(&V)..."
+
+#: tools/peview/secprp.c:1713
+msgid "Save certificate..."
+msgstr "保存证书..."
+
+#: tools/peview/resprp.c:622
+msgid "Save resource..."
+msgstr "保存资源..."
+
+#: SystemInformer/prpgmem.c:946
+#: SystemInformer/prpgmod.c:1012
+#: SystemInformer/prpgthrd.c:1695
+msgid "Save..."
+msgstr "保存..."
+
+#: plugins/OnlineChecks/OnlineChecks.rc:78
+msgid "Scan exclusions"
+msgstr "扫描排除项"
+
+#: SystemInformer/mwpgproc.c:123
+msgid "Scrol&l to new processes"
+msgstr "滚动到新进程(&L)"
+
+#: phlib/controls/scrollbar.c:621
+msgid "Scroll Here"
+msgstr "滚动到此处"
+
+#: SystemInformer/mwpgproc.c:1071
+#: SystemInformer/procprp.c:625
+#: plugins/HardwareDevices/devicetree.c:841
+#: plugins/HardwareDevices/main.c:692
+msgid "Search &online\bCtrl+M"
+msgstr "联机搜索(&O)\bCtrl+M"
+
+#: plugins/HardwareDevices/devicetree.c:61
+msgid "Search Devices"
+msgstr "搜索设备"
+
+#: plugins/ExtendedTools/disktab.c:23
+msgid "Search Disk"
+msgstr "搜索磁盘"
+
+#: plugins/ExtendedTools/fwtab.c:59
+msgid "Search Firewall"
+msgstr "搜索防火墙"
+
+#: plugins/ToolStatus/main.c:377
+msgid "Search Network (Ctrl+K)"
+msgstr "搜索网络 (Ctrl+K)"
+
+#: plugins/ToolStatus/main.c:371
+#: plugins/ToolStatus/toolbar.c:422
+msgid "Search Processes (Ctrl+K)"
+msgstr "搜索进程 (Ctrl+K)"
+
+#: plugins/ToolStatus/main.c:374
+msgid "Search Services (Ctrl+K)"
+msgstr "搜索服务 (Ctrl+K)"
+
+#: plugins/ToolStatus/main.c:219
+msgid "Search box"
+msgstr "搜索框"
+
+#: plugins/ToolStatus/main.c:385
+msgid "Search disabled"
+msgstr "搜索已禁用"
+
+#: plugins/HardwareDevices/devicetree.c:842
+#: plugins/HardwareDevices/main.c:693
+msgid "Search driver update"
+msgstr "搜索驱动程序更新"
+
+#: SystemInformer/SystemInformer.rc:740
+msgid "Search engine:"
+msgstr "搜索引擎："
+
+#: tools/peview/pdbprp.c:679
+#: tools/peview/pedirprp.c:1140
+#: tools/peview/pedynrelocprp.c:1159
+#: tools/peview/strings.c:871
+msgid "Section"
+msgstr "节"
+
+#: SystemInformer/prpghndl.c:166
+#: plugins/HardwareDevices/main.c:702
+msgid "Secu&rity"
+msgstr "安全(&R)"
+
+#: SystemInformer/procprp.c:629
+msgid "Security"
+msgstr "安全"
+
+#: phlib/controls/searchbox.c:1299
+msgid "Select All"
+msgstr "全选"
+
+#: plugins/HardwareDevices/HardwareDevices.rc:97
+msgid "Select disk devices to show on the system information window:"
+msgstr "选择要在系统信息窗口显示的磁盘设备："
+
+#: plugins/HardwareDevices/HardwareDevices.rc:209
+msgid "Select energy devices to show on the system information window:"
+msgstr "选择要在系统信息窗口显示的能耗设备："
+
+#: plugins/HardwareDevices/HardwareDevices.rc:270
+msgid "Select graphics devices to show on the system information window:"
+msgstr "选择要在系统信息窗口显示的图形设备："
+
+#: plugins/HardwareDevices/HardwareDevices.rc:57
+msgid "Select network devices to show on the system information window:"
+msgstr "选择要在系统信息窗口显示的网络设备："
+
+#: plugins/ToolStatus/ToolStatus.rc:66
+msgid "Select the graph to show on the taskbar:"
+msgstr "选择要在任务栏显示的图表："
+
+#: SystemInformer/actions.c:1336
+msgid "Send &message..."
+msgstr "发送消息(&M)..."
+
+#: plugins/AgentTools/AgentTools.rc:57
+msgid "Serve agent tools (MCP) for this session"
+msgstr "为当前会话提供智能体工具（MCP）"
+
+#: SystemInformer/modlist.c:116
+#: SystemInformer/thrdlist.c:103
+msgid "Service"
+msgstr "服务"
+
+#: SystemInformer/mainwnd.c:3787
+msgid "Service Control Manager"
+msgstr "服务控制管理器"
+
+#: plugins/ExtendedTools/fwtab.c:357
+msgid "Service SIDs"
+msgstr "服务 SID"
+
+#: SystemInformer/mainwnd.c:703
+#: SystemInformer/mwpgsrv.c:110
+#: SystemInformer/proctree.c:239
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:70
+msgid "Services"
+msgstr "服务"
+
+#: SystemInformer/proctree.c:146
+#: SystemInformer/usrlist.c:1101
+msgid "Session ID"
+msgstr "会话 ID"
+
+#: plugins/AgentTools/options.c:1358
+msgid "Session grants"
+msgstr "会话授权"
+
+#: SystemInformer/options.c:2485
+msgid "Setting Editor"
+msgstr "设置编辑器"
+
+#: SystemInformer/actions.c:8033
+msgid "Setting handle attributes requires a connection to the kernel driver."
+msgstr "设置句柄属性需要连接到内核驱动。"
+
+#: SystemInformer/mainwnd.c:4240
+msgid "Settings"
+msgstr "设置"
+
+#: SystemInformer/prpgthrd.c:538
+#: SystemInformer/thrdstk.c:1129
+msgid "Shadow stack"
+msgstr "影子堆栈"
+
+#: SystemInformer/thrdstk.c:1768
+msgid "Shadow stack..."
+msgstr "影子堆栈..."
+
+#: SystemInformer/memlist.c:78
+#: SystemInformer/proctree.c:142
+msgid "Shareable WS"
+msgstr "可共享工作集"
+
+#: SystemInformer/memlist.c:79
+#: SystemInformer/proctree.c:141
+msgid "Shared WS"
+msgstr "共享工作集"
+
+#: SystemInformer/proctree.c:228
+msgid "Shared commit"
+msgstr "共享提交"
+
+#: SystemInformer/proctree.c:240
+msgid "Short user name"
+msgstr "短用户名"
+
+#: SystemInformer/mainwnd.c:3695
+msgid "Show &details for all processes"
+msgstr "显示所有进程的详细信息(&D)"
+
+#: SystemInformer/mwpgproc.c:126
+msgid "Show CPU &below 0.01"
+msgstr "显示低于 0.01 的 CPU 占用(&B)"
+
+#: SystemInformer/options.c:1661
+msgid "Show advanced options"
+msgstr "显示高级选项"
+
+#: SystemInformer/memcfg.c:1142
+msgid "Show all-valid (no CFG) ranges"
+msgstr "显示全部有效（无 CFG）范围"
+
+#: plugins/ExtendedTools/pooldialog.c:350
+msgid "Show allocations"
+msgstr "显示分配"
+
+#: SystemInformer/SystemInformer.rc:1022
+msgid "Show commit charge instead of physical memory in summary view"
+msgstr "在概览中显示已提交内存"
+
+#: plugins/WindowExplorer/wnddlg.c:1375
+#: plugins/WindowExplorer/wnddlg.c:2470
+msgid "Show desktop windows"
+msgstr "显示桌面窗口"
+
+#: plugins/ToolStatus/toolbar.c:1135
+msgid "Show details for all processes"
+msgstr "显示所有进程的详细信息"
+
+#: plugins/HardwareDevices/HardwareDevices.rc:269
+#: plugins/HardwareDevices/HardwareDevices.rc:56
+msgid "Show hidden adapters"
+msgstr "显示隐藏的适配器"
+
+#: plugins/HardwareDevices/HardwareDevices.rc:98
+msgid "Show hidden devices"
+msgstr "显示隐藏的设备"
+
+#: SystemInformer/memcfg.c:1140
+msgid "Show image CFG targets"
+msgstr "显示映像 CFG 目标"
+
+#: SystemInformer/memcfg.c:1141
+msgid "Show modified/allowed targets"
+msgstr "显示已修改/允许的目标"
+
+#: plugins/HardwareDevices/HardwareDevices.rc:58
+msgid "Show physical adapters"
+msgstr "显示物理适配器"
+
+#: SystemInformer/options.c:1652
+msgid "Show tooltips instantly"
+msgstr "立即显示工具提示"
+
+#: plugins/Updater/Updater.rc:67
+msgid "Show update notifications instead of update prompts"
+msgstr "以通知形式显示更新提示"
+
+#: plugins/Updater/Updater.rc:63
+msgid "Show update prompt before main window"
+msgstr "在打开主窗口前提示更新"
+
+#: SystemInformer/mainwnd.c:3665
+#: plugins/ToolStatus/main.c:1271
+#: plugins/ToolStatus/main.c:1420
+msgid "Shu&t down"
+msgstr "关机(&T)"
+
+#: SystemInformer/mainwnd.c:3674
+msgid "Shu&t down (Critical)"
+msgstr "关机（关键）(&T)"
+
+#: SystemInformer/mainwnd.c:3671
+msgid "Shu&t down (Native)"
+msgstr "关机（原生）(&T)"
+
+#: SystemInformer/memlist.c:84
+msgid "Signing level"
+msgstr "签名级别"
+
+#: SystemInformer/SystemInformer.rc:786
+#: SystemInformer/options.c:1656
+msgid "Single-click tray icons"
+msgstr "单击托盘图标"
+
+#: SystemInformer/memlist.c:73
+#: SystemInformer/modlist.c:93
+#: tools/peview/pdbprp.c:676
+#: tools/peview/pedirprp.c:1138
+#: tools/peview/resprp.c:1173
+#: tools/peview/secprp.c:204
+msgid "Size"
+msgstr "大小"
+
+#: SystemInformer/appsup.c:1874
+#: phlib/extlv.c:246
+#: tools/peview/misc.c:455
+msgid "Size all columns to fit"
+msgstr "调整所有列宽以适应"
+
+#: SystemInformer/appsup.c:1873
+#: phlib/extlv.c:245
+#: tools/peview/misc.c:454
+msgid "Size column to fit"
+msgstr "调整列宽以适应"
+
+#: tools/peview/strings.c:1169
+msgid "Skip .text section"
+msgstr "跳过 .text 节"
+
+#: plugins/Updater/Updater.rc:65
+msgid "Skip check for updates and search automatically"
+msgstr "跳过更新检查并自动搜索"
+
+#: tools/peview/strings.c:1170
+msgid "Skip high entropy sections"
+msgstr "跳过高熵节"
+
+#: tools/peview/strings.c:1171
+msgid "Skip strings with numbers"
+msgstr "跳过含数字的字符串"
+
+#: tools/peview/strings.c:1172
+msgid "Skip strings with symbols"
+msgstr "跳过含符号的字符串"
+
+#: tools/peview/pedirprp.c:1139
+#: tools/peview/pesectionprp.c:1311
+msgid "Slack space"
+msgstr "松弛空间"
+
+#: plugins/ExtendedServices/svcpnp.c:278
+#: plugins/HardwareDevices/devicetree.c:851
+#: plugins/HardwareDevices/main.c:697
+msgid "Software"
+msgstr "软件"
+
+#: SystemInformer/mwpgproc.c:124
+msgid "Sort &child processes"
+msgstr "排序子进程(&C)"
+
+#: SystemInformer/mwpgproc.c:125
+msgid "Sort &root processes"
+msgstr "排序根进程(&R)"
+
+#: SystemInformer/mainwnd.c:4111
+msgid "St&arted services"
+msgstr "已启动的服务(&A)"
+
+#: SystemInformer/mainwnd.c:4112
+msgid "St&opped services"
+msgstr "已停止的服务(&O)"
+
+#: SystemInformer/thrdstk.c:1111
+#: SystemInformer/thrdstks.c:1589
+msgid "Stack address"
+msgstr "堆栈地址"
+
+#: SystemInformer/thrdstk.c:1113
+#: SystemInformer/thrdstks.c:1591
+msgid "Stack parameter #1"
+msgstr "堆栈参数 #1"
+
+#: SystemInformer/thrdstk.c:1114
+#: SystemInformer/thrdstks.c:1592
+msgid "Stack parameter #2"
+msgstr "堆栈参数 #2"
+
+#: SystemInformer/thrdstk.c:1115
+#: SystemInformer/thrdstks.c:1593
+msgid "Stack parameter #3"
+msgstr "堆栈参数 #3"
+
+#: SystemInformer/thrdstk.c:1116
+#: SystemInformer/thrdstks.c:1594
+msgid "Stack parameter #4"
+msgstr "堆栈参数 #4"
+
+#: SystemInformer/thrdlist.c:133
+msgid "Stack usage"
+msgstr "堆栈使用"
+
+#: SystemInformer/thrdstk.c:1125
+msgid "Stack valid"
+msgstr "堆栈有效"
+
+#: SystemInformer/mainwnd.c:3780
+msgid "Start &Performance Monitor"
+msgstr "启动性能监视器(&P)"
+
+#: SystemInformer/mainwnd.c:3779
+msgid "Start &Resource Monitor"
+msgstr "启动资源监视器(&R)"
+
+#: SystemInformer/mainwnd.c:3778
+msgid "Start &Task Manager"
+msgstr "启动任务管理器(&T)"
+
+#: SystemInformer/thrdstks.c:1600
+msgid "Start address"
+msgstr "起始地址"
+
+#: SystemInformer/thrdlist.c:144
+msgid "Start address (Native)"
+msgstr "起始地址（原生）"
+
+#: SystemInformer/thrdlist.c:100
+msgid "Start address (Win32)"
+msgstr "起始地址（Win32）"
+
+#: SystemInformer/thrdstks.c:1601
+msgid "Start address (symbolic)"
+msgstr "起始地址（符号）"
+
+#: SystemInformer/options.c:1632
+msgid "Start hidden"
+msgstr "启动时隐藏"
+
+#: SystemInformer/informerwnd.c:3054
+#: SystemInformer/proctree.c:237
+msgid "Start key"
+msgstr "启动键"
+
+#: SystemInformer/thrdlist.c:106
+msgid "Start module"
+msgstr "起始模块"
+
+#: SystemInformer/mwpgsrv.c:133
+msgid "Start t&ype"
+msgstr "启动类型(&Y)"
+
+#: SystemInformer/proctree.c:160
+msgid "Start time"
+msgstr "启动时间"
+
+#: SystemInformer/srvlist.c:150
+msgid "Start type"
+msgstr "启动类型"
+
+#: SystemInformer/options.c:1631
+msgid "Start when I log on"
+msgstr "登录时启动"
+
+#: plugins/OnlineChecks/OnlineChecks.rc:65
+msgid "Startup delay (seconds):"
+msgstr "启动延迟（秒）："
+
+#: SystemInformer/netlist.c:136
+#: SystemInformer/thrdlist.c:114
+msgid "State"
+msgstr "状态"
+
+#: SystemInformer/prpghndl.c:820
+msgid "Statistics"
+msgstr "统计信息"
+
+#: SystemInformer/srvlist.c:149
+#: plugins/ExtendedTools/waitchain.c:937
+msgid "Status"
+msgstr "状态"
+
+#: SystemInformer/memsrcht.c:1293
+#: tools/peview/strings.c:875
+msgid "String"
+msgstr "字符串"
+
+#: SystemInformer/prpgmem.c:942
+#: SystemInformer/prpgmod.c:1011
+msgid "Strings..."
+msgstr "字符串..."
+
+#: plugins/DotNetTools/asmpage.c:1114
+msgid "Structure"
+msgstr "结构"
+
+#: tools/peview/secprp.c:206
+msgid "SubjectPublicKeyInfo (SHA-256)"
+msgstr "SubjectPublicKeyInfo (SHA-256)"
+
+#: SystemInformer/proctree.c:212
+msgid "Subprocesses"
+msgstr "子进程"
+
+#: SystemInformer/proctree.c:204
+msgid "Subsystem"
+msgstr "子系统"
+
+#: plugins/UserNotes/main.c:1013
+#: plugins/UserNotes/main.c:939
+#: plugins/UserNotes/main.c:976
+msgid "Successfully deleted the IFEO key."
+msgstr "已成功删除 IFEO 注册表项。"
+
+#: SystemInformer/mwpgproc.c:974
+#: SystemInformer/procprp.c:537
+msgid "Suspend tree"
+msgstr "挂起树"
+
+#: SystemInformer/thrdstks.c:1583
+#: tools/peview/pdbprp.c:674
+#: tools/peview/pedynrelocprp.c:1160
+msgid "Symbol"
+msgstr "符号"
+
+#: tools/peview/expprp.c:1142
+msgid "Symbol name"
+msgstr "符号名称"
+
+#: SystemInformer/SystemInformer.rc:759
+msgid "Symbol path:"
+msgstr "符号路径："
+
+#: SystemInformer/tokprp.c:2548
+msgid "System"
+msgstr "系统"
+
+#: SystemInformer/mainwnd.c:4350
+msgid "System &information"
+msgstr "系统信息(&I)"
+
+#: SystemInformer/mainwnd.c:3719
+msgid "System &information\bCtrl+I"
+msgstr "系统信息(&I)\bCtrl+I"
+
+#: SystemInformer/main.c:1012
+msgid "System Informer has crashed :(\r\n\r\n%s"
+msgstr "System Informer 已崩溃 :(\r\n\r\n%s"
+
+#: SystemInformer/options.c:1570
+msgid "System Informer is not the default Task Manager:"
+msgstr "System Informer 不是默认任务管理器："
+
+#: SystemInformer/SystemInformer.rc:758
+#: SystemInformer/options.c:1565
+msgid "System Informer is the default Task Manager:"
+msgstr "System Informer 是默认任务管理器："
+
+#: SystemInformer/main.c:1558
+msgid "System Informer's settings file is corrupt. Do you want to reset it?"
+msgstr "System Informer 的设置文件已损坏。要重置它吗？"
+
+#: plugins/ToolStatus/toolbar.c:1123
+msgid "System information"
+msgstr "系统信息"
+
+#: SystemInformer/mainwnd.c:5026
+msgid "T&erminate"
+msgstr "终止(&E)"
+
+#: SystemInformer/mwpgproc.c:971
+#: SystemInformer/procprp.c:534
+#: SystemInformer/prpgthrd.c:526
+msgid "T&erminate\bDel"
+msgstr "终止(&E)\bDel"
+
+#: SystemInformer/mainwnd.c:3782
+msgid "T&erminate WSL processes"
+msgstr "终止 WSL 进程(&E)"
+
+#: SystemInformer/mainwnd.c:4109
+msgid "T&erminated processes"
+msgstr "已终止的进程(&E)"
+
+#: SystemInformer/informerwnd.c:3053
+#: SystemInformer/thrdlist.c:97
+#: SystemInformer/thrdstks.c:1585
+msgid "TID"
+msgstr "TID"
+
+#: SystemInformer/thrdlist.c:141
+msgid "TID (LXSS)"
+msgstr "TID (LXSS)"
+
+#: SystemInformer/thrdlist.c:119
+msgid "TID (hex)"
+msgstr "TID（十六进制）"
+
+#: tools/peview/pedirprp.c:1144
+#: tools/peview/pesectionprp.c:1319
+msgid "TLSH"
+msgstr "TLSH"
+
+#: plugins/NetworkTools/tracetree.c:598
+msgid "TTL"
+msgstr "TTL"
+
+#: tools/peview/pdbprp.c:675
+msgid "Tag"
+msgstr "标记"
+
+#: plugins/ExtendedTools/pooltree.c:950
+msgid "Tag Name"
+msgstr "标记名称"
+
+#: plugins/ToolStatus/ToolStatus.rc:74
+msgid "Taskbar configuration"
+msgstr "任务栏设置"
+
+#: SystemInformer/mainwnd.c:3788
+msgid "Terminal Server Listener"
+msgstr "终端服务器侦听器"
+
+#: SystemInformer/prpgvdm.c:374
+msgid "Terminate"
+msgstr "终止"
+
+#: SystemInformer/mwpgproc.c:972
+#: SystemInformer/procprp.c:535
+msgid "Terminate tree\bShift+Del"
+msgstr "终止树\bShift+Del"
+
+#: plugins/WindowExplorer/wndtree.c:132
+msgid "Text"
+msgstr "文本"
+
+#: SystemInformer/mwpgproc.c:978
+#: SystemInformer/procprp.c:541
+msgid "Thaw"
+msgstr "解冻"
+
+#: SystemInformer/mdump.c:517
+msgid "The 32-bit version of System Informer could not be located."
+msgstr "未找到 32 位版本的 System Informer。"
+
+#: plugins/NetworkTools/update.c:841
+msgid "The GeoLite updater doesn't support legacy versions of Windows."
+msgstr "GeoLite 更新程序不支持旧版 Windows。"
+
+#: plugins/ExtendedServices/trigger.c:1463
+msgid "The custom subtype is invalid."
+msgstr "自定义子类型无效。"
+
+#: plugins/ToolStatus/main.c:862
+#: plugins/ToolStatus/main.c:877
+msgid "The process (PID %lu) does not exist."
+msgstr "进程（PID %lu）不存在。"
+
+#: SystemInformer/findobj.c:1636
+#: SystemInformer/logwnd.c:421
+#: SystemInformer/mainwnd.c:2517
+#: SystemInformer/mainwnd.c:2697
+#: SystemInformer/mainwnd.c:5098
+#: SystemInformer/mainwnd.c:5119
+#: SystemInformer/mainwnd.c:5138
+#: SystemInformer/mainwnd.c:5410
+#: SystemInformer/miniinfo.c:2407
+#: SystemInformer/ntobjprp.c:683
+#: SystemInformer/prpggen.c:892
+#: SystemInformer/prpggen.c:908
+#: SystemInformer/prpghndl.c:734
+#: SystemInformer/srvctl.c:638
+#: plugins/ExtendedTools/fwtab.c:2004
+#: plugins/ExtendedTools/waitchain.c:545
+#: plugins/WindowExplorer/wnddlg.c:1692
+#: plugins/WindowExplorer/wnddlg.c:1717
+#: plugins/WindowExplorer/wnddlg.c:787
+#: plugins/WindowExplorer/wnddlg.c:812
+msgid "The process does not exist."
+msgstr "该进程不存在。"
+
+#: plugins/OnlineChecks/exclude.c:324
+msgid "The regular expression could not be compiled."
+msgstr "无法编译该正则表达式。"
+
+#: plugins/ExtendedServices/other.c:455
+msgid "The selected privilege has already been added."
+msgstr "所选特权已被添加。"
+
+#: SystemInformer/mainwnd.c:2611
+#: SystemInformer/mainwnd.c:2618
+#: SystemInformer/mainwnd.c:2719
+#: SystemInformer/mainwnd.c:5431
+#: SystemInformer/srvctl.c:733
+#: SystemInformer/srvctl.c:740
+msgid "The service does not exist."
+msgstr "该服务不存在。"
+
+#: SystemInformer/options.c:2579
+msgid "The value is outside the schema's supported values."
+msgstr "该值超出了架构支持的范围。"
+
+#: plugins/WindowExplorer/wnddlg.c:2807
+#: plugins/WindowExplorer/wnddlg.c:2864
+msgid "The window does not exist."
+msgstr "该窗口不存在。"
+
+#: plugins/HardwareDevices/gpunodes.c:136
+msgid "There are no graphics nodes to display."
+msgstr "没有可显示的图形节点。"
+
+#: plugins/ExtendedTools/thrdact.c:44
+msgid "There is no synchronous I/O to cancel."
+msgstr "没有可取消的同步 I/O。"
+
+#: SystemInformer/mwpgproc.c:318
+msgid "This filter cannot function because digital signature checking is not enabled.\r\n%s"
+msgstr "此筛选器无法工作，因为未启用数字签名检查。\r\n%s"
+
+#: plugins/OnlineChecks/exclude.c:304
+msgid "This looks like a wildcard path, not a regular expression."
+msgstr "这看起来像通配符路径，而不是正则表达式。"
+
+#: SystemInformer/actions.c:779
+msgid "This machine does not have UEFI support."
+msgstr "此计算机不支持 UEFI。"
+
+#: plugins/UserNotes/main.c:1369
+#: plugins/UserNotes/main.c:1425
+msgid "This process has multi-group affinity, %s"
+msgstr "该进程具有多组关联性，%s"
+
+#: plugins/WindowExplorer/wndtree.c:134
+msgid "Thread"
+msgstr "线程"
+
+#: SystemInformer/proctree.c:234
+msgid "Thread local storage"
+msgstr "线程本地存储"
+
+#: SystemInformer/thrdstks.c:1603
+msgid "Thread name"
+msgstr "线程名称"
+
+#: plugins/ExtendedTools/waitchain.c:935
+msgid "ThreadId"
+msgstr "线程 ID"
+
+#: SystemInformer/proctree.c:151
+msgid "Threads"
+msgstr "线程"
+
+#: tools/peview/secprp.c:203
+msgid "Thumbprint"
+msgstr "指纹"
+
+#: SystemInformer/informerwnd.c:3049
+msgid "Time"
+msgstr "时间"
+
+#: SystemInformer/prpgthrd.c:542
+msgid "Time &critical"
+msgstr "关键时间(&C)"
+
+#: plugins/NetworkTools/tracetree.c:599
+msgid "Time 1"
+msgstr "时间 1"
+
+#: plugins/NetworkTools/tracetree.c:600
+msgid "Time 2"
+msgstr "时间 2"
+
+#: plugins/NetworkTools/tracetree.c:601
+msgid "Time 3"
+msgstr "时间 3"
+
+#: plugins/NetworkTools/tracetree.c:602
+msgid "Time 4"
+msgstr "时间 4"
+
+#: SystemInformer/modlist.c:104
+#: SystemInformer/netlist.c:139
+#: SystemInformer/proctree.c:209
+msgid "Time stamp"
+msgstr "时间戳"
+
+#: SystemInformer/modlist.c:114
+#: SystemInformer/netlist.c:142
+#: SystemInformer/proctree.c:223
+#: SystemInformer/srvlist.c:160
+#: SystemInformer/thrdlist.c:125
+msgid "Timeline"
+msgstr "时间线"
+
+#: plugins/ExtendedTools/waitchain.c:940
+msgid "Timeout"
+msgstr "超时"
+
+#: plugins/ExtendedTools/fwtab.c:342
+msgid "Timestamp"
+msgstr "时间戳"
+
+#: tools/peview/secprp.c:202
+msgid "To"
+msgstr "至"
+
+#: plugins/AgentTools/options.c:617
+msgid "Tool"
+msgstr "工具"
+
+#: plugins/ToolStatus/main.c:2112
+msgid "ToolStatus"
+msgstr "工具栏与状态栏"
+
+#: plugins/ToolStatus/ToolStatus.rc:73
+msgid "Toolbar configuration"
+msgstr "工具栏设置"
+
+#: SystemInformer/proctree.c:161
+msgid "Total CPU time"
+msgstr "总 CPU 时间"
+
+#: SystemInformer/memlist.c:76
+msgid "Total WS"
+msgstr "总工作集"
+
+#: plugins/ExtendedTools/disktab.c:320
+msgid "Total bytes"
+msgstr "总字节"
+
+#: plugins/ExtendedTools/disktab.c:317
+msgid "Total rate"
+msgstr "总速率"
+
+#: plugins/ExtendedTools/disktab.c:314
+msgid "Total rate average"
+msgstr "平均总速率"
+
+#: plugins/NetworkTools/tracert.c:1027
+msgid "Traceroute"
+msgstr "路由跟踪"
+
+#: SystemInformer/SystemInformer.rc:790
+msgid "Transparent tray icons"
+msgstr "透明托盘图标"
+
+#: SystemInformer/SystemInformer.rc:782
+#: SystemInformer/options.c:482
+msgid "Tray Icon"
+msgstr "托盘图标"
+
+#: SystemInformer/findobj.c:570
+#: SystemInformer/hndllist.c:89
+#: SystemInformer/memlist.c:72
+#: SystemInformer/memsrcht.c:1291
+#: SystemInformer/modlist.c:99
+#: SystemInformer/options.c:3452
+#: SystemInformer/srvlist.c:148
+#: SystemInformer/thrdstk.c:1124
+#: plugins/ExtendedTools/waitchain.c:934
+#: tools/peview/pdbprp.c:672
+#: tools/peview/pedynrelocprp.c:1157
+#: tools/peview/resprp.c:1169
+#: tools/peview/secprp.c:199
+#: tools/peview/strings.c:873
+msgid "Type"
+msgstr "类型"
+
+#: SystemInformer/proctree.c:154
+msgid "USER handles"
+msgstr "USER 句柄"
+
+#: tools/peview/strings.c:1167
+msgid "UTF-16"
+msgstr "UTF-16"
+
+#: tools/peview/strings.c:1166
+msgid "UTF-8"
+msgstr "UTF-8"
+
+#: SystemInformer/prpgwmi.c:1907
+msgid "Un&load"
+msgstr "卸载(&L)"
+
+#: SystemInformer/mdump.c:253
+msgid "Unable to access the dump file"
+msgstr "无法访问转储文件"
+
+#: SystemInformer/jobprp.c:619
+msgid "Unable to add the process to the job"
+msgstr "无法将该进程添加到作业中"
+
+#: plugins/WindowExplorer/wndprp.c:2597
+msgid "Unable to add window property."
+msgstr "无法添加窗口属性。"
+
+#: SystemInformer/anawait.c:169
+msgid "Unable to analyze the thread."
+msgstr "无法分析该线程。"
+
+#: plugins/ExtendedTools/thrdact.c:49
+msgid "Unable to cancel synchronous I/O"
+msgstr "无法取消同步 I/O"
+
+#: SystemInformer/thrdstk.c:2215
+msgid "Unable to capture the thread shadow stack."
+msgstr "无法捕获线程影子堆栈。"
+
+#: SystemInformer/affinity.c:555
+msgid "Unable to change affinity settings."
+msgstr "无法更改关联性设置。"
+
+#: SystemInformer/memprot.c:145
+msgid "Unable to change memory protection"
+msgstr "无法更改内存保护"
+
+#: SystemInformer/memprot.c:108
+msgid "Unable to change memory protection."
+msgstr "无法更改内存保护。"
+
+#: SystemInformer/srvprp.c:940
+msgid "Unable to change service configuration."
+msgstr "无法更改服务配置。"
+
+#: plugins/ExtendedServices/other.c:701
+msgid "Unable to change service information."
+msgstr "无法更改服务信息。"
+
+#: plugins/ExtendedServices/recovery.c:569
+msgid "Unable to change service recovery information."
+msgstr "无法更改服务恢复信息。"
+
+#: plugins/ExtendedServices/triggpg.c:167
+msgid "Unable to change service trigger information."
+msgstr "无法更改服务触发器信息。"
+
+#: SystemInformer/prpgthrd.c:1443
+msgid "Unable to change the thread critical status."
+msgstr "无法更改线程的关键状态。"
+
+#: SystemInformer/memsrcht.c:959
+msgid "Unable to clone the process"
+msgstr "无法克隆该进程"
+
+#: SystemInformer/actions.c:6777
+#: SystemInformer/actions.c:6824
+msgid "Unable to close the TCP connection"
+msgstr "无法关闭 TCP 连接"
+
+#: SystemInformer/actions.c:6838
+msgid "Unable to close the TCP connection."
+msgstr "无法关闭 TCP 连接。"
+
+#: SystemInformer/mainwnd.c:2441
+msgid "Unable to close the window."
+msgstr "无法关闭该窗口。"
+
+#: SystemInformer/delayhook.c:2598
+#: tools/peview/delayhook.c:2268
+msgid "Unable to commit detours transaction."
+msgstr "无法提交 detours 事务。"
+
+#: SystemInformer/memrslt.c:172
+msgid "Unable to compile the regular expression."
+msgstr "无法编译正则表达式。"
+
+#: plugins/UserNotes/main.c:396
+msgid "Unable to configure IFEO priority for this image."
+msgstr "无法为该映像配置 IFEO 优先级。"
+
+#: SystemInformer/main.c:1444
+msgid "Unable to configure termination policy."
+msgstr "无法配置终止策略。"
+
+#: SystemInformer/actions.c:742
+#: SystemInformer/actions.c:746
+msgid "Unable to configure the advanced boot options."
+msgstr "无法配置高级启动选项。"
+
+#: SystemInformer/actions.c:1150
+#: SystemInformer/actions.c:1155
+#: SystemInformer/actions.c:1203
+#: SystemInformer/actions.c:1208
+msgid "Unable to configure the boot application."
+msgstr "无法配置启动应用程序。"
+
+#: SystemInformer/options.c:2284
+msgid "Unable to configure this option."
+msgstr "无法配置此选项。"
+
+#: SystemInformer/actions.c:1395
+msgid "Unable to connect to the session"
+msgstr "无法连接到会话"
+
+#: SystemInformer/hidnproc.c:528
+msgid "Unable to create a process structure for the selected process."
+msgstr "无法为所选进程创建进程结构。"
+
+#: SystemInformer/mdump.c:542
+msgid "Unable to create kernel minidump."
+msgstr "无法创建内核小型转储。"
+
+#: SystemInformer/kdump.c:494
+msgid "Unable to create live kernel dump."
+msgstr "无法创建实时内核转储。"
+
+#: SystemInformer/hidnproc.c:478
+#: SystemInformer/infodlg.c:173
+#: SystemInformer/logwnd.c:317
+#: SystemInformer/mainwnd.c:1363
+#: SystemInformer/memedit.c:418
+#: SystemInformer/memrslt.c:441
+#: SystemInformer/prpgmem.c:497
+#: SystemInformer/prpgmem.c:800
+#: SystemInformer/prpgmod.c:658
+#: SystemInformer/prpgthrd.c:917
+#: plugins/ExtendedTools/firmware_editor.c:248
+#: plugins/ExtendedTools/tpm_editor.c:236
+msgid "Unable to create the file"
+msgstr "无法创建文件"
+
+#: SystemInformer/mdump.c:705
+msgid "Unable to create the minidump"
+msgstr "无法创建小型转储"
+
+#: SystemInformer/memsrch.c:962
+msgid "Unable to create the search thread"
+msgstr "无法创建搜索线程"
+
+#: SystemInformer/srvcr.c:165
+#: SystemInformer/srvcr.c:98
+msgid "Unable to create the service."
+msgstr "无法创建该服务。"
+
+#: plugins/ExtendedTools/wswatch.c:496
+msgid "Unable to create the symbol provider."
+msgstr "无法创建符号提供程序。"
+
+#: phlib/guisup.c:4452
+msgid "Unable to create the window context."
+msgstr "无法创建窗口上下文。"
+
+#: plugins/WindowExplorer/wndprp.c:2605
+msgid "Unable to create the window property."
+msgstr "无法创建窗口属性。"
+
+#: SystemInformer/envdlg.c:1581
+#: SystemInformer/envdlg.c:1641
+#: SystemInformer/findobj.c:1833
+#: SystemInformer/ksisup.c:1836
+#: SystemInformer/main.c:207
+#: SystemInformer/memlists.c:559
+#: SystemInformer/memsrcht.c:2071
+#: SystemInformer/sysinfo.c:298
+#: SystemInformer/thrdstk.c:1338
+#: SystemInformer/thrdstks.c:1899
+#: SystemInformer/usrlist.c:1347
+#: plugins/ExtendedTools/gpudetails.c:621
+#: plugins/ExtendedTools/gpunodes.c:365
+#: plugins/ExtendedTools/npudetails.c:617
+#: plugins/ExtendedTools/npunodes.c:366
+#: plugins/ExtendedTools/objmgr.c:4011
+#: plugins/ExtendedTools/pooldialog.c:478
+#: plugins/HardwareDevices/diskdetails.c:1030
+#: plugins/HardwareDevices/gpunodes.c:146
+#: plugins/HardwareDevices/netdetails.c:876
+#: plugins/NetworkTools/update.c:880
+#: plugins/Updater/updater.c:1496
+#: plugins/WindowExplorer/wnddlg.c:105
+msgid "Unable to create the window."
+msgstr "无法创建窗口。"
+
+#: plugins/ExtendedTools/firmware.c:182
+msgid "Unable to delete firmware variable."
+msgstr "无法删除固件变量。"
+
+#: SystemInformer/envdlg.c:1335
+#: SystemInformer/prpgenv.c:2006
+#: SystemInformer/prpgenv.c:2010
+msgid "Unable to delete the environment variable."
+msgstr "无法删除环境变量。"
+
+#: SystemInformer/heapinfo.c:1247
+msgid "Unable to destroy the heap"
+msgstr "无法销毁堆"
+
+#: plugins/WindowExplorer/wnddlg.c:2705
+#: plugins/WindowExplorer/wnddlg.c:679
+msgid "Unable to destroy the window."
+msgstr "无法销毁该窗口。"
+
+#: SystemInformer/actions.c:4107
+msgid "Unable to detach the debugger."
+msgstr "无法分离调试器。"
+
+#: SystemInformer/anawait.c:203
+msgid "Unable to determine whether the thread is waiting."
+msgstr "无法确定该线程是否正在等待。"
+
+#: SystemInformer/tokprp.c:2490
+msgid "Unable to disable UIAccess flag."
+msgstr "无法禁用 UIAccess 标志。"
+
+#: SystemInformer/actions.c:1424
+msgid "Unable to disconnect the session"
+msgstr "无法断开会话"
+
+#: plugins/ToolStatus/find.c:528
+msgid "Unable to display Find dialog."
+msgstr "无法显示查找对话框。"
+
+#: plugins/NetworkTools/whois.c:1282
+msgid "Unable to display the whois window."
+msgstr "无法显示 whois 窗口。"
+
+#: plugins/WindowExplorer/wndprp.c:817
+#: plugins/WindowExplorer/wndprp.c:825
+#: plugins/WindowExplorer/wndprp.c:835
+msgid "Unable to display window properties."
+msgstr "无法显示窗口属性。"
+
+#: SystemInformer/tokprp.c:345
+msgid "Unable to duplicate the token."
+msgstr "无法复制令牌。"
+
+#: SystemInformer/memrslt.c:614
+#: SystemInformer/memrslt.c:694
+#: SystemInformer/memsrcht.c:1549
+msgid "Unable to edit memory"
+msgstr "无法编辑内存"
+
+#: SystemInformer/memedit.c:450
+#: SystemInformer/memedit.c:91
+#: SystemInformer/memedit.c:99
+msgid "Unable to edit the memory region."
+msgstr "无法编辑该内存区域。"
+
+#: SystemInformer/memlists.c:719
+msgid "Unable to empty the memory list."
+msgstr "无法清空内存列表。"
+
+#: SystemInformer/actions.c:7793
+msgid "Unable to empty the region working set."
+msgstr "无法清空该区域的工作集。"
+
+#: plugins/ExtendedTools/wswatch.c:588
+msgid "Unable to enable WS watch."
+msgstr "无法启用工作集监视。"
+
+#: plugins/ExtendedTools/firmware.c:445
+msgid "Unable to enable environment privilege."
+msgstr "无法启用环境特权。"
+
+#: SystemInformer/options.c:2301
+msgid "Unable to enable option start as admin."
+msgstr "无法启用“以管理员身份启动”选项。"
+
+#: SystemInformer/options.c:2337
+msgid "Unable to enable start as admin."
+msgstr "无法启用“以管理员身份启动”。"
+
+#: SystemInformer/hndlstat.c:74
+msgid "Unable to enumerate process handles"
+msgstr "无法枚举进程句柄"
+
+#: SystemInformer/actions.c:2070
+#: SystemInformer/actions.c:2223
+#: SystemInformer/actions.c:2458
+#: SystemInformer/actions.c:2693
+#: SystemInformer/chproc.c:78
+msgid "Unable to enumerate processes"
+msgstr "无法枚举进程"
+
+#: SystemInformer/memcfg.c:982
+msgid "Unable to enumerate the CFG bitmap."
+msgstr "无法枚举 CFG 位图。"
+
+#: plugins/ExtendedTools/reparse.c:1351
+msgid "Unable to enumerate the objects."
+msgstr "无法枚举对象。"
+
+#: SystemInformer/appsup.c:1196
+#: SystemInformer/appsup.c:1207
+#: SystemInformer/runas.c:3544
+#: SystemInformer/runaspkg.c:1012
+msgid "Unable to execute the command."
+msgstr "无法执行该命令。"
+
+#: SystemInformer/appsup.c:2542
+#: SystemInformer/appsup.c:2572
+#: SystemInformer/appsup.c:2590
+#: phlib/util.c:7757
+#: phlib/util.c:7920
+msgid "Unable to execute the program."
+msgstr "无法执行该程序。"
+
+#: plugins/Updater/utils.c:81
+msgid "Unable to execute the setup."
+msgstr "无法执行安装程序。"
+
+#: plugins/ExtendedServices/trigger.c:1433
+msgid "Unable to find the ETW publisher GUID."
+msgstr "无法找到 ETW 发布者 GUID。"
+
+#: SystemInformer/prpgmem.c:1105
+msgid "Unable to find the memory region for the selected address."
+msgstr "无法找到所选地址对应的内存区域。"
+
+#: SystemInformer/actions.c:606
+msgid "Unable to hibernate the computer."
+msgstr "无法使计算机进入休眠状态。"
+
+#: SystemInformer/main.c:1407
+msgid "Unable to initialize desktop policy."
+msgstr "无法初始化桌面策略。"
+
+#: phlib/mapldr.c:2429
+#: phlib/mapldr.c:2444
+msgid "Unable to load plugin."
+msgstr "无法加载插件。"
+
+#: tools/peview/libprp.c:35
+msgid "Unable to load the archive file"
+msgstr "无法加载归档文件"
+
+#: tools/peview/main.c:315
+#: tools/peview/main.c:317
+#: tools/peview/pdb.c:2460
+#: tools/peview/pdb.c:2482
+#: tools/peview/pdb.c:2490
+msgid "Unable to load the file."
+msgstr "无法加载该文件。"
+
+#: SystemInformer/plugin.c:372
+msgid "Unable to load the following plugin(s)"
+msgstr "无法加载以下插件"
+
+#: tools/peview/pdbprp.c:1216
+msgid "Unable to load the pdb file"
+msgstr "无法加载 pdb 文件"
+
+#: SystemInformer/main.c:1576
+msgid "Unable to load the settings file."
+msgstr "无法加载设置文件。"
+
+#: SystemInformer/thrdstk.c:1532
+#: SystemInformer/thrdstk.c:1985
+msgid "Unable to load the stack."
+msgstr "无法加载堆栈。"
+
+#: plugins/ExtendedTools/reparse.c:1549
+msgid "Unable to locate files with the SecurityId."
+msgstr "无法找到具有该 SecurityId 的文件。"
+
+#: SystemInformer/usrlist.c:1338
+msgid "Unable to locate routines."
+msgstr "无法定位例程。"
+
+#: SystemInformer/appsup.c:1071
+msgid "Unable to locate the application directory."
+msgstr "无法定位应用程序目录。"
+
+#: SystemInformer/mainwnd.c:2286
+#: SystemInformer/mainwnd.c:2471
+#: SystemInformer/mainwnd.c:2651
+#: SystemInformer/mainwnd.c:2658
+#: SystemInformer/procprp.c:794
+#: SystemInformer/prpggen.c:815
+#: SystemInformer/prpggen.c:840
+#: SystemInformer/srvctl.c:774
+#: SystemInformer/srvctl.c:781
+msgid "Unable to locate the file."
+msgstr "无法找到该文件。"
+
+#: plugins/ExtendedTools/objmgr.c:2596
+#: plugins/ExtendedTools/objmgr.c:3703
+msgid "Unable to locate the target."
+msgstr "无法定位目标。"
+
+#: SystemInformer/actions.c:538
+msgid "Unable to lock the computer."
+msgstr "无法锁定计算机。"
+
+#: SystemInformer/actions.c:556
+msgid "Unable to log off the computer."
+msgstr "无法注销计算机。"
+
+#: SystemInformer/actions.c:1452
+msgid "Unable to logoff the session"
+msgstr "无法注销会话"
+
+#: SystemInformer/hndlmenu.c:302
+#: SystemInformer/hndlmenu.c:317
+msgid "Unable to map a view of the section."
+msgstr "无法映射该节的视图。"
+
+#: plugins/ExtendedTools/namedpipes.c:1039
+#: plugins/ExtendedTools/namedpipes.c:1176
+#: plugins/ExtendedTools/namedpipes.c:1250
+msgid "Unable to monitor the named pipe directory"
+msgstr "无法监视命名管道目录"
+
+#: plugins/ExtendedServices/other.c:419
+msgid "Unable to open LSA policy"
+msgstr "无法打开 LSA 策略"
+
+#: SystemInformer/hndlmenu.c:145
+msgid "Unable to open key."
+msgstr "无法打开注册表项。"
+
+#: SystemInformer/ntobjprp.c:258
+msgid "Unable to open the event"
+msgstr "无法打开事件"
+
+#: SystemInformer/ntobjprp.c:335
+msgid "Unable to open the event pair"
+msgstr "无法打开事件对"
+
+#: SystemInformer/hndlmenu.c:138
+msgid "Unable to open the file location."
+msgstr "无法打开文件所在位置。"
+
+#: SystemInformer/hndlmenu.c:437
+msgid "Unable to open the file properties."
+msgstr "无法打开文件属性。"
+
+#: SystemInformer/actions.c:7983
+#: SystemInformer/hndlstat.c:60
+#: SystemInformer/mdump.c:231
+#: SystemInformer/memedit.c:132
+#: SystemInformer/memedit.c:504
+#: SystemInformer/memedit.c:539
+#: SystemInformer/memsrch.c:645
+#: SystemInformer/memsrcht.c:2055
+#: SystemInformer/prpgmem.c:727
+msgid "Unable to open the process"
+msgstr "无法打开该进程"
+
+#: SystemInformer/anawait.c:112
+#: SystemInformer/anawait.c:191
+#: SystemInformer/memcfg.c:1467
+#: SystemInformer/memmod.c:781
+#: SystemInformer/mtgndlg.c:140
+#: plugins/ExtendedTools/unldll.c:44
+#: plugins/ExtendedTools/wswatch.c:87
+msgid "Unable to open the process."
+msgstr "无法打开该进程。"
+
+#: SystemInformer/ntobjprp.c:450
+msgid "Unable to open the semaphore"
+msgstr "无法打开信号量"
+
+#: SystemInformer/prpgthrd.c:1492
+msgid "Unable to open the thread"
+msgstr "无法打开该线程"
+
+#: SystemInformer/anawait.c:134
+#: SystemInformer/anawait.c:197
+#: SystemInformer/thrdstk.c:1284
+#: SystemInformer/thrdstk.c:1303
+msgid "Unable to open the thread."
+msgstr "无法打开该线程。"
+
+#: SystemInformer/ntobjprp.c:554
+msgid "Unable to open the timer"
+msgstr "无法打开定时器"
+
+#: SystemInformer/tokprp.c:3254
+msgid "Unable to open the token"
+msgstr "无法打开令牌"
+
+#: SystemInformer/tokprp.c:2276
+#: SystemInformer/tokprp.c:2416
+#: SystemInformer/tokprp.c:2504
+msgid "Unable to open the token."
+msgstr "无法打开令牌。"
+
+#: SystemInformer/netlist.c:1094
+#: SystemInformer/proctree.c:6391
+#: SystemInformer/prpggen.c:1123
+#: SystemInformer/prpgwmi.c:1865
+#: SystemInformer/prpgwmi.c:1878
+#: SystemInformer/srvlist.c:1557
+#: phlib/util.c:1470
+#: phlib/util.c:1477
+#: phlib/util.c:1479
+#: phlib/util.c:1505
+#: phlib/util.c:1512
+#: phlib/util.c:1514
+#: phlib/util.c:1543
+#: phlib/util.c:1545
+#: phlib/util.c:1547
+msgid "Unable to perform the operation."
+msgstr "无法执行该操作。"
+
+#: SystemInformer/hidnproc.c:646
+#: SystemInformer/memmod.c:606
+#: SystemInformer/memmod.c:681
+msgid "Unable to perform the scan"
+msgstr "无法执行扫描"
+
+#: tools/peview/clrprptables.c:947
+msgid "Unable to preview CLR table rows"
+msgstr "无法预览 CLR 表行"
+
+#: SystemInformer/heapinfo.c:553
+msgid "Unable to query 32bit heap information."
+msgstr "无法查询 32 位堆信息。"
+
+#: plugins/UserNotes/main.c:1161
+#: plugins/UserNotes/main.c:1197
+msgid "Unable to query IO priority."
+msgstr "无法查询 I/O 优先级。"
+
+#: plugins/ExtendedTools/objmgr.c:1518
+msgid "Unable to query directory object."
+msgstr "无法查询目录对象。"
+
+#: plugins/ExtendedTools/firmware.c:471
+msgid "Unable to query firmware table."
+msgstr "无法查询固件表。"
+
+#: plugins/UserNotes/main.c:902
+msgid "Unable to query graphics scheduling priority"
+msgstr "无法查询图形调度优先级"
+
+#: SystemInformer/heapinfo.c:474
+#: SystemInformer/heapinfo.c:574
+msgid "Unable to query heap information."
+msgstr "无法查询堆信息。"
+
+#: SystemInformer/heapinfo.c:1443
+msgid "Unable to query lock information."
+msgstr "无法查询锁信息。"
+
+#: plugins/ExtendedTools/modsrv.c:57
+#: plugins/ExtendedTools/modsrv.c:63
+msgid "Unable to query module references."
+msgstr "无法查询模块引用。"
+
+#: plugins/UserNotes/main.c:1471
+#: plugins/UserNotes/main.c:1507
+msgid "Unable to query page priority."
+msgstr "无法查询页优先级。"
+
+#: SystemInformer/pagfiles.c:235
+#: SystemInformer/pagfiles.c:304
+msgid "Unable to query pagefile information."
+msgstr "无法查询页面文件信息。"
+
+#: plugins/UserNotes/main.c:1064
+#: plugins/UserNotes/main.c:1100
+msgid "Unable to query priority."
+msgstr "无法查询优先级。"
+
+#: plugins/UserNotes/main.c:1378
+#: plugins/UserNotes/main.c:1434
+msgid "Unable to query process affinity."
+msgstr "无法查询进程关联性。"
+
+#: plugins/UserNotes/main.c:1563
+#: plugins/UserNotes/main.c:1593
+#: plugins/UserNotes/main.c:1629
+msgid "Unable to query process boost."
+msgstr "无法查询进程优先级提升。"
+
+#: plugins/UserNotes/main.c:1666
+#: plugins/UserNotes/main.c:1707
+#: plugins/UserNotes/main.c:1754
+msgid "Unable to query process efficiency mode."
+msgstr "无法查询进程效率模式。"
+
+#: plugins/ExtendedServices/other.c:367
+msgid "Unable to query service information."
+msgstr "无法查询服务信息。"
+
+#: plugins/ExtendedServices/recovery.c:306
+#: plugins/ExtendedServices/recovery.c:324
+msgid "Unable to query service recovery information."
+msgstr "无法查询服务恢复信息。"
+
+#: plugins/ExtendedServices/triggpg.c:94
+msgid "Unable to query service trigger information."
+msgstr "无法查询服务触发器信息。"
+
+#: plugins/ExtendedTools/firmware_editor.c:119
+#: plugins/ExtendedTools/firmware_editor.c:297
+msgid "Unable to query the EFI variable."
+msgstr "无法查询 EFI 变量。"
+
+#: plugins/ExtendedTools/tpm.c:1133
+msgid "Unable to query the TPM"
+msgstr "无法查询 TPM"
+
+#: SystemInformer/affinity.c:474
+#: plugins/UserNotes/main.c:1369
+#: plugins/UserNotes/main.c:1425
+msgid "Unable to query the current affinity."
+msgstr "无法查询当前关联性。"
+
+#: SystemInformer/prpghndl.c:746
+msgid "Unable to query the process."
+msgstr "无法查询该进程。"
+
+#: SystemInformer/hndlmenu.c:322
+#: SystemInformer/hndlmenu.c:331
+msgid "Unable to query the section."
+msgstr "无法查询该节。"
+
+#: plugins/OnlineChecks/upload.c:2009
+msgid "Unable to query the service."
+msgstr "无法查询该服务。"
+
+#: plugins/ExtendedTools/firmware_cert.c:1137
+msgid "Unable to query the signature databases."
+msgstr "无法查询签名数据库。"
+
+#: SystemInformer/thrdctx.c:786
+msgid "Unable to query the thread context."
+msgstr "无法查询线程上下文。"
+
+#: plugins/ExtendedTools/tpm_editor.c:254
+msgid "Unable to read TPM"
+msgstr "无法读取 TPM"
+
+#: SystemInformer/memedit.c:126
+#: SystemInformer/memedit.c:534
+msgid "Unable to read memory"
+msgstr "无法读取内存"
+
+#: plugins/ExtendedTools/wbcl.c:2203
+msgid "Unable to read the log file"
+msgstr "无法读取日志文件"
+
+#: tools/peview/peprp.c:699
+msgid "Unable to read the mapped image."
+msgstr "无法读取已映射的映像。"
+
+#: plugins/ExtendedTools/wbcl.c:2164
+msgid "Unable to read the measured boot log"
+msgstr "无法读取度量启动日志"
+
+#: SystemInformer/thrdstk.c:1598
+msgid "Unable to refresh the stack."
+msgstr "无法刷新堆栈。"
+
+#: SystemInformer/delayhook.c:1503
+#: SystemInformer/delayhook.c:1531
+#: SystemInformer/delayhook.c:1554
+#: SystemInformer/delayhook.c:1577
+#: SystemInformer/delayhook.c:1600
+#: SystemInformer/delayhook.c:1623
+#: SystemInformer/delayhook.c:1646
+#: SystemInformer/delayhook.c:1669
+#: phlib/controls/propwnd.c:1748
+#: tools/peview/delayhook.c:1285
+#: tools/peview/delayhook.c:1305
+#: tools/peview/delayhook.c:1325
+#: tools/peview/delayhook.c:1345
+#: tools/peview/delayhook.c:1365
+#: tools/peview/delayhook.c:1385
+#: tools/peview/delayhook.c:1405
+#: tools/peview/delayhook.c:1425
+msgid "Unable to register window class."
+msgstr "无法注册窗口类。"
+
+#: SystemInformer/sessshad.c:215
+#: SystemInformer/sessshad.c:222
+msgid "Unable to remote control the session"
+msgstr "无法远程控制该会话"
+
+#: tools/peview/attributes.c:260
+msgid "Unable to remove attribute."
+msgstr "无法移除特性。"
+
+#: plugins/ExtendedTools/reparse.c:1529
+msgid "Unable to remove the object identifier."
+msgstr "无法移除对象标识符。"
+
+#: plugins/ExtendedTools/reparse.c:1513
+msgid "Unable to remove the reparse point."
+msgstr "无法移除重解析点。"
+
+#: plugins/WindowExplorer/wndprp.c:2895
+msgid "Unable to remove the window property."
+msgstr "无法移除窗口属性。"
+
+#: SystemInformer/graphstyledlg.c:454
+msgid "Unable to rename the style."
+msgstr "无法重命名该样式。"
+
+#: SystemInformer/options.c:1237
+msgid "Unable to replace Task Manager"
+msgstr "无法替换任务管理器"
+
+#: SystemInformer/actions.c:642
+#: SystemInformer/actions.c:647
+#: SystemInformer/actions.c:676
+#: SystemInformer/actions.c:715
+#: SystemInformer/actions.c:808
+#: SystemInformer/actions.c:812
+#: SystemInformer/actions.c:832
+#: SystemInformer/actions.c:853
+#: SystemInformer/actions.c:857
+msgid "Unable to restart the computer."
+msgstr "无法重启计算机。"
+
+#: SystemInformer/actions.c:755
+#: SystemInformer/actions.c:767
+#: SystemInformer/actions.c:779
+msgid "Unable to restart to firmware options."
+msgstr "无法重启到固件选项。"
+
+#: plugins/ExtendedTools/unldll.c:507
+msgid "Unable to retrieve unload event trace information."
+msgstr "无法获取卸载事件跟踪信息。"
+
+#: SystemInformer/mainwnd.c:3390
+msgid "Unable to save application settings."
+msgstr "无法保存应用程序设置。"
+
+#: tools/peview/resprp.c:248
+msgid "Unable to save resource."
+msgstr "无法保存资源。"
+
+#: SystemInformer/kdump.c:347
+msgid "Unable to save the live kernel dump."
+msgstr "无法保存实时内核转储。"
+
+#: SystemInformer/graphstyledlg.c:807
+msgid "Unable to save the style."
+msgstr "无法保存该样式。"
+
+#: SystemInformer/findobj.c:1758
+msgid "Unable to search for handles because the total number of handles on the system is too large."
+msgstr "无法搜索句柄，因为系统中的句柄总数过多。"
+
+#: SystemInformer/memsrch.c:756
+#: SystemInformer/memsrch.c:769
+msgid "Unable to search for strings."
+msgstr "无法搜索字符串。"
+
+#: plugins/ExtendedTools/disktab.c:1328
+msgid "Unable to select the process."
+msgstr "无法选择该进程。"
+
+#: SystemInformer/sessmsg.c:120
+msgid "Unable to send the message"
+msgstr "无法发送消息"
+
+#: SystemInformer/envdlg.c:1203
+#: SystemInformer/envdlg.c:1247
+#: SystemInformer/envdlg.c:1286
+#: SystemInformer/prpgenv.c:801
+#: SystemInformer/prpgenv.c:806
+#: SystemInformer/prpgenv.c:962
+#: SystemInformer/prpgenv.c:966
+msgid "Unable to set the environment variable."
+msgstr "无法设置环境变量。"
+
+#: SystemInformer/prpggen.c:1057
+msgid "Unable to set the integrity label"
+msgstr "无法设置完整性标签"
+
+#: SystemInformer/tokprp.c:2717
+msgid "Unable to set the integrity level"
+msgstr "无法设置完整性级别"
+
+#: SystemInformer/sessshad.c:104
+msgid "Unable to shadow session."
+msgstr "无法映像会话。"
+
+#: SystemInformer/hndlmenu.c:226
+#: SystemInformer/hndlmenu.c:417
+#: SystemInformer/procrec.c:305
+msgid "Unable to show the process properties."
+msgstr "无法显示进程属性。"
+
+#: SystemInformer/actions.c:898
+#: SystemInformer/actions.c:905
+#: SystemInformer/actions.c:934
+#: SystemInformer/actions.c:973
+#: SystemInformer/actions.c:992
+msgid "Unable to shut down the computer."
+msgstr "无法关闭计算机。"
+
+#: SystemInformer/mainwnd.c:1764
+msgid "Unable to shutdown WSL instances."
+msgstr "无法关闭 WSL 实例。"
+
+#: SystemInformer/actions.c:581
+msgid "Unable to sleep the computer."
+msgstr "无法使计算机进入睡眠状态。"
+
+#: SystemInformer/runas.c:1365
+#: SystemInformer/runas.c:1498
+#: SystemInformer/runas.c:1507
+msgid "Unable to start the program."
+msgstr "无法启动该程序。"
+
+#: SystemInformer/jobprp.c:573
+msgid "Unable to terminate the job"
+msgstr "无法终止该作业"
+
+#: SystemInformer/hidnproc.c:376
+msgid "Unable to terminate the process"
+msgstr "无法终止该进程"
+
+#: SystemInformer/prpgvdm.c:407
+msgid "Unable to terminate the task."
+msgstr "无法终止该任务。"
+
+#: SystemInformer/actions.c:7553
+msgid "Unable to unload the module"
+msgstr "无法卸载该模块"
+
+#: SystemInformer/affinity.c:204
+msgid "Unable to update affinity for thread(s)"
+msgstr "无法更新线程的关联性"
+
+#: SystemInformer/affinity.c:204
+msgid "Unable to update affinity for thread(s):\r\n%s"
+msgstr "无法更新线程的关联性：\r\n%s"
+
+#: plugins/UserNotes/main.c:896
+msgid "Unable to update graphics scheduling priority"
+msgstr "无法更新图形调度优先级"
+
+#: plugins/ExtendedTools/firmware_editor.c:271
+#: plugins/ExtendedTools/firmware_editor.c:285
+msgid "Unable to update the EFI variable."
+msgstr "无法更新 EFI 变量。"
+
+#: plugins/UserNotes/main.c:1223
+#: plugins/UserNotes/main.c:980
+msgid "Unable to update the IFEO for IO priority."
+msgstr "无法更新 I/O 优先级的 IFEO。"
+
+#: plugins/UserNotes/main.c:1017
+#: plugins/UserNotes/main.c:1533
+msgid "Unable to update the IFEO for page priority."
+msgstr "无法更新页优先级的 IFEO。"
+
+#: plugins/UserNotes/main.c:1125
+#: plugins/UserNotes/main.c:943
+msgid "Unable to update the IFEO for priority."
+msgstr "无法更新优先级的 IFEO。"
+
+#: SystemInformer/memsrcht.c:1365
+msgid "Unable to update the length."
+msgstr "无法更新长度。"
+
+#: plugins/WindowExplorer/wndprp.c:2613
+msgid "Unable to update the window property."
+msgstr "无法更新窗口属性。"
+
+#: SystemInformer/memedit.c:499
+msgid "Unable to write memory"
+msgstr "无法写入内存"
+
+#: plugins/ExtendedTools/tpm_editor.c:244
+msgid "Unable to write to the TPM"
+msgstr "无法写入 TPM"
+
+#: tools/peview/expprp.c:1143
+#: tools/peview/impprp.c:1092
+msgid "Undecorated name"
+msgstr "未修饰名称"
+
+#: phlib/controls/searchbox.c:1292
+msgid "Undo"
+msgstr "撤销"
+
+#: SystemInformer/memsrcht.c:1829
+msgid "Unicode"
+msgstr "Unicode"
+
+#: SystemInformer/findobj.c:1116
+#: plugins/ExtendedTools/objmgr.c:2129
+msgid "Unidentified third party object."
+msgstr "未识别的第三方对象。"
+
+#: SystemInformer/plugman.c:718
+#: plugins/ExtendedServices/svcpnp.c:274
+#: plugins/HardwareDevices/deviceprops.c:383
+#: plugins/HardwareDevices/devicetree.c:847
+#: plugins/HardwareDevices/main.c:690
+msgid "Uninstall"
+msgstr "卸载"
+
+#: SystemInformer/tokprp.c:2553
+msgid "Untrusted"
+msgstr "不受信任"
+
+#: SystemInformer/thrdstk.c:1126
+msgid "Unwind"
+msgstr "展开"
+
+#: SystemInformer/mainwnd.c:3649
+#: plugins/ToolStatus/main.c:1263
+#: plugins/ToolStatus/main.c:1412
+msgid "Update and restart"
+msgstr "更新并重启"
+
+#: SystemInformer/mainwnd.c:3650
+#: plugins/ToolStatus/main.c:1264
+#: plugins/ToolStatus/main.c:1413
+msgid "Update and shut down"
+msgstr "更新并关机"
+
+#: plugins/Updater/main.c:177
+msgid "Updater"
+msgstr "更新"
+
+#: plugins/Updater/Updater.rc:55
+msgid "Updater Options"
+msgstr "更新选项"
+
+#: SystemInformer/memlist.c:75
+msgid "Use"
+msgstr "使用"
+
+#: SystemInformer/SystemInformer.rc:1017
+msgid "Use for dark mode"
+msgstr "用于深色模式"
+
+#: SystemInformer/SystemInformer.rc:1016
+msgid "Use for light mode"
+msgstr "用于浅色模式"
+
+#: plugins/ToolStatus/ToolStatus.rc:69
+msgid "Use screen overlay when finding windows"
+msgstr "查找窗口时显示屏幕遮罩"
+
+#: plugins/ToolStatus/ToolStatus.rc:71
+msgid "Use snapshot picker when finding windows"
+msgstr "查找窗口时使用快照选择器"
+
+#: plugins/WindowExplorer/wnddlg.c:1377
+msgid "Use snapshot window finder"
+msgstr "使用快照窗口查找器"
+
+#: SystemInformer/prpgwmi.c:2547
+#: plugins/AgentTools/options.c:1353
+#: plugins/ExtendedServices/svcpnp.c:279
+#: plugins/HardwareDevices/devicetree.c:852
+#: plugins/HardwareDevices/main.c:698
+msgid "User"
+msgstr "用户"
+
+#: SystemInformer/proctree.c:163
+msgid "User CPU time"
+msgstr "用户 CPU 时间"
+
+#: SystemInformer/usrlist.c:1112
+msgid "User flags"
+msgstr "用户标志"
+
+#: SystemInformer/mainwnd.c:3823
+msgid "User list..."
+msgstr "用户列表..."
+
+#: SystemInformer/proctree.c:129
+#: SystemInformer/usrlist.c:1099
+msgid "User name"
+msgstr "用户名"
+
+#: SystemInformer/usrlist.c:1111
+msgid "User principal name"
+msgstr "用户主体名称"
+
+#: SystemInformer/thrdlist.c:116
+msgid "User time"
+msgstr "用户时间"
+
+#: plugins/UserNotes/main.c:308
+msgid "UserNotes"
+msgstr "用户备注"
+
+#: SystemInformer/srvlist.c:162
+#: plugins/ExtendedTools/fwtab.c:344
+msgid "Username"
+msgstr "用户名"
+
+#: SystemInformer/options.c:3453
+#: SystemInformer/prpgenv.c:1618
+#: SystemInformer/tokprp.c:6957
+#: tools/peview/layout.c:97
+#: tools/peview/pdbprp.c:678
+msgid "Value"
+msgstr "值"
+
+#: SystemInformer/modlist.c:101
+#: SystemInformer/proctree.c:164
+#: SystemInformer/srvlist.c:157
+msgid "Verification status"
+msgstr "验证状态"
+
+#: SystemInformer/modlist.c:102
+#: SystemInformer/proctree.c:165
+#: SystemInformer/srvlist.c:158
+msgid "Verified signer"
+msgstr "已验证的签名者"
+
+#: SystemInformer/modlist.c:97
+#: SystemInformer/plugman.c:553
+#: SystemInformer/proctree.c:134
+#: SystemInformer/runaspkg.c:600
+msgid "Version"
+msgstr "版本"
+
+#: tools/peview/secprp.c:1712
+msgid "View certificate..."
+msgstr "查看证书..."
+
+#: plugins/Updater/options.c:863
+msgid "View on Github"
+msgstr "在 GitHub 上查看"
+
+#: SystemInformer/syssccpu.c:1136
+msgid "Virtual machine"
+msgstr "虚拟机"
+
+#: SystemInformer/proctree.c:143
+msgid "Virtual size"
+msgstr "虚拟大小"
+
+#: SystemInformer/mwpgproc.c:1058
+#: SystemInformer/procprp.c:621
+msgid "Virtuali&zation"
+msgstr "虚拟化(&Z)"
+
+#: SystemInformer/proctree.c:178
+msgid "Virtualized"
+msgstr "已虚拟化"
+
+#: plugins/OnlineChecks/OnlineChecks.rc:73
+msgid "VirusTotal"
+msgstr "VirusTotal"
+
+#: plugins/WindowExplorer/wnddlg.c:531
+msgid "Visible"
+msgstr "可见"
+
+#: SystemInformer/options.c:1806
+msgid "WARNING: You have not installed System Informer into a secure location."
+msgstr "警告：您没有将 System Informer 安装到安全位置。"
+
+#: SystemInformer/mainwnd.c:3789
+msgid "WMI Root Namespace"
+msgstr "WMI 根命名空间"
+
+#: SystemInformer/thrdlist.c:134
+msgid "Wait time"
+msgstr "等待时间"
+
+#: plugins/ExtendedTools/waitchain.c:939
+msgid "WaitTime"
+msgstr "等待时间"
+
+#: SystemInformer/main.c:166
+#: tools/peview/main.c:121
+msgid "Warning."
+msgstr "警告。"
+
+#: plugins/NetworkTools/tracert.c:1028
+msgid "Whois"
+msgstr "Whois"
+
+#: SystemInformer/proctree.c:171
+msgid "Window status"
+msgstr "窗口状态"
+
+#: SystemInformer/proctree.c:170
+msgid "Window title"
+msgstr "窗口标题"
+
+#: SystemInformer/mainwnd.c:3660
+msgid "Windows Defender Offline Scan"
+msgstr "Windows Defender 脱机扫描"
+
+#: SystemInformer/proctree.c:138
+msgid "Working set"
+msgstr "工作集"
+
+#: plugins/ExtendedTools/disktab.c:319
+msgid "Write bytes"
+msgstr "写入字节"
+
+#: plugins/ExtendedTools/disktab.c:316
+msgid "Write rate"
+msgstr "写入速率"
+
+#: plugins/ExtendedTools/disktab.c:313
+msgid "Write rate average"
+msgstr "平均写入速率"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:90
+msgid "You can configure devices for which notifications are displayed. Wildcards can be used, and ordering is considered."
+msgstr "选择哪些设备会触发通知。支持通配符，按列表顺序匹配。"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:56
+msgid "You can configure processes for which notifications are displayed. Wildcards can be used, and ordering is considered."
+msgstr "选择哪些进程会触发通知。支持通配符，按列表顺序匹配。"
+
+#: plugins/ExtendedNotifications/ExtendedNotifications.rc:73
+msgid "You can configure services for which notifications are displayed. Wildcards can be used, and ordering is considered."
+msgstr "选择哪些服务会触发通知。支持通配符，按列表顺序匹配。"
+
+#: SystemInformer/memsrcht.c:1835
+#: SystemInformer/prpgmem.c:937
+#: SystemInformer/prpgmod.c:1007
+msgid "Zero pad addresses"
+msgstr "地址补零"

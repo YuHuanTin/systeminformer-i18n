@@ -1,0 +1,27 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <LocalizationIntermediateDir>$(IntDir)localization</LocalizationIntermediateDir>
+        <LocalizationToolDir>$(MSBuildProjectDirectory)\..\tools\i18n</LocalizationToolDir>
+        <LocalizationCatalog>$(MSBuildProjectDirectory)\..\i18n\zh-CN.po</LocalizationCatalog>
+        <LocalizationPack>$(LocalizationIntermediateDir)\SystemInformer.zh-CN.dll</LocalizationPack>
+        <LocalizationHeader>$(LocalizationIntermediateDir)\localization-data.h</LocalizationHeader>
+        <LocalizationMachine Condition="'$(Platform)' == 'Win32'">X86</LocalizationMachine>
+        <LocalizationMachine Condition="'$(Platform)' == 'x64'">X64</LocalizationMachine>
+        <LocalizationMachine Condition="'$(Platform)' == 'ARM64'">ARM64</LocalizationMachine>
+    </PropertyGroup>
+    <ItemDefinitionGroup>
+        <ClCompile>
+            <AdditionalIncludeDirectories>$(LocalizationIntermediateDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+            <PreprocessorDefinitions>PHAPP_BUILD_TRANSLATIONS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+        </ClCompile>
+    </ItemDefinitionGroup>
+    <Target Name="BuildLocalizationPack" BeforeTargets="ClCompile"
+            Inputs="$(LocalizationCatalog);$(LocalizationToolDir)\build_pack.py;$(LocalizationToolDir)\compile.py;$(LocalizationToolDir)\catalog.py;$(MSBuildThisFileFullPath)"
+            Outputs="$(LocalizationPack);$(LocalizationHeader)">
+        <Error Condition="'$(LocalizationMachine)' == ''" Text="Unsupported localization platform $(Platform)." />
+        <Exec Command="python -I &quot;$(LocalizationToolDir)\build_pack.py&quot; &quot;$(LocalizationCatalog)&quot; &quot;$(LocalizationIntermediateDir)&quot; $(LocalizationMachine) --tools-path &quot;$(ExecutablePath)&quot;" />
+    </Target>
+    <Target Name="CopyLocalizationPack" AfterTargets="Build" DependsOnTargets="BuildLocalizationPack">
+        <Copy SourceFiles="$(LocalizationPack)" DestinationFolder="$(TargetDir)translations" SkipUnchangedFiles="true" />
+    </Target>
+</Project>

@@ -33,6 +33,7 @@
 #include <commctrl.h>
 #include <graphscroll.h>
 #include <guisup.h>
+#include <i18n.h>
 #include <treenew.h>
 #include <treenewp.h>
 #include <uxtheme.h>
@@ -4624,7 +4625,7 @@ LONG PhTnpInsertColumnHeader(
     memset(&item, 0, sizeof(HDITEM));
     item.mask = HDI_WIDTH | HDI_TEXT | HDI_FORMAT | HDI_LPARAM | HDI_ORDER;
     item.cxy = Column->Width;
-    item.pszText = (PWSTR)Column->Text;
+    item.pszText = (PWSTR)PhTr(Column->Text);
     item.fmt = 0;
     item.lParam = (LPARAM)Column;
 
@@ -4680,7 +4681,7 @@ VOID PhTnpChangeColumnHeader(
     if (Mask & TN_COLUMN_TEXT)
     {
         item.mask |= HDI_TEXT;
-        item.pszText = (PWSTR)Column->Text;
+        item.pszText = (PWSTR)PhTr(Column->Text);
     }
 
     if (Mask & TN_COLUMN_WIDTH)
@@ -5200,7 +5201,7 @@ VOID PhTnpAutoSizeColumnHeader(
             HDC hdc;
             SIZE textSize;
 
-            text = Column->Text;
+            text = PhTr(Column->Text);
             textCount = PhCountStringZ(text);
 
             if (hdc = GetDC(Context->Handle))
@@ -9156,7 +9157,7 @@ BOOLEAN PhTnpGetHeaderTooltipText(
     {
         // Determine if the tooltip needs to be shown.
 
-        text = column->Text;
+        text = PhTr(column->Text);
         textCount = PhCountStringZ(text);
 
         if (!(hdc = GetDC(Context->Handle)))
@@ -9404,8 +9405,8 @@ BOOLEAN TnHeaderCustomPaint(
                 sdf = HSAS_SORTEDUP;
         }
 
-        textBuffer = column->Text;
-        textLength = (LONG)PhCountStringZ(column->Text);
+        textBuffer = PhTr(column->Text);
+        textLength = (LONG)PhCountStringZ(textBuffer);
 
         textRect = CustomDraw->rc;
         textRect.left += Context->HeaderTextPadding;

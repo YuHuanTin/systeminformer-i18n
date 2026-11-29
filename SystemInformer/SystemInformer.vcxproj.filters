@@ -75,6 +75,9 @@
     <ClCompile Include="itemtips.c">
       <Filter>System Informer</Filter>
     </ClCompile>
+    <ClCompile Include="localization.c">
+      <Filter>System Informer</Filter>
+    </ClCompile>
     <ClCompile Include="log.c">
       <Filter>System Informer</Filter>
     </ClCompile>
@@ -525,6 +528,9 @@
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="include\ksisup.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="include\localization.h">
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="include\devprv.h">

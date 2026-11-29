@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2022 Winsider Seminars & Solutions, Inc.  All rights reserved.
  *
  * This file is part of System Informer.
@@ -22,6 +22,7 @@ int __cdecl wmain(int argc, wchar_t *argv[])
     Test_avltree();
     Test_format();
     Test_util();
+    Test_i18n();
 
     return 0;
 }

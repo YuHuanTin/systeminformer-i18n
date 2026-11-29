@@ -20,6 +20,8 @@
 #include <settings.h>
 #include <emenu.h>
 #include <json.h>
+#include <i18n.h>
+#include <localization.h>
 
 #include <mainwnd.h>
 #include <mainwndp.h>
@@ -30,6 +32,44 @@
 #include <graphstyles.h>
 
 #define WM_PH_CHILD_EXIT (WM_APP + 301)
+
+static VOID PhpTranslateOptionsControl(
+    _In_ HWND WindowHandle
+    )
+{
+    PPH_STRING text = PhGetWindowText(WindowHandle);
+
+    if (!text)
+        return;
+
+    PCWSTR translated = PhTr(text->Buffer);
+
+    if (translated != text->Buffer)
+        PhSetWindowText(WindowHandle, translated);
+
+    PhDereferenceObject(text);
+}
+
+static VOID PhpTranslateOptionsDialog(
+    _In_ HWND WindowHandle
+    )
+{
+    if (!WindowHandle || !PhIsLocalizationLoaded())
+        return;
+
+    PhpTranslateOptionsControl(WindowHandle);
+
+    for (HWND child = GetWindow(WindowHandle, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT))
+    {
+        WCHAR className[32];
+
+        if (!GetClassName(child, className, RTL_NUMBER_OF(className)) ||
+            (_wcsicmp(className, L"Button") != 0 && _wcsicmp(className, L"Static") != 0))
+            continue;
+
+        PhpTranslateOptionsControl(child);
+    }
+}
 
 INT_PTR CALLBACK PhpOptionsGeneralDlgProc(
     _In_ HWND hwndDlg,
@@ -255,7 +295,7 @@ static VOID PhpOptionsShowHideTreeViewItem(
         {
             advancedSection->TreeItemHandle = PhpTreeViewInsertItem(
                 generalSection->TreeItemHandle,
-                advancedName.Buffer,
+                PhTr(advancedName.Buffer),
                 advancedSection
                 );
         }
@@ -397,6 +437,7 @@ INT_PTR CALLBACK PhOptionsDialogProc(
     {
     case WM_INITDIALOG:
         {
+            PhpTranslateOptionsDialog(hwndDlg);
             OptionsTreeControl = GetDlgItem(hwndDlg, IDC_SECTIONTREE);
             ContainerControl = GetDlgItem(hwndDlg, IDD_CONTAINER);
 
@@ -693,7 +734,7 @@ PPH_OPTIONS_SECTION PhOptionsCreateSection(
     section->Template = Template;
     section->DialogProc = DialogProc;
     section->Parameter = Parameter;
-    section->TreeItemHandle = PhpTreeViewInsertItem(TVI_LAST, Name, section);
+    section->TreeItemHandle = PhpTreeViewInsertItem(TVI_LAST, PhTr(Name), section);
 
     PhAddItemList(SectionList, section);
 
@@ -836,6 +877,7 @@ VOID PhOptionsCreateSectionDialog(
         Section->Parameter
         );
 
+    PhpTranslateOptionsDialog(Section->DialogHandle);
     PhInitializeWindowTheme(Section->DialogHandle, PhEnableThemeSupport);
 }
 
@@ -1520,13 +1562,13 @@ VOID PhpRefreshTaskManagerState(
 
     if (PhpIsDefaultTaskManager())
     {
-        PhSetWindowText(GetDlgItem(WindowHandle, IDC_DEFSTATE), L"System Informer is the default Task Manager:");
-        PhSetWindowText(GetDlgItem(WindowHandle, IDC_REPLACETASKMANAGER), L"Restore default...");
+        PhSetWindowText(GetDlgItem(WindowHandle, IDC_DEFSTATE), PhTr(L"System Informer is the default Task Manager:"));
+        PhSetWindowText(GetDlgItem(WindowHandle, IDC_REPLACETASKMANAGER), PhTr(L"Restore default..."));
     }
     else
     {
-        PhSetWindowText(GetDlgItem(WindowHandle, IDC_DEFSTATE), L"System Informer is not the default Task Manager:");
-        PhSetWindowText(GetDlgItem(WindowHandle, IDC_REPLACETASKMANAGER), L"Make default...");
+        PhSetWindowText(GetDlgItem(WindowHandle, IDC_DEFSTATE), PhTr(L"System Informer is not the default Task Manager:"));
+        PhSetWindowText(GetDlgItem(WindowHandle, IDC_REPLACETASKMANAGER), PhTr(L"Make default..."));
     }
 }
 
@@ -1583,40 +1625,40 @@ static VOID PhpAdvancedPageLoad(
 
     if (!ReloadOnly)
     {
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_SINGLE_INSTANCE, L"Allow only one instance", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_HIDE_WHENCLOSED, L"Hide when closed", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_HIDE_WHENMINIMIZED, L"Hide when minimized", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_START_ATLOGON, L"Start when I log on", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_START_HIDDEN, L"Start hidden", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_WARNINGS, L"Enable warnings", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_DRIVER, L"Enable kernel-mode driver", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_MONOSPACE, L"Enable monospace fonts", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_PLUGINS, L"Enable plugins", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_UNDECORATE_SYMBOLS, L"Enable undecorated symbols", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_AVX_EXTENSIONS, L"Enable AVX extensions (experimental)", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_COLUMN_HEADER_TOTALS, L"Enable column header totals (experimental)", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_CYCLE_CPU_USAGE, L"Enable cycle-based CPU usage", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_LOW_LATENCY_MODE, L"Enable low-latency mode (experimental)", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_GRAPH_SCALING, L"Enable fixed graph scaling (experimental)", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_MINIINFO_WINDOW, L"Enable tray information window", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_MEMSTRINGS_TREE, L"Enable new memory strings dialog", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_LASTTAB_SUPPORT, L"Remember last selected window", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_THEME_SUPPORT, L"Enable theme support (experimental)", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_START_ASADMIN, L"Enable start as admin (experimental)", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_STREAM_MODE, L"Enable streamer mode (disable window capture) (experimental)", NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_SINGLE_INSTANCE, PhTr(L"Allow only one instance"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_HIDE_WHENCLOSED, PhTr(L"Hide when closed"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_HIDE_WHENMINIMIZED, PhTr(L"Hide when minimized"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_START_ATLOGON, PhTr(L"Start when I log on"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_START_HIDDEN, PhTr(L"Start hidden"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_WARNINGS, PhTr(L"Enable warnings"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_DRIVER, PhTr(L"Enable kernel-mode driver"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_MONOSPACE, PhTr(L"Enable monospace fonts"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_PLUGINS, PhTr(L"Enable plugins"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_UNDECORATE_SYMBOLS, PhTr(L"Enable undecorated symbols"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_AVX_EXTENSIONS, PhTr(L"Enable AVX extensions (experimental)"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_COLUMN_HEADER_TOTALS, PhTr(L"Enable column header totals (experimental)"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_CYCLE_CPU_USAGE, PhTr(L"Enable cycle-based CPU usage"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_LOW_LATENCY_MODE, PhTr(L"Enable low-latency mode (experimental)"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_GRAPH_SCALING, PhTr(L"Enable fixed graph scaling (experimental)"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_MINIINFO_WINDOW, PhTr(L"Enable tray information window"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_MEMSTRINGS_TREE, PhTr(L"Enable new memory strings dialog"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_LASTTAB_SUPPORT, PhTr(L"Remember last selected window"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_THEME_SUPPORT, PhTr(L"Enable theme support (experimental)"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_START_ASADMIN, PhTr(L"Enable start as admin (experimental)"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_STREAM_MODE, PhTr(L"Enable streamer mode (disable window capture) (experimental)"), NULL);
         //PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_LINUX_SUPPORT, L"Enable Windows subsystem for Linux support", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_NETWORK_RESOLVE, L"Resolve network addresses", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_NETWORK_RESOLVE_DOH, L"Resolve DNS over HTTPS (DoH)", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_INSTANT_TOOLTIPS, L"Show tooltips instantly", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_IMAGE_COHERENCY, L"Check images for coherency", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_STAGE2, L"Check images for digital signatures", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_SERVICE_STAGE2, L"Check services for digital signatures", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ICON_SINGLE_CLICK, L"Single-click tray icons", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ICON_TOGGLE_VISIBILITY, L"Icon click toggles visibility", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_PROPAGATE_CPU_USAGE, L"Include usage of collapsed processes", NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_NETWORK_RESOLVE, PhTr(L"Resolve network addresses"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_NETWORK_RESOLVE_DOH, PhTr(L"Resolve DNS over HTTPS (DoH)"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_INSTANT_TOOLTIPS, PhTr(L"Show tooltips instantly"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_IMAGE_COHERENCY, PhTr(L"Check images for coherency"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_STAGE2, PhTr(L"Check images for digital signatures"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_SERVICE_STAGE2, PhTr(L"Check services for digital signatures"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ICON_SINGLE_CLICK, PhTr(L"Single-click tray icons"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ICON_TOGGLE_VISIBILITY, PhTr(L"Icon click toggles visibility"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_PROPAGATE_CPU_USAGE, PhTr(L"Include usage of collapsed processes"), NULL);
         if (WindowsVersion >= WINDOWS_10)
-            PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_PROCESS_MONITOR, L"Enable process monitor (experimental)", NULL);
-        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_SHOW_ADVANCED_OPTIONS, L"Show advanced options", NULL);
+            PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_PROCESS_MONITOR, PhTr(L"Enable process monitor (experimental)"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_SHOW_ADVANCED_OPTIONS, PhTr(L"Show advanced options"), NULL);
     }
 
     SetLvItemCheckForSetting(listViewHandle, PHP_OPTIONS_INDEX_SINGLE_INSTANCE, SETTING_ALLOW_ONLY_ONE_INSTANCE);
@@ -1792,11 +1834,20 @@ static VOID PhpAdvancedPageSave(
 {
     HWND listViewHandle;
     ULONG sampleCount;
+    INT language;
 
     if (!hwndDlg)
         return;
 
     listViewHandle = GetDlgItem(hwndDlg, IDC_SETTINGS);
+    language = ComboBox_GetCurSel(GetDlgItem(hwndDlg, IDC_UI_LANGUAGE));
+
+    if (language >= 0 && (ULONG)language != PhGetIntegerSetting(SETTING_UI_LANGUAGE))
+    {
+        PhSetIntegerSetting(SETTING_UI_LANGUAGE, (ULONG)language);
+        RestartRequired = TRUE;
+    }
+
     sampleCount = PhGetDialogItemValue(hwndDlg, IDC_SAMPLECOUNT);
 
     SetSettingForDlgItemCheckRestartRequired(hwndDlg, IDC_SAMPLECOUNTAUTOMATIC, SETTING_SAMPLE_COUNT_AUTOMATIC);
@@ -1939,6 +1990,13 @@ INT_PTR CALLBACK PhpOptionsGeneralDlgProc(
             ULONG i;
             LOGFONT font;
 
+            comboBoxHandle = GetDlgItem(hwndDlg, IDC_UI_LANGUAGE);
+            ComboBox_AddString(comboBoxHandle, PhTr(L"Follow system"));
+            ComboBox_AddString(comboBoxHandle, L"English");
+            ComboBox_AddString(comboBoxHandle, L"\u7B80\u4F53\u4E2D\u6587");
+            i = PhGetIntegerSetting(SETTING_UI_LANGUAGE);
+            ComboBox_SetCurSel(comboBoxHandle, i < PhUiLanguageMaximum ? i : PhUiLanguageSystem);
+
             comboBoxHandle = GetDlgItem(hwndDlg, IDC_MAXSIZEUNIT);
             ListViewHandle = GetDlgItem(hwndDlg, IDC_SETTINGS);
 
@@ -1953,7 +2011,7 @@ INT_PTR CALLBACK PhpOptionsGeneralDlgProc(
             PhSetListViewStyle(ListViewHandle, FALSE, TRUE);
             ListView_SetExtendedListViewStyleEx(ListViewHandle, LVS_EX_CHECKBOXES, LVS_EX_CHECKBOXES);
             PhSetControlTheme(ListViewHandle, L"explorer");
-            PhAddListViewColumn(ListViewHandle, 0, 0, 0, LVCFMT_LEFT, 250, L"Name");
+            PhAddListViewColumn(ListViewHandle, 0, 0, 0, LVCFMT_LEFT, 250, PhTr(L"Name"));
             PhSetExtendedListView(ListViewHandle);
 
             for (i = 0; i < RTL_NUMBER_OF(PhSizeUnitNames); i++)

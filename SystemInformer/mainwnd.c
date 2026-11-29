@@ -17,6 +17,7 @@
 
 #include <cpysave.h>
 #include <emenu.h>
+#include <i18n.h>
 #include <tabnew.h>
 #include <hndlinfo.h>
 #include <kphuser.h>
@@ -4830,7 +4831,7 @@ PPH_MAIN_TAB_PAGE PhMwpCreatePage(
     PhAddItemList(PageList, page);
 
     name = PhCreateString2(&page->Name);
-    item.Text = name->Buffer;
+    item.Text = (PWSTR)PhTr(name->Buffer);
     item.ImageIndex = INT_ERROR;
     item.Param = (LPARAM)page;
 

@@ -24,6 +24,7 @@
 #include <base64.h>
 #include <phcrypt.h>
 #include <guisup.h>
+#include <i18n.h>
 #include <mapimg.h>
 #include <mapldr.h>
 #include <lsasup.h>
@@ -1087,7 +1088,7 @@ LONG PhShowMessage(
     PPH_STRING message;
 
     va_start(argptr, Format);
-    message = PhFormatString_V(Format, argptr);
+    message = PhFormatString_V(PhTr(Format), argptr);
     va_end(argptr);
 
     if (!message)
@@ -1135,7 +1136,7 @@ LONG PhShowMessage2(
     ULONG buttonsFlags;
 
     va_start(argptr, Format);
-    message = PhFormatString_V(Format, argptr);
+    message = PhFormatString_V(PhTr(Format), argptr);
     va_end(argptr);
 
     if (!message)
@@ -1156,7 +1157,7 @@ LONG PhShowMessage2(
     config.hwndParent = WindowHandle;
     config.pszWindowTitle = PhApplicationName;
     config.pszMainIcon = Icon;
-    config.pszMainInstruction = Title;
+    config.pszMainInstruction = PhTr(Title);
     config.pszContent = message->Buffer;
 
     if (PhShowTaskDialog(
@@ -1212,7 +1213,7 @@ BOOLEAN PhpShowMessageOneTime(
     if (Checked)
         *Checked = FALSE;
 
-    message = PhFormatString_V(Format, ArgPtr);
+    message = PhFormatString_V(PhTr(Format), ArgPtr);
 
     if (!message)
         return FALSE;
@@ -1232,9 +1233,9 @@ BOOLEAN PhpShowMessageOneTime(
     config.hwndParent = WindowHandle;
     config.pszWindowTitle = PhApplicationName;
     config.pszMainIcon = Icon;
-    config.pszMainInstruction = Title;
+    config.pszMainInstruction = PhTr(Title);
     config.pszContent = PhGetString(message);
-    config.pszVerificationText = L"Don't show this message again";
+    config.pszVerificationText = PhTr(L"Don't show this message again");
     config.cxWidth = 200;
 
     if (PhShowTaskDialog(
@@ -1473,7 +1474,7 @@ VOID PhShowStatus(
     else
     {
         if (Message)
-            PhShowError2(WindowHandle, L"Unable to perform the operation.", L"%s", Message);
+            PhShowError2(WindowHandle, L"Unable to perform the operation.", L"%s", PhTr(Message));
         else
             PhShowStatus(WindowHandle, L"Unable to perform the operation.", STATUS_UNSUCCESSFUL, 0);
     }
@@ -1508,7 +1509,7 @@ VOID PhShowStatusHR(
     else
     {
         if (Message)
-            PhShowError2(WindowHandle, L"Unable to perform the operation.", L"%s", Message);
+            PhShowError2(WindowHandle, L"Unable to perform the operation.", L"%s", PhTr(Message));
         else
             PhShowStatusHR(WindowHandle, L"Unable to perform the operation.", E_FAIL, 0);
     }
@@ -1539,7 +1540,7 @@ BOOLEAN PhShowContinueStatus(
     if (Message && statusMessage)
         result = PhShowMessage2(WindowHandle, TD_OK_BUTTON | TD_CLOSE_BUTTON, TD_ERROR_ICON, Message, L"%s", PhGetString(statusMessage));
     else if (Message)
-        result = PhShowMessage2(WindowHandle, TD_OK_BUTTON | TD_CANCEL_BUTTON, TD_ERROR_ICON, L"Unable to perform the operation.", L"%s", Message);
+        result = PhShowMessage2(WindowHandle, TD_OK_BUTTON | TD_CANCEL_BUTTON, TD_ERROR_ICON, L"Unable to perform the operation.", L"%s", PhTr(Message));
     else if (statusMessage)
         result = PhShowMessage2(WindowHandle, TD_OK_BUTTON | TD_CANCEL_BUTTON, TD_ERROR_ICON, L"Unable to perform the operation.", L"%s", PhGetString(statusMessage));
     else

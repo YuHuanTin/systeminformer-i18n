@@ -419,7 +419,7 @@ VOID SearchBoxCreate(
     PhCreateSearchControl(
         MainWindowHandle,
         SearchboxHandle,
-        L"Search Processes (Ctrl+K)",
+        PhTr(L"Search Processes (Ctrl+K)"),
         SearchControlCallback,
         NULL
         );
@@ -1114,27 +1114,27 @@ PCWSTR ToolbarGetText(
     switch (CommandID)
     {
     case PHAPP_ID_VIEW_REFRESH:
-        return L"Refresh";
+        return PhTr(L"Refresh");
     case PHAPP_ID_HACKER_OPTIONS:
-        return L"Options";
+        return PhTr(L"Options");
     case PHAPP_ID_HACKER_FINDHANDLESORDLLS:
-        return L"Find handles or DLLs";
+        return PhTr(L"Find handles or DLLs");
     case PHAPP_ID_VIEW_SYSTEMINFORMATION:
-        return L"System information";
+        return PhTr(L"System information");
     case TIDC_FINDWINDOW:
-        return L"Find window";
+        return PhTr(L"Find window");
     case TIDC_FINDWINDOWTHREAD:
-        return L"Find window and thread";
+        return PhTr(L"Find window and thread");
     case TIDC_FINDWINDOWKILL:
-        return L"Find window and kill";
+        return PhTr(L"Find window and kill");
     case PHAPP_ID_VIEW_ALWAYSONTOP:
-        return L"Always on top";
+        return PhTr(L"Always on top");
     case TIDC_POWERMENUDROPDOWN:
-        return L"Computer";
+        return PhTr(L"Computer");
     case PHAPP_ID_HACKER_SHOWDETAILSFORALLPROCESSES:
-        return L"Show details for all processes";
+        return PhTr(L"Show details for all processes");
     case TIDC_FINDDIALOG:
-        return L"Find";
+        return PhTr(L"Find");
     }
 
     return L"ERROR";
