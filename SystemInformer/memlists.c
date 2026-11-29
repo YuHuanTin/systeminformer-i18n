@@ -11,6 +11,8 @@
  */
 
 #include <phapp.h>
+#include <i18n.h>
+#include <localization.h>
 #include <phplug.h>
 #include <emenu.h>
 #include <settings.h>
@@ -127,7 +129,7 @@ static VOID PhpUpdateMemoryListInfo(
         if (WindowsVersion >= WINDOWS_8)
             PhSetDialogItemText(hwndDlg, IDC_ZLISTMODIFIEDPAGEFILE_V, PhaFormatSize((ULONG64)memoryListInfo.ModifiedPageCountPageFile * PAGE_SIZE, ULONG_MAX)->Buffer);
         else
-            PhSetDialogItemText(hwndDlg, IDC_ZLISTMODIFIEDPAGEFILE_V, L"N/A");
+            PhSetDialogItemText(hwndDlg, IDC_ZLISTMODIFIEDPAGEFILE_V, PhTr(L"N/A"));
     }
     else
     {
@@ -744,6 +746,7 @@ INT_PTR CALLBACK PhpMemoryListsDlgProc(
     {
     case WM_INITDIALOG:
         {
+            PhTranslateDialog(hwndDlg);
             PhAdjustPrivilege(NULL, SE_PROF_SINGLE_PROCESS_PRIVILEGE, TRUE);
 
             PhRegisterCallback(PhGetGeneralCallback(GeneralCallbackProcessProviderUpdatedEvent), ProcessesUpdatedCallback, NULL, &ProcessesUpdatedRegistration);

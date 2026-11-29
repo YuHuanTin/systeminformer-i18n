@@ -11,6 +11,8 @@
  */
 
 #include <phapp.h>
+#include <i18n.h>
+#include <localization.h>
 #include <sysinfo.h>
 #include <sysinfop.h>
 
@@ -27,29 +29,29 @@
 
 static CONST PH_KEY_VALUE_PAIR MemoryFormFactors[] =
 {
-    SIP(L"Other", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_OTHER),
-    SIP(L"Unknown", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_UNKNOWN),
+    SIP(PhTrLiteral(L"Other"), SMBIOS_MEMORY_DEVICE_FORM_FACTOR_OTHER),
+    SIP(PhTrLiteral(L"Unknown"), SMBIOS_MEMORY_DEVICE_FORM_FACTOR_UNKNOWN),
     SIP(L"SIMM", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_SIMM),
     SIP(L"SIP", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_SIP),
-    SIP(L"Chip", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_CHIP),
+    SIP(PhTrLiteral(L"Chip"), SMBIOS_MEMORY_DEVICE_FORM_FACTOR_CHIP),
     SIP(L"DIP", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_DIP),
     SIP(L"ZIP", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_ZIP),
-    SIP(L"Proprietary", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_PROPRIETARY),
+    SIP(PhTrLiteral(L"Proprietary"), SMBIOS_MEMORY_DEVICE_FORM_FACTOR_PROPRIETARY),
     SIP(L"DIMM", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_DIMM),
     SIP(L"TOSP", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_TSOP),
-    SIP(L"Row of chips", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_ROW_OF_CHIPS),
+    SIP(PhTrLiteral(L"Row of chips"), SMBIOS_MEMORY_DEVICE_FORM_FACTOR_ROW_OF_CHIPS),
     SIP(L"RIMM", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_RIMM),
     SIP(L"SODIMM", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_SODIMM),
     SIP(L"SRIMM", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_SRIMM),
     SIP(L"FB-DIMM", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_FB_DIMM),
-    SIP(L"Die", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_DIE),
+    SIP(PhTrLiteral(L"Die"), SMBIOS_MEMORY_DEVICE_FORM_FACTOR_DIE),
     SIP(L"CAMM", SMBIOS_MEMORY_DEVICE_FORM_FACTOR_CAMM),
 };
 
 static CONST PH_KEY_VALUE_PAIR MemoryTypes[] =
 {
-    SIP(L"Other", SMBIOS_MEMORY_DEVICE_TYPE_OTHER),
-    SIP(L"Unknown", SMBIOS_MEMORY_DEVICE_TYPE_UNKNOWN),
+    SIP(PhTrLiteral(L"Other"), SMBIOS_MEMORY_DEVICE_TYPE_OTHER),
+    SIP(PhTrLiteral(L"Unknown"), SMBIOS_MEMORY_DEVICE_TYPE_UNKNOWN),
     SIP(L"DRAM", SMBIOS_MEMORY_DEVICE_TYPE_DRAM),
     SIP(L"EDRAM", SMBIOS_MEMORY_DEVICE_TYPE_EDRAM),
     SIP(L"VRAM", SMBIOS_MEMORY_DEVICE_TYPE_VRAM),
@@ -75,7 +77,7 @@ static CONST PH_KEY_VALUE_PAIR MemoryTypes[] =
     SIP(L"LPDDR2", SMBIOS_MEMORY_DEVICE_TYPE_LPDDR2),
     SIP(L"LPDDR3", SMBIOS_MEMORY_DEVICE_TYPE_LPDDR3),
     SIP(L"LPDDR4", SMBIOS_MEMORY_DEVICE_TYPE_LPDDR4),
-    SIP(L"Local non-volatile", SMBIOS_MEMORY_DEVICE_TYPE_LOCAL_NON_VOLATILE),
+    SIP(PhTrLiteral(L"Local non-volatile"), SMBIOS_MEMORY_DEVICE_TYPE_LOCAL_NON_VOLATILE),
     SIP(L"HBM", SMBIOS_MEMORY_DEVICE_TYPE_HBM),
     SIP(L"HBM2", SMBIOS_MEMORY_DEVICE_TYPE_HBM2),
     SIP(L"DDR5", SMBIOS_MEMORY_DEVICE_TYPE_DDR5),
@@ -85,8 +87,8 @@ static CONST PH_KEY_VALUE_PAIR MemoryTypes[] =
 
 static CONST PH_KEY_VALUE_PAIR MemoryTechnologies[] =
 {
-    SIP(L"Other", SMBIOS_MEMORY_DEVICE_TECHNOLOGY_OTHER),
-    SIP(L"Unknown", SMBIOS_MEMORY_DEVICE_TECHNOLOGY_UNKNOWN),
+    SIP(PhTrLiteral(L"Other"), SMBIOS_MEMORY_DEVICE_TECHNOLOGY_OTHER),
+    SIP(PhTrLiteral(L"Unknown"), SMBIOS_MEMORY_DEVICE_TECHNOLOGY_UNKNOWN),
     SIP(L"DRAM", SMBIOS_MEMORY_DEVICE_TECHNOLOGY_DRAM),
     SIP(L"NVDIMM-N", SMBIOS_MEMORY_DEVICE_TECHNOLOGY_NVDIMM_N),
     SIP(L"NVDIMM-F", SMBIOS_MEMORY_DEVICE_TECHNOLOGY_NVDIMM_F),
@@ -466,7 +468,7 @@ BOOLEAN PhSipMemorySectionCallback(
                 usedPages = totalPages - PhPerfInformation.AvailablePages;
             }
 
-            drawPanel->Title = PhCreateString(L"Memory");
+            drawPanel->Title = PhCreateString(PhTr(L"Memory"));
 
             // %.0f%%\n%s / %s
             PhInitFormatF(&format[0], ((FLOAT)usedPages / (FLOAT)totalPages) * 100, 0);
@@ -572,6 +574,7 @@ INT_PTR CALLBACK PhSipMemoryDialogProc(
             RECT margin;
             HWND totalPhysicalLabel;
 
+            PhTranslateDialog(hwndDlg);
             PhSipInitializeMemoryDialog();
 
             MemoryDialog = hwndDlg;
@@ -590,13 +593,13 @@ INT_PTR CALLBACK PhSipMemoryDialogProc(
 
             if (NT_SUCCESS(PhGetPhysicallyInstalledSystemMemory(&InstalledMemory, &ReservedMemory)))
             {
-                PhSetWindowText(totalPhysicalLabel, PhaConcatStrings2(
-                    PhaFormatSize(InstalledMemory, ULONG_MAX)->Buffer, L" installed")->Buffer);
+                PhSetWindowText(totalPhysicalLabel, PhaFormatString(PhTr(L"%s installed"),
+                    PhaFormatSize(InstalledMemory, ULONG_MAX)->Buffer)->Buffer);
             }
             else
             {
-                PhSetWindowText(totalPhysicalLabel, PhaConcatStrings2(
-                    PhaFormatSize(UInt32x32To64(PhSystemBasicInformation.NumberOfPhysicalPages, PAGE_SIZE), ULONG_MAX)->Buffer, L" total")->Buffer);
+                PhSetWindowText(totalPhysicalLabel, PhaFormatString(PhTr(L"%s total"),
+                    PhaFormatSize(UInt32x32To64(PhSystemBasicInformation.NumberOfPhysicalPages, PAGE_SIZE), ULONG_MAX)->Buffer)->Buffer);
             }
 
             MemoryPanel = PhCreateDialog(PhInstanceHandle, MAKEINTRESOURCE(IDD_SYSINFO_MEMPANEL), hwndDlg, PhSipMemoryPanelDialogProc, NULL);
@@ -673,6 +676,7 @@ INT_PTR CALLBACK PhSipMemoryPanelDialogProc(
     {
     case WM_INITDIALOG:
         {
+            PhTranslateDialog(hwndDlg);
             PhInitializeThemeWindowGroupBoxes(hwndDlg);
         }
         break;
@@ -1112,16 +1116,16 @@ BOOLEAN NTAPI PhSipNotifyPhysicalGraph(
                     {
                         PH_FORMAT format[13];
 
-                        PhInitFormatS(&format[0], L"Physical memory: ");
+                        PhInitFormatS(&format[0], PhTr(L"Physical memory: "));
                         PhInitFormatSize(&format[1], UInt32x32To64(usedPages, PAGE_SIZE));
                         PhInitFormatC(&format[2], L'\n');
-                        PhInitFormatS(&format[3], L"Compressed memory: ");
+                        PhInitFormatS(&format[3], PhTr(L"Compressed memory: "));
                         PhInitFormatSize(&format[4], (ULONG64)currentCompressedMemory);
                         PhInitFormatC(&format[5], L'\n');
-                        PhInitFormatS(&format[6], L"Total compressed: ");
+                        PhInitFormatS(&format[6], PhTr(L"Total compressed: "));
                         PhInitFormatSize(&format[7], (ULONG64)totalCompressedMemory);
                         PhInitFormatC(&format[8], L'\n');
-                        PhInitFormatS(&format[9], L"Total memory saved: ");
+                        PhInitFormatS(&format[9], PhTr(L"Total memory saved: "));
                         PhInitFormatSize(&format[10], (ULONG64)totalSavedMemory);
                         PhInitFormatC(&format[11], L'\n');
                         PhInitFormatSR(&format[12], PH_AUTO_T(PH_STRING, PhGetStatisticsTimeString(NULL, getTooltipText->Index))->sr);
@@ -1364,12 +1368,12 @@ static BOOLEAN NTAPI PhSipNotifyMemoryGraphBar(
             segmentPages[4] = memoryListInfo.ZeroPageCount;
             segmentPages[5] = memoryListInfo.FreePageCount;
 
-            segmentNames[0] = L"In use";
-            segmentNames[1] = L"Modified";
-            segmentNames[2] = L"Modified (no write)";
-            segmentNames[3] = L"Standby";
-            segmentNames[4] = L"Zeroed";
-            segmentNames[5] = L"Free";
+            segmentNames[0] = PhTr(L"In use");
+            segmentNames[1] = PhTr(L"Modified");
+            segmentNames[2] = PhTr(L"Modified (no write)");
+            segmentNames[3] = PhTr(L"Standby");
+            segmentNames[4] = PhTr(L"Zeroed");
+            segmentNames[5] = PhTr(L"Free");
 
             x = getTooltipText->Rect.left;
             consumedPages = 0;
@@ -1465,8 +1469,8 @@ VOID PhSipUpdateMemoryPanel(
     VOID
     )
 {
-    PWSTR pagedLimit;
-    PWSTR nonPagedLimit;
+    PCWSTR pagedLimit;
+    PCWSTR nonPagedLimit;
     SYSTEM_MEMORY_LIST_INFORMATION memoryListInfo;
 
     // Hardware
@@ -1475,36 +1479,34 @@ VOID PhSipUpdateMemoryPanel(
     {
         if (PhGetVirtualStatus() == PhVirtualStatusVirtualMachine)
         {
-            PhSetDialogItemText(MemoryPanel, IDC_ZMEMSLOTS_V, L"N/A");
-            PhSetDialogItemText(MemoryPanel, IDC_ZMEMFORMFACTOR_V, L"N/A");
-            PhSetDialogItemText(MemoryPanel, IDC_ZMEMTYPE_V, L"N/A");
-            PhSetDialogItemText(MemoryPanel, IDC_ZMEMTECHNOLOGY_V, L"N/A");
-            PhSetDialogItemText(MemoryPanel, IDC_ZMEMSPEED_V, L"N/A");
+            PhSetDialogItemText(MemoryPanel, IDC_ZMEMSLOTS_V, PhTr(L"N/A"));
+            PhSetDialogItemText(MemoryPanel, IDC_ZMEMFORMFACTOR_V, PhTr(L"N/A"));
+            PhSetDialogItemText(MemoryPanel, IDC_ZMEMTYPE_V, PhTr(L"N/A"));
+            PhSetDialogItemText(MemoryPanel, IDC_ZMEMTECHNOLOGY_V, PhTr(L"N/A"));
+            PhSetDialogItemText(MemoryPanel, IDC_ZMEMSPEED_V, PhTr(L"N/A"));
         }
         else
         {
             PH_FORMAT format[3];
             PCWSTR string;
 
-            PhInitFormatU(&format[0], MemorySlotsUsed);
-            PhInitFormatS(&format[1], L" of ");
-            PhInitFormatU(&format[2], MemorySlotsTotal);
-            PhSetDialogItemText(MemoryPanel, IDC_ZMEMSLOTS_V, PhaFormat(format, 3, 10)->Buffer);
+            PhSetDialogItemText(MemoryPanel, IDC_ZMEMSLOTS_V,
+                PhaFormatString(PhTr(L"%u of %u"), MemorySlotsUsed, MemorySlotsTotal)->Buffer);
 
             if (PhFindStringSiKeyValuePairs(MemoryFormFactors, sizeof(MemoryFormFactors), MemoryFormFactor, &string))
-                PhSetDialogItemText(MemoryPanel, IDC_ZMEMFORMFACTOR_V, string);
+                PhSetDialogItemText(MemoryPanel, IDC_ZMEMFORMFACTOR_V, PhTr(string));
             else
-                PhSetDialogItemText(MemoryPanel, IDC_ZMEMFORMFACTOR_V, L"Undefined");
+                PhSetDialogItemText(MemoryPanel, IDC_ZMEMFORMFACTOR_V, PhTr(L"Undefined"));
 
             if (PhFindStringSiKeyValuePairs(MemoryTypes, sizeof(MemoryTypes), MemoryType, &string))
-                PhSetDialogItemText(MemoryPanel, IDC_ZMEMTYPE_V, string);
+                PhSetDialogItemText(MemoryPanel, IDC_ZMEMTYPE_V, PhTr(string));
             else
-                PhSetDialogItemText(MemoryPanel, IDC_ZMEMTYPE_V, L"Undefined");
+                PhSetDialogItemText(MemoryPanel, IDC_ZMEMTYPE_V, PhTr(L"Undefined"));
 
             if (PhFindStringSiKeyValuePairs(MemoryTechnologies, sizeof(MemoryTechnologies), MemoryTechnology, &string))
-                PhSetDialogItemText(MemoryPanel, IDC_ZMEMTECHNOLOGY_V, string);
+                PhSetDialogItemText(MemoryPanel, IDC_ZMEMTECHNOLOGY_V, PhTr(string));
             else
-                PhSetDialogItemText(MemoryPanel, IDC_ZMEMTECHNOLOGY_V, L"Undefined");
+                PhSetDialogItemText(MemoryPanel, IDC_ZMEMTECHNOLOGY_V, PhTr(L"Undefined"));
 
             PhInitFormatU(&format[0], MemorySpeed);
             PhInitFormatS(&format[1], L" MT/s");
@@ -1623,24 +1625,24 @@ VOID PhSipUpdateMemoryPanel(
         if (paged != MAXSIZE_T)
             pagedLimit = PhaFormatSize(paged, ULONG_MAX)->Buffer;
         else
-            pagedLimit = KsiLevel() ? L"no symbols" : L"no driver";
+            pagedLimit = KsiLevel() ? PhTr(L"no symbols") : PhTr(L"no driver");
 
         if (nonPaged != MAXSIZE_T)
             nonPagedLimit = PhaFormatSize(nonPaged, ULONG_MAX)->Buffer;
         else
-            nonPagedLimit = L"N/A";
+            nonPagedLimit = PhTr(L"N/A");
     }
     else
     {
         if (KsiLevel())
         {
-            pagedLimit = L"no symbols";
-            nonPagedLimit = L"N/A";
+            pagedLimit = PhTr(L"no symbols");
+            nonPagedLimit = PhTr(L"N/A");
         }
         else
         {
-            pagedLimit = L"no driver";
-            nonPagedLimit = L"N/A";
+            pagedLimit = PhTr(L"no driver");
+            nonPagedLimit = PhTr(L"N/A");
         }
     }
 
@@ -1720,24 +1722,24 @@ VOID PhSipUpdateMemoryPanel(
         if (WindowsVersion >= WINDOWS_8)
             PhSetDialogItemText(MemoryPanel, IDC_ZLISTMODIFIEDPAGEFILE_V, PhaFormatSize((ULONG64)memoryListInfo.ModifiedPageCountPageFile * PAGE_SIZE, ULONG_MAX)->Buffer);
         else
-            PhSetDialogItemText(MemoryPanel, IDC_ZLISTMODIFIEDPAGEFILE_V, L"N/A");
+            PhSetDialogItemText(MemoryPanel, IDC_ZLISTMODIFIEDPAGEFILE_V, PhTr(L"N/A"));
     }
     else
     {
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTZEROED_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTFREE_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTMODIFIED_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTMODIFIEDNOWRITE_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTMODIFIEDPAGEFILE_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY0_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY1_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY2_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY3_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY4_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY5_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY6_V, L"N/A");
-        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY7_V, L"N/A");
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTZEROED_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTFREE_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTMODIFIED_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTMODIFIEDNOWRITE_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTMODIFIEDPAGEFILE_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY0_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY1_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY2_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY3_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY4_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY5_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY6_V, PhTr(L"N/A"));
+        PhSetDialogItemText(MemoryPanel, IDC_ZLISTSTANDBY7_V, PhTr(L"N/A"));
     }
 }
 

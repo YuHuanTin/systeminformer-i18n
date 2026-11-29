@@ -11,6 +11,7 @@
  */
 
 #include <phapp.h>
+#include <i18n.h>
 #include <srvlist.h>
 
 #include <cpysave.h>
@@ -1108,7 +1109,12 @@ BOOLEAN NTAPI PhpServiceTreeNewCallback(
             if (node->IsGroupNode)
             {
                 if (getCellText->Id == PHSVTLC_NAME)
-                    getCellText->Text = PhGetStringRef(node->GroupText);
+                {
+                    if (ServiceTreeListGroupMode == 1 || ServiceTreeListGroupMode == 4)
+                        PhInitializeStringRefLongHint(&getCellText->Text, PhTr(node->GroupText->Buffer));
+                    else
+                        getCellText->Text = PhGetStringRef(node->GroupText);
+                }
 
                 getCellText->Flags = TN_CACHE;
                 return TRUE;
@@ -1133,44 +1139,28 @@ BOOLEAN NTAPI PhpServiceTreeNewCallback(
                 getCellText->Text = PhGetStringRef(serviceItem->DisplayName);
                 break;
             case PHSVTLC_TYPE:
-                {
-                    PCPH_STRINGREF string;
-
-                    string = PhGetServiceTypeString(serviceItem->Type);
-                    getCellText->Text.Buffer = string->Buffer;
-                    getCellText->Text.Length = string->Length;
-                }
+                PhInitializeStringRefLongHint(&getCellText->Text, PhTr(PhGetServiceTypeString(serviceItem->Type)->Buffer));
                 break;
             case PHSVTLC_STATUS:
-                {
-                    PCPH_STRINGREF string;
-
-                    string = PhGetServiceStateString(serviceItem->State);
-                    getCellText->Text.Buffer = string->Buffer;
-                    getCellText->Text.Length = string->Length;
-                }
+                PhInitializeStringRefLongHint(&getCellText->Text, PhTr(PhGetServiceStateString(serviceItem->State)->Buffer));
                 break;
             case PHSVTLC_STARTTYPE:
                 {
                     PH_FORMAT format[2];
-                    PCPH_STRINGREF string;
-                    PWSTR additional = NULL;
+                    PCWSTR additional = NULL;
                     SIZE_T returnLength;
 
-                    string = PhGetServiceStartTypeString(serviceItem->StartType);
-                    format[0].Type = StringFormatType;
-                    format[0].u.String.Buffer = string->Buffer;
-                    format[0].u.String.Length = string->Length;
+                    PhInitFormatS(&format[0], PhTr(PhGetServiceStartTypeString(serviceItem->StartType)->Buffer));
                     //PhInitFormatSR(&format[0], PhGetServiceStartTypeString(serviceItem->StartType));
 
                     if (serviceItem->StartType == SERVICE_DISABLED)
                         additional = NULL;
                     else if (serviceItem->DelayedStart && serviceItem->HasTriggers)
-                        additional = L" (delayed, trigger)";
+                        additional = PhTr(L" (delayed, trigger)");
                     else if (serviceItem->DelayedStart)
-                        additional = L" (delayed)";
+                        additional = PhTr(L" (delayed)");
                     else if (serviceItem->HasTriggers)
-                        additional = L" (trigger)";
+                        additional = PhTr(L" (trigger)");
 
                     if (additional)
                         PhInitFormatS(&format[1], additional);
@@ -1190,13 +1180,7 @@ BOOLEAN NTAPI PhpServiceTreeNewCallback(
                 }
                 break;
             case PHSVTLC_ERRORCONTROL:
-                {
-                    PCPH_STRINGREF string;
-
-                    string = PhGetServiceErrorControlString(serviceItem->ErrorControl);
-                    getCellText->Text.Buffer = string->Buffer;
-                    getCellText->Text.Length = string->Length;
-                }
+                PhInitializeStringRefLongHint(&getCellText->Text, PhTr(PhGetServiceErrorControlString(serviceItem->ErrorControl)->Buffer));
                 break;
             case PHSVTLC_GROUP:
                 {

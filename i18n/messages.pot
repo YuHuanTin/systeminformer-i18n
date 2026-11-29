@@ -6,20 +6,75 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: tools/i18n\n"
 
+#: plugins/ExtendedTools/etwsys.c:1153
+msgid "\nS: "
+msgstr ""
+
+#: SystemInformer/sysscio.c:206
+#: plugins/ExtendedTools/etwsys.c:257
+msgid "\nW: "
+msgstr ""
+
+#: plugins/AgentTools/options.c:792
+msgid " (awaiting approval)"
+msgstr ""
+
+#: plugins/AgentTools/options.c:818
+#: plugins/AgentTools/options.c:832
+msgid " (client)"
+msgstr ""
+
+#: SystemInformer/srvlist.c:1161
+msgid " (delayed)"
+msgstr ""
+
+#: SystemInformer/srvlist.c:1159
+msgid " (delayed, trigger)"
+msgstr ""
+
+#: plugins/AgentTools/options.c:795
+msgid " (denied)"
+msgstr ""
+
+#: SystemInformer/srvlist.c:1163
+msgid " (trigger)"
+msgstr ""
+
 #: SystemInformer/memrslt.c:172
 msgid "\"%s\" at position %zu."
 msgstr ""
 
-#: SystemInformer/options.c:2579
+#: SystemInformer/options.c:2545
 msgid "\"%s\" is not one of the supported values (%s).\r\nThe value was applied anyway."
 msgstr ""
 
-#: SystemInformer/appsup.c:1196
+#: SystemInformer/thrdstk.c:1974
+#: SystemInformer/thrdstk.c:3574
+msgid "%lu frames, symbols loaded"
+msgstr ""
+
+#: SystemInformer/appsup.c:1197
 msgid "%s\n%s"
 msgstr ""
 
-#: SystemInformer/options.c:1806
+#: SystemInformer/sysscmem.c:596
+msgid "%s installed"
+msgstr ""
+
+#: SystemInformer/options.c:1771
 msgid "%s is not recommended when running System Informer from outside a secure location (e.g. Program Files).\r\n\r\nAre you sure you want to continue?"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:601
+msgid "%s total"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:1494
+msgid "%u of %u"
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:328
+msgid "&ACPI Tables"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3841
@@ -28,8 +83,8 @@ msgstr ""
 
 #: SystemInformer/mainwnd.c:5010
 #: SystemInformer/mwpgproc.c:1023
-#: SystemInformer/procprp.c:586
-#: SystemInformer/prpgthrd.c:544
+#: SystemInformer/procprp.c:588
+#: SystemInformer/prpgthrd.c:545
 msgid "&Above normal"
 msgstr ""
 
@@ -38,8 +93,9 @@ msgid "&Add"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1018
-#: SystemInformer/procprp.c:581
-#: SystemInformer/prpgthrd.c:533
+#: SystemInformer/procprp.c:583
+#: SystemInformer/prpgthrd.c:534
+#: plugins/UserNotes/main.c:2187
 msgid "&Affinity"
 msgstr ""
 
@@ -54,10 +110,10 @@ msgstr ""
 #: SystemInformer/mainwnd.c:5012
 #: SystemInformer/mwpgproc.c:1025
 #: SystemInformer/mwpgproc.c:1038
-#: SystemInformer/procprp.c:588
-#: SystemInformer/procprp.c:601
-#: SystemInformer/prpgthrd.c:546
-#: SystemInformer/prpgthrd.c:560
+#: SystemInformer/procprp.c:590
+#: SystemInformer/procprp.c:603
+#: SystemInformer/prpgthrd.c:547
+#: SystemInformer/prpgthrd.c:561
 msgid "&Below normal"
 msgstr ""
 
@@ -65,7 +121,8 @@ msgstr ""
 msgid "&Below normal (2s)"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:534
+#: SystemInformer/prpgthrd.c:535
+#: plugins/UserNotes/main.c:2210
 msgid "&Boost"
 msgstr ""
 
@@ -77,8 +134,12 @@ msgstr ""
 msgid "&Collapse all"
 msgstr ""
 
-#: SystemInformer/memlists.c:663
+#: SystemInformer/memlists.c:665
 msgid "&Combine memory pages"
+msgstr ""
+
+#: SystemInformer/notifico.c:366
+msgid "&Commit charge history"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3642
@@ -87,6 +148,11 @@ msgstr ""
 
 #: SystemInformer/actions.c:1332
 msgid "&Connect"
+msgstr ""
+
+#: plugins/ExtendedServices/main.c:185
+#: plugins/ExtendedServices/main.c:496
+msgid "&Continue"
 msgstr ""
 
 #: SystemInformer/gdihndl.c:557
@@ -156,11 +222,11 @@ msgstr ""
 #: SystemInformer/mwpgproc.c:1076
 #: SystemInformer/mwpgsrv.c:416
 #: SystemInformer/mwpgsrv.c:487
-#: SystemInformer/options.c:3813
+#: SystemInformer/options.c:3779
 #: SystemInformer/prpghndl.c:170
 #: SystemInformer/prpgmem.c:171
 #: SystemInformer/prpgmod.c:134
-#: SystemInformer/prpgthrd.c:567
+#: SystemInformer/prpgthrd.c:568
 #: plugins/ExtendedTools/disktab.c:1500
 #: plugins/ExtendedTools/fwtab.c:2129
 #: plugins/ExtendedTools/objmgr.c:3602
@@ -181,14 +247,14 @@ msgid "&Create service..."
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1046
-#: SystemInformer/procprp.c:609
+#: SystemInformer/procprp.c:611
 msgid "&Critical"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1012
 #: SystemInformer/mwpgproc.c:991
-#: SystemInformer/procprp.c:554
-#: SystemInformer/procprp.c:575
+#: SystemInformer/procprp.c:556
+#: SystemInformer/procprp.c:577
 msgid "&Custom..."
 msgstr ""
 
@@ -212,7 +278,7 @@ msgid "&Deleted services"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1047
-#: SystemInformer/procprp.c:610
+#: SystemInformer/procprp.c:612
 msgid "&Detach from debugger"
 msgstr ""
 
@@ -237,6 +303,15 @@ msgstr ""
 #: plugins/ExtendedTools/firmware.c:365
 #: plugins/ExtendedTools/tpm.c:1078
 msgid "&Edit"
+msgstr ""
+
+#: plugins/UserNotes/main.c:2243
+msgid "&Efficiency"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1385
+#: SystemInformer/SystemInformer.rc:1503
+msgid "&Empty"
 msgstr ""
 
 #: SystemInformer/prpgmem.c:164
@@ -272,15 +347,19 @@ msgstr ""
 msgid "&Free"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:529
+#: SystemInformer/prpgthrd.c:530
 msgid "&Freeze"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1010
 #: SystemInformer/mwpgproc.c:989
-#: SystemInformer/procprp.c:552
-#: SystemInformer/procprp.c:573
+#: SystemInformer/procprp.c:554
+#: SystemInformer/procprp.c:575
 msgid "&Full..."
+msgstr ""
+
+#: plugins/NetworkTools/main.c:292
+msgid "&GeoLite database update..."
 msgstr ""
 
 #: plugins/ExtendedTools/objmgr.c:3566
@@ -310,6 +389,11 @@ msgstr ""
 
 #: plugins/ExtendedTools/objmgr.c:3572
 msgid "&Go to process..."
+msgstr ""
+
+#: plugins/ExtendedServices/main.c:183
+#: plugins/ExtendedServices/main.c:494
+msgid "&Go to service"
 msgstr ""
 
 #: plugins/ExtendedTools/objmgr.c:3577
@@ -351,27 +435,31 @@ msgstr ""
 #: SystemInformer/mainwnd.c:5019
 #: SystemInformer/mwpgproc.c:1022
 #: SystemInformer/mwpgproc.c:1030
-#: SystemInformer/procprp.c:585
-#: SystemInformer/procprp.c:593
-#: SystemInformer/prpgthrd.c:552
+#: SystemInformer/procprp.c:587
+#: SystemInformer/procprp.c:595
+#: SystemInformer/prpgthrd.c:553
 msgid "&High"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:543
+#: SystemInformer/prpgthrd.c:544
 msgid "&Highest"
+msgstr ""
+
+#: SystemInformer/notifico.c:365
+msgid "&I/O history"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:5017
 #: SystemInformer/mwpgproc.c:1029
-#: SystemInformer/procprp.c:592
-#: SystemInformer/prpgthrd.c:551
+#: SystemInformer/procprp.c:594
+#: SystemInformer/prpgthrd.c:552
 msgid "&I/O priority"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:5013
 #: SystemInformer/mwpgproc.c:1026
-#: SystemInformer/procprp.c:589
-#: SystemInformer/prpgthrd.c:548
+#: SystemInformer/procprp.c:591
+#: SystemInformer/prpgthrd.c:549
 msgid "&Idle"
 msgstr ""
 
@@ -382,7 +470,7 @@ msgstr ""
 
 #: SystemInformer/prpgvdm.c:378
 #: SystemInformer/prpgwmi.c:1911
-#: SystemInformer/thrdstk.c:1619
+#: SystemInformer/thrdstk.c:1622
 #: plugins/DotNetTools/asmpage.c:670
 #: plugins/ExtendedTools/disktab.c:1497
 #: plugins/ExtendedTools/fwtab.c:2126
@@ -391,12 +479,12 @@ msgstr ""
 msgid "&Inspect"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:525
+#: SystemInformer/prpgthrd.c:526
 msgid "&Inspect\bEnter"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1008
-#: SystemInformer/procprp.c:571
+#: SystemInformer/procprp.c:573
 msgid "&Limited..."
 msgstr ""
 
@@ -421,37 +509,49 @@ msgstr ""
 #: SystemInformer/mainwnd.c:5021
 #: SystemInformer/mwpgproc.c:1032
 #: SystemInformer/mwpgproc.c:1040
-#: SystemInformer/procprp.c:595
-#: SystemInformer/procprp.c:603
-#: SystemInformer/prpgthrd.c:554
-#: SystemInformer/prpgthrd.c:562
+#: SystemInformer/procprp.c:597
+#: SystemInformer/procprp.c:605
+#: SystemInformer/prpgthrd.c:555
+#: SystemInformer/prpgthrd.c:563
 msgid "&Low"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:547
+#: SystemInformer/prpgthrd.c:548
 msgid "&Lowest"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1039
-#: SystemInformer/procprp.c:602
-#: SystemInformer/prpgthrd.c:561
+#: SystemInformer/procprp.c:604
+#: SystemInformer/prpgthrd.c:562
 msgid "&Medium"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1007
 #: SystemInformer/mwpgproc.c:987
-#: SystemInformer/procprp.c:550
-#: SystemInformer/procprp.c:570
+#: SystemInformer/procprp.c:552
+#: SystemInformer/procprp.c:572
 msgid "&Minimal..."
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1044
-#: SystemInformer/procprp.c:607
+#: SystemInformer/procprp.c:609
 msgid "&Miscellaneous"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:4114
 msgid "&Modified services"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1377
+msgid "&More"
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:334
+msgid "&Named Pipes"
+msgstr ""
+
+#: plugins/NetworkTools/main.c:291
+msgid "&Network Tools"
 msgstr ""
 
 #: SystemInformer/mwpgsrv.c:129
@@ -463,12 +563,12 @@ msgstr ""
 #: SystemInformer/mwpgproc.c:1024
 #: SystemInformer/mwpgproc.c:1031
 #: SystemInformer/mwpgproc.c:1037
-#: SystemInformer/procprp.c:587
-#: SystemInformer/procprp.c:594
-#: SystemInformer/procprp.c:600
-#: SystemInformer/prpgthrd.c:545
-#: SystemInformer/prpgthrd.c:553
-#: SystemInformer/prpgthrd.c:559
+#: SystemInformer/procprp.c:589
+#: SystemInformer/procprp.c:596
+#: SystemInformer/procprp.c:602
+#: SystemInformer/prpgthrd.c:546
+#: SystemInformer/prpgthrd.c:554
+#: SystemInformer/prpgthrd.c:560
 msgid "&Normal"
 msgstr ""
 
@@ -478,13 +578,21 @@ msgstr ""
 
 #: SystemInformer/mwpgproc.c:1009
 #: SystemInformer/mwpgproc.c:988
-#: SystemInformer/procprp.c:551
-#: SystemInformer/procprp.c:572
+#: SystemInformer/procprp.c:553
+#: SystemInformer/procprp.c:574
 msgid "&Normal..."
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:326
+msgid "&Object Manager"
 msgstr ""
 
 #: plugins/ExtendedTools/cacheprp.c:3429
 msgid "&One graph per row"
+msgstr ""
+
+#: plugins/OnlineChecks/main.c:518
+msgid "&Online Checks"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3726
@@ -524,6 +632,8 @@ msgstr ""
 #: SystemInformer/srvctl.c:160
 #: SystemInformer/srvctl.c:171
 #: SystemInformer/srvctl.c:192
+#: plugins/ExtendedServices/main.c:186
+#: plugins/ExtendedServices/main.c:497
 msgid "&Pause"
 msgstr ""
 
@@ -531,13 +641,22 @@ msgstr ""
 msgid "&Permissions"
 msgstr ""
 
+#: SystemInformer/notifico.c:367
+msgid "&Physical memory history"
+msgstr ""
+
 #: plugins/ExtendedTools/fwtab.c:2118
+#: plugins/NetworkTools/main.c:317
 msgid "&Ping"
 msgstr ""
 
+#: plugins/NetworkTools/main.c:294
+msgid "&Ping address..."
+msgstr ""
+
 #: SystemInformer/mwpgproc.c:1020
-#: SystemInformer/procprp.c:583
-#: SystemInformer/prpgthrd.c:541
+#: SystemInformer/procprp.c:585
+#: SystemInformer/prpgthrd.c:542
 msgid "&Priority"
 msgstr ""
 
@@ -574,7 +693,7 @@ msgstr ""
 
 #: SystemInformer/mainwnd.c:5008
 #: SystemInformer/mwpgproc.c:1021
-#: SystemInformer/procprp.c:584
+#: SystemInformer/procprp.c:586
 msgid "&Real time"
 msgstr ""
 
@@ -583,8 +702,8 @@ msgstr ""
 msgid "&Refresh\bF5"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1616
-#: SystemInformer/thrdstk.c:1777
+#: SystemInformer/thrdstk.c:1619
+#: SystemInformer/thrdstk.c:1780
 msgid "&Registers..."
 msgstr ""
 
@@ -601,9 +720,9 @@ msgstr ""
 msgid "&Removed devices"
 msgstr ""
 
-#: SystemInformer/options.c:3811
-#: SystemInformer/options.c:4200
-#: SystemInformer/options.c:4248
+#: SystemInformer/options.c:3777
+#: SystemInformer/options.c:4166
+#: SystemInformer/options.c:4214
 msgid "&Reset"
 msgstr ""
 
@@ -616,7 +735,7 @@ msgid "&Restore"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1056
-#: SystemInformer/procprp.c:619
+#: SystemInformer/procprp.c:621
 msgid "&Run as..."
 msgstr ""
 
@@ -677,8 +796,8 @@ msgstr ""
 
 #: SystemInformer/mainwnd.c:5036
 #: SystemInformer/mwpgproc.c:973
-#: SystemInformer/procprp.c:536
-#: SystemInformer/prpgthrd.c:527
+#: SystemInformer/procprp.c:538
+#: SystemInformer/prpgthrd.c:528
 #: SystemInformer/prpgwmi.c:1905
 msgid "&Suspend"
 msgstr ""
@@ -689,14 +808,15 @@ msgstr ""
 
 #: SystemInformer/main.c:102
 #: SystemInformer/mainwnd.c:3875
+#: plugins/ExtendedTools/main.c:322
 msgid "&System"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:530
+#: SystemInformer/prpgthrd.c:531
 msgid "&Thaw"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:539
+#: SystemInformer/prpgthrd.c:540
 msgid "&Token"
 msgstr ""
 
@@ -705,11 +825,20 @@ msgid "&Tools"
 msgstr ""
 
 #: plugins/ExtendedTools/fwtab.c:2119
+#: plugins/NetworkTools/main.c:318
 msgid "&Traceroute"
+msgstr ""
+
+#: plugins/NetworkTools/main.c:295
+msgid "&Traceroute address..."
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3720
 msgid "&Tray icons"
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:330
+msgid "&Trusted Platform Module"
 msgstr ""
 
 #: plugins/ExtendedTools/cacheprp.c:3430
@@ -724,6 +853,14 @@ msgstr ""
 msgid "&Unload\bDel"
 msgstr ""
 
+#: plugins/ExtendedTools/main.c:465
+msgid "&Unloaded modules"
+msgstr ""
+
+#: plugins/UserNotes/main.c:329
+msgid "&User Notes"
+msgstr ""
+
 #: SystemInformer/mainwnd.c:3893
 msgid "&Users"
 msgstr ""
@@ -731,10 +868,10 @@ msgstr ""
 #: SystemInformer/mainwnd.c:5022
 #: SystemInformer/mwpgproc.c:1033
 #: SystemInformer/mwpgproc.c:1041
-#: SystemInformer/procprp.c:596
-#: SystemInformer/procprp.c:604
-#: SystemInformer/prpgthrd.c:555
-#: SystemInformer/prpgthrd.c:563
+#: SystemInformer/procprp.c:598
+#: SystemInformer/procprp.c:606
+#: SystemInformer/prpgthrd.c:556
+#: SystemInformer/prpgthrd.c:564
 msgid "&Very low"
 msgstr ""
 
@@ -746,16 +883,75 @@ msgstr ""
 msgid "&View"
 msgstr ""
 
+#: plugins/ExtendedTools/main.c:466
+msgid "&WS watch"
+msgstr ""
+
 #: plugins/ExtendedTools/fwtab.c:2120
+#: plugins/NetworkTools/main.c:319
 msgid "&Whois"
+msgstr ""
+
+#: plugins/NetworkTools/main.c:296
+msgid "&Whois address..."
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1061
 msgid "&Window"
 msgstr ""
 
+#: plugins/WindowExplorer/main.c:172
+#: plugins/WindowExplorer/main.c:236
+msgid "&Windows"
+msgstr ""
+
 #: SystemInformer/mainwnd.c:3771
 msgid "&Zombie processes"
+msgstr ""
+
+#: plugins/OnlineChecks/main.c:537
+#: plugins/OnlineChecks/main.c:576
+#: plugins/OnlineChecks/main.c:627
+#: plugins/OnlineChecks/main.c:665
+msgid "&filescan.io"
+msgstr ""
+
+#: plugins/OnlineChecks/main.c:538
+#: plugins/OnlineChecks/main.c:577
+#: plugins/OnlineChecks/main.c:628
+#: plugins/OnlineChecks/main.c:666
+msgid "&hybrid-analysis.com"
+msgstr ""
+
+#: plugins/OnlineChecks/main.c:540
+#: plugins/OnlineChecks/main.c:579
+#: plugins/OnlineChecks/main.c:630
+#: plugins/OnlineChecks/main.c:668
+msgid "&virustotal.com"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1502
+msgid "(Repurposed)"
+msgstr ""
+
+#: plugins/AgentTools/options.c:779
+msgid "(not identified)"
+msgstr ""
+
+#: SystemInformer/options.c:3869
+msgid ".NET (i.e. managed) processes and DLLs."
+msgstr ""
+
+#: SystemInformer/options.c:3901
+msgid ".NET modules"
+msgstr ""
+
+#: SystemInformer/options.c:3869
+msgid ".NET processes and DLLs"
+msgstr ""
+
+#: SystemInformer/options.c:3860
+msgid "32-bit processes"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3722
@@ -782,7 +978,7 @@ msgid "ASLR"
 msgstr ""
 
 #: plugins/AgentTools/options.c:380
-#: plugins/AgentTools/options.c:618
+#: plugins/AgentTools/options.c:619
 msgid "Access"
 msgstr ""
 
@@ -791,7 +987,7 @@ msgid "Action"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1045
-#: SystemInformer/procprp.c:608
+#: SystemInformer/procprp.c:610
 msgid "Activity moderation"
 msgstr ""
 
@@ -811,17 +1007,23 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:355
 #: SystemInformer/SystemInformer.rc:881
-#: SystemInformer/options.c:480
+#: SystemInformer/options.c:442
 msgid "Advanced"
 msgstr ""
 
-#: plugins/AgentTools/main.c:181
+#: plugins/AgentTools/main.c:182
+#: plugins/AgentTools/main.c:75
 msgid "Agent Tools"
 msgstr ""
 
-#: plugins/AgentTools/main.c:188
+#: plugins/AgentTools/main.c:189
 msgid "Agent Tools - Agents"
+msgstr ""
+
+#: SystemInformer/options.c:3876
+msgid "Alert by thread ID"
 msgstr ""
 
 #: plugins/ExtendedTools/waitchain.c:941
@@ -840,7 +1042,12 @@ msgstr ""
 msgid "Allocations (total)"
 msgstr ""
 
-#: SystemInformer/options.c:1628
+#: SystemInformer/SystemInformer.rc:1326
+#: SystemInformer/SystemInformer.rc:1332
+msgid "Allocs delta"
+msgstr ""
+
+#: SystemInformer/options.c:1591
 msgid "Allow only one instance"
 msgstr ""
 
@@ -848,12 +1055,22 @@ msgstr ""
 msgid "Allow sandboxed clients (AppContainer or low integrity)"
 msgstr ""
 
+#: plugins/AgentTools/options.c:226
+#: plugins/AgentTools/options.c:84
+msgid "Allowed"
+msgstr ""
+
+#: plugins/AgentTools/options.c:237
+#: plugins/AgentTools/options.c:94
+msgid "Always ask"
+msgstr ""
+
 #: plugins/ToolStatus/toolbar.c:1131
 #: plugins/WindowExplorer/wnddlg.c:533
 msgid "Always on top"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:532
+#: SystemInformer/prpgthrd.c:533
 msgid "Analy&ze"
 msgstr ""
 
@@ -871,13 +1088,17 @@ msgstr ""
 
 #: SystemInformer/modlist.c:120
 #: SystemInformer/proctree.c:225
-#: SystemInformer/thrdstk.c:1121
+#: SystemInformer/thrdstk.c:1123
 #: SystemInformer/thrdstks.c:1587
 msgid "Architecture"
 msgstr ""
 
 #: phlib/util.c:1631
 msgid "Are you sure you want to %s?"
+msgstr ""
+
+#: SystemInformer/options.c:4271
+msgid "Arrived devices"
 msgstr ""
 
 #: plugins/AgentTools/AgentTools.rc:60
@@ -910,8 +1131,12 @@ msgid "Author"
 msgstr ""
 
 #: plugins/AgentTools/options.c:381
-#: plugins/AgentTools/options.c:619
+#: plugins/AgentTools/options.c:620
 msgid "Authorization"
+msgstr ""
+
+#: phlib/svcsup.c:56
+msgid "Auto start"
 msgstr ""
 
 #: plugins/ToolStatus/ToolStatus.rc:59
@@ -931,6 +1156,18 @@ msgstr ""
 msgid "Automatic submission"
 msgstr ""
 
+#: SystemInformer/sysinfo.c:1801
+msgid "Back"
+msgstr ""
+
+#: SystemInformer/options.c:3857
+msgid "Background processes"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1469
+msgid "Bad"
+msgstr ""
+
 #: SystemInformer/memlist.c:71
 #: SystemInformer/memsrcht.c:1289
 #: SystemInformer/modlist.c:92
@@ -947,7 +1184,7 @@ msgstr ""
 msgid "Base priority (actual)"
 msgstr ""
 
-#: SystemInformer/srvlist.c:152
+#: SystemInformer/srvlist.c:153
 msgid "Binary path"
 msgstr ""
 
@@ -955,8 +1192,16 @@ msgstr ""
 msgid "Bits"
 msgstr ""
 
+#: plugins/ExtendedTools/main.c:331
+msgid "Boot Configuration &Log"
+msgstr ""
+
 #: plugins/ExtendedTools/wbcl.c:2253
 msgid "Boot log entry"
+msgstr ""
+
+#: phlib/svcsup.c:54
+msgid "Boot start"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1062
@@ -1013,8 +1258,16 @@ msgstr ""
 msgid "CFG export suppression"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1127
+#: SystemInformer/options.c:3897
+msgid "CFG pages"
+msgstr ""
+
+#: SystemInformer/thrdstk.c:1129
 msgid "CFG target"
+msgstr ""
+
+#: SystemInformer/options.c:3885
+msgid "CMD variables"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3790
@@ -1041,9 +1294,18 @@ msgstr ""
 msgid "COM flags"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:866
 #: SystemInformer/proctree.c:126
 #: SystemInformer/thrdlist.c:98
 msgid "CPU"
+msgstr ""
+
+#: SystemInformer/notifico.c:364
+msgid "CPU &history"
+msgstr ""
+
+#: SystemInformer/notifico.c:363
+msgid "CPU &usage"
 msgstr ""
 
 #: SystemInformer/proctree.c:230
@@ -1070,8 +1332,28 @@ msgstr ""
 msgid "CPU history"
 msgstr ""
 
-#: plugins/AgentTools/options.c:1357
+#: SystemInformer/notifico.c:368
+msgid "CPU usage (text)"
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:499
+msgid "Ca&ncel I/O"
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:333
+msgid "Cache &Latency"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1310
+msgid "Cache WS"
+msgstr ""
+
+#: plugins/AgentTools/options.c:1359
 msgid "Calls"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2619
+msgid "Cancel thread I/O"
 msgstr ""
 
 #: SystemInformer/tokprp.c:4005
@@ -1093,6 +1375,10 @@ msgstr ""
 msgid "Change &protection..."
 msgstr ""
 
+#: plugins/AgentTools/schema.c:2777
+msgid "Change service configuration"
+msgstr ""
+
 #: plugins/ExtendedTools/ExtendedTools.rc:151
 msgid "Changes to settings will require a restart of System Informer."
 msgstr ""
@@ -1105,23 +1391,31 @@ msgstr ""
 msgid "Characteristics"
 msgstr ""
 
+#: plugins/Updater/main.c:113
+msgid "Check for &updates"
+msgstr ""
+
 #: plugins/Updater/Updater.rc:58
 msgid "Check for updates automatically"
 msgstr ""
 
-#: SystemInformer/options.c:1653
+#: SystemInformer/options.c:1617
 msgid "Check images for coherency"
 msgstr ""
 
-#: SystemInformer/options.c:1654
+#: SystemInformer/options.c:1618
 msgid "Check images for digital signatures"
 msgstr ""
 
-#: SystemInformer/options.c:1655
+#: SystemInformer/options.c:1619
 msgid "Check services for digital signatures"
 msgstr ""
 
-#: SystemInformer/appsup.c:1879
+#: SystemInformer/sysscmem.c:36
+msgid "Chip"
+msgstr ""
+
+#: SystemInformer/appsup.c:1880
 #: tools/peview/misc.c:460
 msgid "Choose columns..."
 msgstr ""
@@ -1134,11 +1428,15 @@ msgstr ""
 msgid "Cleanup"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:707
+msgid "Clear"
+msgstr ""
+
 #: tools/peview/start.c:582
 msgid "Clear &list"
 msgstr ""
 
-#: plugins/AgentTools/options.c:1354
+#: plugins/AgentTools/options.c:1356
 msgid "Client"
 msgstr ""
 
@@ -1146,16 +1444,36 @@ msgstr ""
 msgid "Client configuration"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1464
 #: SystemInformer/SystemInformer.rc:1681
+#: SystemInformer/SystemInformer.rc:202
+#: phlib/controls/propwnd.c:1090
 #: plugins/WindowExplorer/wnddlg.c:527
 msgid "Close"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2806
+msgid "Close a window"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2579
+msgid "Close handle"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3400
+msgid "Close network connection"
 msgstr ""
 
 #: SystemInformer/proctree.c:222
 msgid "Code page"
 msgstr ""
 
+#: plugins/UserNotes/main.c:2392
+msgid "Col&lapse by default"
+msgstr ""
+
 #: SystemInformer/thrdstks.c:1374
+#: plugins/HardwareDevices/devicetree.c:1578
 msgid "Collapse all"
 msgstr ""
 
@@ -1171,6 +1489,26 @@ msgstr ""
 msgid "Command line options:"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:120
+msgid "Command line:"
+msgstr ""
+
+#: plugins/UserNotes/UserNotes.rc:64
+msgid "Comment"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1301
+msgid "Commit charge"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1409
+msgid "Commit charge:"
+msgstr ""
+
+#: SystemInformer/notifico.c:370
+msgid "Commit usage (text)"
+msgstr ""
+
 #: SystemInformer/memlist.c:82
 msgid "Committed"
 msgstr ""
@@ -1184,6 +1522,10 @@ msgstr ""
 msgid "Compartment ID"
 msgstr ""
 
+#: SystemInformer/sysscmem.c:1122
+msgid "Compressed memory: "
+msgstr ""
+
 #: plugins/ToolStatus/toolbar.c:1133
 msgid "Computer"
 msgstr ""
@@ -1194,13 +1536,29 @@ msgstr ""
 msgid "Config"
 msgstr ""
 
-#: plugins/AgentTools/options.c:1356
+#: plugins/UserNotes/main.c:331
+msgid "Configure IO priority for executable..."
+msgstr ""
+
+#: plugins/UserNotes/main.c:332
+msgid "Configure page priority for executable..."
+msgstr ""
+
+#: plugins/UserNotes/main.c:330
+msgid "Configure priority for executable..."
+msgstr ""
+
+#: plugins/AgentTools/options.c:1358
 #: plugins/HardwareDevices/netgraph.c:114
 msgid "Connected"
 msgstr ""
 
 #: plugins/AgentTools/AgentTools.rc:74
 msgid "Connected agents"
+msgstr ""
+
+#: plugins/AgentTools/options.c:274
+msgid "Connected agents will be able to use it without anyone being asked."
 msgstr ""
 
 #: SystemInformer/thrdlist.c:143
@@ -1229,7 +1587,15 @@ msgstr ""
 msgid "Context switches delta"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1117
+#: phlib/svcsup.c:30
+msgid "Continue pending"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2747
+msgid "Continue service"
+msgstr ""
+
+#: SystemInformer/thrdstk.c:1119
 #: SystemInformer/thrdstks.c:1595
 msgid "Control address"
 msgstr ""
@@ -1238,9 +1604,10 @@ msgstr ""
 msgid "Convert it to a regular expression? Backslashes will be escaped and wildcards expanded."
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:200
 #: SystemInformer/memrslt.c:634
 #: SystemInformer/memsrcht.c:1758
-#: SystemInformer/thrdstk.c:1624
+#: SystemInformer/thrdstk.c:1627
 #: SystemInformer/thrdstks.c:1384
 #: SystemInformer/tokprp.c:4043
 #: SystemInformer/tokprp.c:4631
@@ -1270,6 +1637,11 @@ msgstr ""
 msgid "Copy\bCtrl+C"
 msgstr ""
 
+#: SystemInformer/appsup.c:2224
+#: SystemInformer/appsup.c:2357
+msgid "Copy \"%s\""
+msgstr ""
+
 #: plugins/ExtendedTools/objmgr.c:3600
 #: plugins/ExtendedTools/objmgr.c:3767
 msgid "Copy &Full Name\bCtrl+Alt+C"
@@ -1284,7 +1656,7 @@ msgstr ""
 msgid "Copy Object &Address\bCtrl+Shift+C"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1622
+#: SystemInformer/thrdstk.c:1625
 msgid "Copy source &link"
 msgstr ""
 
@@ -1294,12 +1666,12 @@ msgid "Country"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1006
-#: SystemInformer/procprp.c:569
+#: SystemInformer/procprp.c:571
 msgid "Create dump fi&le"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:986
-#: SystemInformer/procprp.c:549
+#: SystemInformer/procprp.c:551
 msgid "Create live kernel dump fi&le"
 msgstr ""
 
@@ -1312,9 +1684,15 @@ msgid "Creating the dump file..."
 msgstr ""
 
 #: SystemInformer/proctree.c:216
-#: SystemInformer/prpgthrd.c:535
+#: SystemInformer/prpgthrd.c:536
 #: SystemInformer/thrdlist.c:118
+#: phlib/svcsup.c:66
 msgid "Critical"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1302
+#: SystemInformer/SystemInformer.rc:1309
+msgid "Current"
 msgstr ""
 
 #: plugins/ExtendedTools/pooltree.c:975
@@ -1345,10 +1723,15 @@ msgstr ""
 msgid "Current directory"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:122
+msgid "Current directory:"
+msgstr ""
+
 #: SystemInformer/tokprp.c:2555
 msgid "Custom..."
 msgstr ""
 
+#: plugins/ToolStatus/main.c:1901
 #: plugins/ToolStatus/main.c:227
 #: plugins/ToolStatus/statusbar.c:211
 msgid "Customize..."
@@ -1376,6 +1759,10 @@ msgstr ""
 msgid "DLL"
 msgstr ""
 
+#: SystemInformer/options.c:3907
+msgid "DLLs that were not loaded at their preferred image bases."
+msgstr ""
+
 #: SystemInformer/usrlist.c:1104
 msgid "DNS domain name"
 msgstr ""
@@ -1388,8 +1775,12 @@ msgstr ""
 msgid "DPI awareness"
 msgstr ""
 
+#: SystemInformer/options.c:3893
+msgid "Dangerous flag"
+msgstr ""
+
 #: SystemInformer/mwpgproc.c:1016
-#: SystemInformer/procprp.c:579
+#: SystemInformer/procprp.c:581
 msgid "De&bug"
 msgstr ""
 
@@ -1397,13 +1788,34 @@ msgstr ""
 msgid "Debu&g console"
 msgstr ""
 
-#: SystemInformer/options.c:3454
+#: SystemInformer/options.c:3862
+msgid "Debugged processes"
+msgstr ""
+
+#: SystemInformer/options.c:3420
 msgid "Default"
 msgstr ""
 
 #: plugins/WindowExplorer/wnddlg.c:1371
 #: plugins/WindowExplorer/wnddlg.c:2466
 msgid "Default IME highlight color..."
+msgstr ""
+
+#: SystemInformer/options.c:3886
+msgid "Default namespace"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:357
+msgid "Default token"
+msgstr ""
+
+#: SystemInformer/options.c:3874
+msgid "Delay execution"
+msgstr ""
+
+#: plugins/AgentTools/options.c:238
+#: plugins/AgentTools/options.c:96
+msgid "Delegate to client"
 msgstr ""
 
 #: plugins/AgentTools/AgentTools.rc:66
@@ -1418,13 +1830,30 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
+#: SystemInformer/options.c:4269
+msgid "Deleted services"
+msgstr ""
+
+#: phlib/svcsup.c:57
+msgid "Demand start"
+msgstr ""
+
+#: plugins/AgentTools/options.c:227
+#: plugins/AgentTools/options.c:84
+msgid "Denied"
+msgstr ""
+
 #: SystemInformer/modlist.c:94
-#: SystemInformer/options.c:3455
+#: SystemInformer/options.c:3421
 #: SystemInformer/proctree.c:130
-#: SystemInformer/srvlist.c:155
+#: SystemInformer/srvlist.c:156
 #: plugins/ExtendedTools/fwtab.c:333
 #: plugins/ExtendedTools/pooltree.c:952
 msgid "Description"
+msgstr ""
+
+#: plugins/WindowExplorer/main.c:178
+msgid "Deskto&p Windows..."
 msgstr ""
 
 #: SystemInformer/proctree.c:215
@@ -1436,6 +1865,7 @@ msgstr ""
 msgid "Destroy"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:134
 #: SystemInformer/informerwnd.c:3062
 msgid "Details"
 msgstr ""
@@ -1444,6 +1874,10 @@ msgstr ""
 #: plugins/HardwareDevices/devicetree.c:1575
 #: plugins/HardwareDevices/devicetree.c:60
 msgid "Devices"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:47
+msgid "Die"
 msgstr ""
 
 #: plugins/ExtendedTools/fwtab.c:331
@@ -1462,12 +1896,22 @@ msgstr ""
 msgid "Disable all"
 msgstr ""
 
+#: SystemInformer/options.c:3890
 #: SystemInformer/syssccpu.c:1146
+#: phlib/svcsup.c:58
 msgid "Disabled"
 msgstr ""
 
 #: SystemInformer/syssccpu.c:1143
 msgid "Disabled / Hyper-V"
+msgstr ""
+
+#: SystemInformer/options.c:3913
+msgid "Disabled Services"
+msgstr ""
+
+#: SystemInformer/options.c:3889
+msgid "Disabled by default"
 msgstr ""
 
 #: plugins/AgentTools/AgentTools.rc:77
@@ -1478,7 +1922,9 @@ msgstr ""
 msgid "Disconnected"
 msgstr ""
 
+#: plugins/ExtendedTools/ExtendedTools.rc:124
 #: plugins/ExtendedTools/disktab.c:22
+#: plugins/ExtendedTools/etwsys.c:252
 msgid "Disk"
 msgstr ""
 
@@ -1490,7 +1936,11 @@ msgstr ""
 msgid "Disk Drives"
 msgstr ""
 
-#: SystemInformer/srvlist.c:147
+#: plugins/ExtendedTools/etwsys.c:255
+msgid "Disk activity\x1fR: "
+msgstr ""
+
+#: SystemInformer/srvlist.c:148
 msgid "Display name"
 msgstr ""
 
@@ -1498,7 +1948,7 @@ msgstr ""
 msgid "Display resource..."
 msgstr ""
 
-#: SystemInformer/options.c:616
+#: SystemInformer/options.c:578
 #: tools/peview/options.c:323
 msgid "Do you want to clean up unused settings?"
 msgstr ""
@@ -1507,7 +1957,7 @@ msgstr ""
 msgid "Do you want to reset all settings and restart PE Viewer?"
 msgstr ""
 
-#: SystemInformer/options.c:582
+#: SystemInformer/options.c:544
 msgid "Do you want to reset all settings and restart System Informer?"
 msgstr ""
 
@@ -1515,8 +1965,8 @@ msgstr ""
 msgid "Do you want to restart PE Viewer now?"
 msgstr ""
 
-#: SystemInformer/options.c:1720
-#: SystemInformer/options.c:1758
+#: SystemInformer/options.c:1685
+#: SystemInformer/options.c:1723
 msgid "Do you want to restart System Informer now?"
 msgstr ""
 
@@ -1532,8 +1982,13 @@ msgstr ""
 msgid "Download update"
 msgstr ""
 
+#: phlib/svcsup.c:38
 #: plugins/ExtendedTools/pooltree.c:951
 msgid "Driver"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1317
+msgid "Driver WS"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:1019
@@ -1559,47 +2014,63 @@ msgid "Edit"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1048
-#: SystemInformer/procprp.c:611
+#: SystemInformer/procprp.c:613
 msgid "Efficiency mode"
+msgstr ""
+
+#: SystemInformer/options.c:3892
+msgid "Elevated"
+msgstr ""
+
+#: SystemInformer/options.c:3863
+msgid "Elevated processes"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:349
+msgid "Elevated:"
 msgstr ""
 
 #: SystemInformer/proctree.c:169
 msgid "Elevation"
 msgstr ""
 
-#: SystemInformer/memlists.c:672
+#: SystemInformer/memlists.c:674
 msgid "Empty &all"
 msgstr ""
 
-#: SystemInformer/memlists.c:664
+#: SystemInformer/memlists.c:666
 msgid "Empty &compression cache"
 msgstr ""
 
-#: SystemInformer/memlists.c:669
+#: SystemInformer/memlists.c:671
 msgid "Empty &modified file cache"
 msgstr ""
 
-#: SystemInformer/memlists.c:668
+#: SystemInformer/memlists.c:670
 msgid "Empty &modified page list"
 msgstr ""
 
-#: SystemInformer/memlists.c:671
+#: SystemInformer/memlists.c:673
 msgid "Empty &priority 0 standby list"
 msgstr ""
 
-#: SystemInformer/memlists.c:666
+#: SystemInformer/memlists.c:668
 msgid "Empty &registry cache"
 msgstr ""
 
-#: SystemInformer/memlists.c:670
+#: SystemInformer/memlists.c:672
 msgid "Empty &standby list"
 msgstr ""
 
-#: SystemInformer/memlists.c:667
+#: SystemInformer/memlists.c:669
 msgid "Empty &working sets"
 msgstr ""
 
-#: SystemInformer/memlists.c:665
+#: plugins/AgentTools/schema.c:2470
+msgid "Empty a process working set"
+msgstr ""
+
+#: SystemInformer/memlists.c:667
 msgid "Empty system &file cache"
 msgstr ""
 
@@ -1610,7 +2081,7 @@ msgstr ""
 msgid "Enable"
 msgstr ""
 
-#: SystemInformer/options.c:1638
+#: SystemInformer/options.c:1601
 msgid "Enable AVX extensions (experimental)"
 msgstr ""
 
@@ -1642,11 +2113,11 @@ msgstr ""
 msgid "Enable auto focus to search box"
 msgstr ""
 
-#: SystemInformer/options.c:1639
+#: SystemInformer/options.c:1602
 msgid "Enable column header totals (experimental)"
 msgstr ""
 
-#: SystemInformer/options.c:1640
+#: SystemInformer/options.c:1603
 msgid "Enable cycle-based CPU usage"
 msgstr ""
 
@@ -1654,7 +2125,7 @@ msgstr ""
 msgid "Enable extended TCP statistics"
 msgstr ""
 
-#: SystemInformer/options.c:1642
+#: SystemInformer/options.c:1605
 msgid "Enable fixed graph scaling (experimental)"
 msgstr ""
 
@@ -1667,7 +2138,7 @@ msgstr ""
 msgid "Enable initialization delay"
 msgstr ""
 
-#: SystemInformer/options.c:1634
+#: SystemInformer/options.c:1597
 msgid "Enable kernel-mode driver"
 msgstr ""
 
@@ -1675,16 +2146,20 @@ msgstr ""
 msgid "Enable large toolbar icons"
 msgstr ""
 
-#: SystemInformer/options.c:1641
+#: SystemInformer/options.c:1604
 msgid "Enable low-latency mode (experimental)"
 msgstr ""
 
-#: SystemInformer/options.c:1635
+#: SystemInformer/options.c:1598
 msgid "Enable monospace fonts"
 msgstr ""
 
-#: SystemInformer/options.c:1644
+#: SystemInformer/options.c:1607
 msgid "Enable new memory strings dialog"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3609
+msgid "Enable or disable a device"
 msgstr ""
 
 #: plugins/ExtendedTools/ExtendedTools.rc:161
@@ -1695,11 +2170,11 @@ msgstr ""
 msgid "Enable persistent layout"
 msgstr ""
 
-#: SystemInformer/options.c:1636
+#: SystemInformer/options.c:1599
 msgid "Enable plugins"
 msgstr ""
 
-#: SystemInformer/options.c:1660
+#: SystemInformer/options.c:1624
 msgid "Enable process monitor (experimental)"
 msgstr ""
 
@@ -1711,7 +2186,7 @@ msgstr ""
 msgid "Enable single click icons"
 msgstr ""
 
-#: SystemInformer/options.c:1647
+#: SystemInformer/options.c:1611
 msgid "Enable start as admin (experimental)"
 msgstr ""
 
@@ -1719,11 +2194,11 @@ msgstr ""
 msgid "Enable status bar"
 msgstr ""
 
-#: SystemInformer/options.c:1648
+#: SystemInformer/options.c:1612
 msgid "Enable streamer mode (disable window capture) (experimental)"
 msgstr ""
 
-#: SystemInformer/options.c:1646
+#: SystemInformer/options.c:1609
 msgid "Enable theme support (experimental)"
 msgstr ""
 
@@ -1739,21 +2214,26 @@ msgstr ""
 msgid "Enable transparent icons"
 msgstr ""
 
-#: SystemInformer/options.c:1643
+#: SystemInformer/options.c:1606
 msgid "Enable tray information window"
 msgstr ""
 
-#: SystemInformer/options.c:1637
+#: SystemInformer/options.c:1600
 msgid "Enable undecorated symbols"
 msgstr ""
 
-#: SystemInformer/options.c:1633
+#: SystemInformer/options.c:1596
 msgid "Enable warnings"
 msgstr ""
 
+#: SystemInformer/options.c:3888
 #: SystemInformer/syssccpu.c:1140
 #: plugins/WindowExplorer/wnddlg.c:532
 msgid "Enabled"
+msgstr ""
+
+#: SystemInformer/options.c:3887
+msgid "Enabled by default"
 msgstr ""
 
 #: SystemInformer/modlist.c:118
@@ -1803,7 +2283,12 @@ msgstr ""
 msgid "Enumerate windows by z-order"
 msgstr ""
 
-#: SystemInformer/srvlist.c:153
+#: SystemInformer/SystemInformer.rc:182
+#: SystemInformer/options.c:3994
+msgid "Environment"
+msgstr ""
+
+#: SystemInformer/srvlist.c:154
 msgid "Error control"
 msgstr ""
 
@@ -1833,17 +2318,34 @@ msgstr ""
 msgid "Exclude"
 msgstr ""
 
+#: SystemInformer/options.c:3870
+msgid "Executables are sometimes \"packed\" to reduce their size."
+msgstr ""
+
+#: SystemInformer/options.c:3898
+msgid "Execute pages"
+msgstr ""
+
 #: SystemInformer/mwpgproc.c:1049
-#: SystemInformer/procprp.c:612
+#: SystemInformer/procprp.c:614
 msgid "Execution required"
 msgstr ""
 
-#: SystemInformer/srvlist.c:161
+#: SystemInformer/options.c:3878
+msgid "Executive"
+msgstr ""
+
+#: SystemInformer/srvlist.c:162
 msgid "Exit code"
 msgstr ""
 
 #: SystemInformer/thrdstks.c:1373
+#: plugins/HardwareDevices/devicetree.c:1579
 msgid "Expand all"
+msgstr ""
+
+#: plugins/AgentTools/main.c:76
+msgid "Exposes System Informer's process data and actions to AI agents over the Model Context Protocol."
 msgstr ""
 
 #: SystemInformer/memsrcht.c:1830
@@ -1857,6 +2359,10 @@ msgstr ""
 
 #: plugins/ExtendedTools/fwtab.c:358
 msgid "FQBN name"
+msgstr ""
+
+#: phlib/svcsup.c:39
+msgid "FS driver"
 msgstr ""
 
 #: SystemInformer/usrlist.c:1113
@@ -1898,6 +2404,7 @@ msgstr ""
 msgid "Fiber"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:108
 #: plugins/ExtendedNotifications/ExtendedNotifications.rc:107
 #: plugins/ExtendedTools/disktab.c:311
 msgid "File"
@@ -1911,8 +2418,8 @@ msgstr ""
 #: SystemInformer/modlist.c:98
 #: SystemInformer/proctree.c:135
 #: SystemInformer/prpgwmi.c:2546
-#: SystemInformer/srvlist.c:159
-#: SystemInformer/thrdstk.c:1119
+#: SystemInformer/srvlist.c:160
+#: SystemInformer/thrdstk.c:1121
 #: SystemInformer/thrdstks.c:1597
 #: plugins/DotNetTools/asmpage.c:1117
 msgid "File name"
@@ -1935,12 +2442,20 @@ msgstr ""
 msgid "File size"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:706
+msgid "Filter"
+msgstr ""
+
 #: tools/peview/pdbprp.c:1042
 msgid "Filter non-writable"
 msgstr ""
 
 #: plugins/ExtendedTools/fwtab.c:334
 msgid "Filter origin"
+msgstr ""
+
+#: SystemInformer/options.c:3911
+msgid "Filtered processes"
 msgstr ""
 
 #: plugins/ToolStatus/toolbar.c:1137
@@ -1955,7 +2470,16 @@ msgstr ""
 msgid "Find handles or DLLs"
 msgstr ""
 
+#: plugins/AgentTools/schema.c:1458
+msgid "Find modules"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1506
+msgid "Find who is using a file"
+msgstr ""
+
 #: plugins/ToolStatus/toolbar.c:1125
+#: plugins/WindowExplorer/WindowExplorer.rc:58
 msgid "Find window"
 msgstr ""
 
@@ -1971,21 +2495,29 @@ msgstr ""
 msgid "Firewall"
 msgstr ""
 
+#: plugins/ExtendedTools/main.c:329
+msgid "Firm&ware Table"
+msgstr ""
+
 #: plugins/DotNetTools/asmpage.c:1116
 msgid "Flags"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1053
-#: SystemInformer/procprp.c:616
+#: SystemInformer/procprp.c:618
 msgid "Flush heaps"
 msgstr ""
 
-#: SystemInformer/options.c:1994
+#: SystemInformer/options.c:1960
 msgid "Follow system"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:748
 msgid "Font..."
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1389
+msgid "Form factor"
 msgstr ""
 
 #: tools/peview/expprp.c:1141
@@ -1996,14 +2528,20 @@ msgstr ""
 msgid "Frame"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1112
+#: SystemInformer/thrdstk.c:1114
 #: SystemInformer/thrdstks.c:1590
 msgid "Frame address"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1122
+#: SystemInformer/thrdstk.c:1124
 #: SystemInformer/thrdstks.c:1599
 msgid "Frame distance"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1345
+#: SystemInformer/SystemInformer.rc:1466
+#: SystemInformer/sysscmem.c:1376
+msgid "Free"
 msgstr ""
 
 #: plugins/ExtendedTools/pooltree.c:974
@@ -2014,9 +2552,18 @@ msgstr ""
 msgid "Frees (total)"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1328
+#: SystemInformer/SystemInformer.rc:1337
+msgid "Frees delta"
+msgstr ""
+
 #: SystemInformer/mwpgproc.c:977
-#: SystemInformer/procprp.c:540
+#: SystemInformer/procprp.c:542
 msgid "Freeze"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2428
+msgid "Freeze a process"
 msgstr ""
 
 #: tools/peview/secprp.c:201
@@ -2024,7 +2571,7 @@ msgid "From"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1050
-#: SystemInformer/procprp.c:613
+#: SystemInformer/procprp.c:615
 msgid "GDI &handles..."
 msgstr ""
 
@@ -2032,17 +2579,143 @@ msgstr ""
 msgid "GDI handles"
 msgstr ""
 
+#: plugins/ExtendedTools/ExtendedTools.rc:215
+msgid "GPU"
+msgstr ""
+
 #: plugins/ExtendedTools/ExtendedTools.rc:158
 msgid "GPU/NPU temperature unit:"
 msgstr ""
 
+#: SystemInformer/options.c:3872
+#: SystemInformer/options.c:3879
+msgid "GUI threads"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:105
 #: SystemInformer/SystemInformer.rc:737
-#: SystemInformer/options.c:479
+#: SystemInformer/options.c:441
 msgid "General"
 msgstr ""
 
 #: plugins/NetworkTools/NetworkTools.rc:81
 msgid "GeoLite Update"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3785
+msgid "Get GPU usage"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3955
+msgid "Get SMBIOS information"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4004
+msgid "Get TPM information"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3980
+msgid "Get UEFI variables"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4533
+msgid "Get a driver or device object"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:5028
+msgid "Get cached scan verdict"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3573
+msgid "Get device resources"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3110
+msgid "Get disk identity"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3074
+msgid "Get disk performance"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:5075
+msgid "Get file info"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3863
+msgid "Get kernel driver status"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4032
+msgid "Get memory details"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1580
+msgid "Get object info"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4427
+msgid "Get object security"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3887
+msgid "Get pagefile information"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3690
+msgid "Get process GPU usage"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3733
+msgid "Get process I/O rates"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:782
+msgid "Get process details"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:938
+msgid "Get process history"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1096
+msgid "Get process mitigations"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4189
+msgid "Get processor information"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2930
+msgid "Get saved process notes"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4108
+msgid "Get security posture"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2680
+msgid "Get service details"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3472
+msgid "Get system history"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3422
+msgid "Get system information"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4581
+msgid "Get the driver's view of a process"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2213
+msgid "Get unloaded modules"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3029
+msgid "Get window information"
 msgstr ""
 
 #: SystemInformer/findobj.c:1433
@@ -2100,12 +2773,16 @@ msgstr ""
 msgid "Graphics Devices"
 msgstr ""
 
+#: plugins/UserNotes/main.c:2399
+msgid "Graphics priority..."
+msgstr ""
+
 #: SystemInformer/SystemInformer.rc:1008
-#: SystemInformer/options.c:483
+#: SystemInformer/options.c:445
 msgid "Graphs"
 msgstr ""
 
-#: SystemInformer/srvlist.c:154
+#: SystemInformer/srvlist.c:155
 msgid "Group"
 msgstr ""
 
@@ -2133,10 +2810,21 @@ msgstr ""
 msgid "Handle value"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:172
+#: SystemInformer/options.c:4000
 #: SystemInformer/proctree.c:152
 msgid "Handles"
 msgstr ""
 
+#: SystemInformer/options.c:3908
+msgid "Handles that are protected from being closed."
+msgstr ""
+
+#: SystemInformer/options.c:3910
+msgid "Handles that can be inherited by child processes."
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1386
 #: plugins/ExtendedServices/svcpnp.c:277
 #: plugins/HardwareDevices/devicetree.c:850
 #: plugins/HardwareDevices/main.c:696
@@ -2149,8 +2837,12 @@ msgstr ""
 msgid "Hash"
 msgstr ""
 
+#: plugins/AgentTools/schema.c:4890
+msgid "Hash a file"
+msgstr ""
+
 #: SystemInformer/mwpgproc.c:1051
-#: SystemInformer/procprp.c:614
+#: SystemInformer/procprp.c:616
 #: SystemInformer/prpgmem.c:940
 msgid "Heaps..."
 msgstr ""
@@ -2168,12 +2860,12 @@ msgstr ""
 msgid "Hide code"
 msgstr ""
 
-#: SystemInformer/appsup.c:1878
+#: SystemInformer/appsup.c:1879
 #: tools/peview/misc.c:459
 msgid "Hide column"
 msgstr ""
 
-#: SystemInformer/options.c:3687
+#: SystemInformer/options.c:3653
 msgid "Hide default"
 msgstr ""
 
@@ -2207,7 +2899,7 @@ msgstr ""
 msgid "Hide guard pages"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1687
+#: SystemInformer/prpgthrd.c:1688
 msgid "Hide gui"
 msgstr ""
 
@@ -2215,7 +2907,7 @@ msgstr ""
 msgid "Hide inherit handles"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1762
+#: SystemInformer/thrdstk.c:1765
 #: SystemInformer/thrdstks.c:1378
 msgid "Hide inline frames"
 msgstr ""
@@ -2232,7 +2924,7 @@ msgstr ""
 msgid "Hide mapped"
 msgstr ""
 
-#: SystemInformer/options.c:3686
+#: SystemInformer/options.c:3652
 msgid "Hide modified"
 msgstr ""
 
@@ -2269,7 +2961,7 @@ msgstr ""
 msgid "Hide static"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1686
+#: SystemInformer/prpgthrd.c:1687
 msgid "Hide suspended"
 msgstr ""
 
@@ -2278,7 +2970,7 @@ msgstr ""
 msgid "Hide system"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1761
+#: SystemInformer/thrdstk.c:1764
 #: SystemInformer/thrdstks.c:1377
 msgid "Hide system frames"
 msgstr ""
@@ -2291,7 +2983,7 @@ msgstr ""
 msgid "Hide user"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1760
+#: SystemInformer/thrdstk.c:1763
 #: SystemInformer/thrdstks.c:1376
 msgid "Hide user frames"
 msgstr ""
@@ -2300,11 +2992,11 @@ msgstr ""
 msgid "Hide verified"
 msgstr ""
 
-#: SystemInformer/options.c:1629
+#: SystemInformer/options.c:1592
 msgid "Hide when closed"
 msgstr ""
 
-#: SystemInformer/options.c:1630
+#: SystemInformer/options.c:1593
 msgid "Hide when minimized"
 msgstr ""
 
@@ -2317,6 +3009,10 @@ msgstr ""
 msgid "High"
 msgstr ""
 
+#: plugins/UserNotes/main.c:2393
+msgid "Highligh&t"
+msgstr ""
+
 #: plugins/WindowExplorer/wnddlg.c:554
 msgid "Highlight"
 msgstr ""
@@ -2325,12 +3021,28 @@ msgstr ""
 msgid "Highlight .NET modules"
 msgstr ""
 
+#: SystemInformer/options.c:3897
+msgid "Highlight CFG bitmap pages in the Memory list."
+msgstr ""
+
 #: SystemInformer/prpgmem.c:933
 msgid "Highlight CFG pages"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1691
+#: SystemInformer/options.c:3885
+msgid "Highlight CMD-style environment variables in the Environment page."
+msgstr ""
+
+#: SystemInformer/options.c:3879
+msgid "Highlight GUI threads in the Threads list."
+msgstr ""
+
+#: SystemInformer/prpgthrd.c:1692
 msgid "Highlight alert by thread ID"
+msgstr ""
+
+#: SystemInformer/options.c:3876
+msgid "Highlight alert-by-thread-ID waits in the Threads list."
 msgstr ""
 
 #: SystemInformer/prpgenv.c:1845
@@ -2342,7 +3054,7 @@ msgstr ""
 msgid "Highlight code"
 msgstr ""
 
-#: SystemInformer/options.c:3690
+#: SystemInformer/options.c:3656
 msgid "Highlight default"
 msgstr ""
 
@@ -2355,8 +3067,12 @@ msgstr ""
 msgid "Highlight default namespace"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1689
+#: SystemInformer/prpgthrd.c:1690
 msgid "Highlight delay execution"
+msgstr ""
+
+#: SystemInformer/options.c:3874
+msgid "Highlight delay-execution waits in the Threads list."
 msgstr ""
 
 #: plugins/DotNetTools/asmpage.c:2466
@@ -2372,15 +3088,23 @@ msgstr ""
 msgid "Highlight executable pages"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1693
+#: SystemInformer/options.c:3898
+msgid "Highlight executable pages in the Memory list."
+msgstr ""
+
+#: SystemInformer/prpgthrd.c:1694
 msgid "Highlight executive"
+msgstr ""
+
+#: SystemInformer/options.c:3878
+msgid "Highlight executive waits in the Threads list."
 msgstr ""
 
 #: tools/peview/expprp.c:529
 msgid "Highlight forwarded exports"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1694
+#: SystemInformer/prpgthrd.c:1695
 msgid "Highlight gui"
 msgstr ""
 
@@ -2392,7 +3116,7 @@ msgstr ""
 msgid "Highlight inherit handles"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1766
+#: SystemInformer/thrdstk.c:1769
 #: SystemInformer/thrdstks.c:1382
 msgid "Highlight inline frames"
 msgstr ""
@@ -2405,6 +3129,10 @@ msgstr ""
 msgid "Highlight low image coherency"
 msgstr ""
 
+#: plugins/HardwareDevices/devicetree.c:1591
+msgid "Highlight lower filtered"
+msgstr ""
+
 #: SystemInformer/prpgmod.c:1005
 msgid "Highlight mapped modules"
 msgstr ""
@@ -2414,7 +3142,7 @@ msgstr ""
 msgid "Highlight message-only windows"
 msgstr ""
 
-#: SystemInformer/options.c:3689
+#: SystemInformer/options.c:3655
 msgid "Highlight modified"
 msgstr ""
 
@@ -2430,6 +3158,14 @@ msgstr ""
 msgid "Highlight native modules"
 msgstr ""
 
+#: SystemInformer/options.c:3881
+msgid "Highlight network items owned by subsystem processes."
+msgstr ""
+
+#: SystemInformer/options.c:3880
+msgid "Highlight network items whose owning process is unknown."
+msgstr ""
+
 #: tools/peview/expprp.c:530
 msgid "Highlight ordinal exports"
 msgstr ""
@@ -2438,16 +3174,32 @@ msgstr ""
 msgid "Highlight private pages"
 msgstr ""
 
+#: SystemInformer/options.c:3895
+msgid "Highlight private pages in the Memory list."
+msgstr ""
+
 #: SystemInformer/prpgenv.c:1842
 msgid "Highlight process"
+msgstr ""
+
+#: SystemInformer/options.c:3882
+msgid "Highlight process environment variables in the Environment page."
 msgstr ""
 
 #: SystemInformer/prpghndl.c:817
 msgid "Highlight protected handles"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1692
+#: SystemInformer/options.c:3886
+msgid "Highlight providers in the default WMI namespace."
+msgstr ""
+
+#: SystemInformer/prpgthrd.c:1693
 msgid "Highlight queue"
+msgstr ""
+
+#: SystemInformer/options.c:3877
+msgid "Highlight queue waits in the Threads list."
 msgstr ""
 
 #: tools/peview/pdbprp.c:1046
@@ -2459,17 +3211,29 @@ msgstr ""
 msgid "Highlight relocated modules"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1688
+#: SystemInformer/prpgthrd.c:1689
 msgid "Highlight suspended"
+msgstr ""
+
+#: SystemInformer/options.c:3873
+msgid "Highlight suspended threads in the Threads list."
 msgstr ""
 
 #: SystemInformer/prpgenv.c:1844
 msgid "Highlight system"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1765
+#: SystemInformer/options.c:3884
+msgid "Highlight system environment variables in the Environment page."
+msgstr ""
+
+#: SystemInformer/thrdstk.c:1768
 #: SystemInformer/thrdstks.c:1381
 msgid "Highlight system frames"
+msgstr ""
+
+#: SystemInformer/options.c:3896
+msgid "Highlight system image pages in the Memory list."
 msgstr ""
 
 #: SystemInformer/prpgmod.c:1001
@@ -2484,17 +3248,29 @@ msgstr ""
 msgid "Highlight untrusted modules"
 msgstr ""
 
+#: plugins/HardwareDevices/devicetree.c:1590
+msgid "Highlight upper filtered"
+msgstr ""
+
 #: SystemInformer/prpgenv.c:1843
 msgid "Highlight user"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1764
+#: SystemInformer/options.c:3883
+msgid "Highlight user environment variables in the Environment page."
+msgstr ""
+
+#: SystemInformer/thrdstk.c:1767
 #: SystemInformer/thrdstks.c:1380
 msgid "Highlight user frames"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1690
+#: SystemInformer/prpgthrd.c:1691
 msgid "Highlight user request"
+msgstr ""
+
+#: SystemInformer/options.c:3875
+msgid "Highlight user-request waits in the Threads list."
 msgstr ""
 
 #: tools/peview/pdbprp.c:1043
@@ -2503,7 +3279,7 @@ msgid "Highlight writable"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:765
-#: SystemInformer/options.c:481
+#: SystemInformer/options.c:443
 msgid "Highlighting"
 msgstr ""
 
@@ -2529,11 +3305,19 @@ msgid "Hostname"
 msgstr ""
 
 #: plugins/OnlineChecks/OnlineChecks.rc:67
+#: plugins/OnlineChecks/main.c:582
+#: plugins/OnlineChecks/main.c:633
+#: plugins/OnlineChecks/main.c:671
 msgid "Hybrid-Analysis"
 msgstr ""
 
 #: SystemInformer/netlist.c:143
 msgid "Hyper-V service"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:868
+#: SystemInformer/sysscio.c:201
+msgid "I/O"
 msgstr ""
 
 #: SystemInformer/proctree.c:176
@@ -2604,11 +3388,15 @@ msgstr ""
 msgid "I/O writes delta"
 msgstr ""
 
+#: SystemInformer/notifico.c:369
+msgid "IO usage (text)"
+msgstr ""
+
 #: plugins/NetworkTools/tracetree.c:603
 msgid "IP Address"
 msgstr ""
 
-#: SystemInformer/options.c:1657
+#: SystemInformer/options.c:1621
 msgid "Icon click toggles visibility"
 msgstr ""
 
@@ -2616,7 +3404,7 @@ msgstr ""
 msgid "Icon processes:"
 msgstr ""
 
-#: plugins/AgentTools/options.c:1352
+#: plugins/AgentTools/options.c:1354
 msgid "Id"
 msgstr ""
 
@@ -2629,6 +3417,10 @@ msgstr ""
 msgid "If you select No, the settings system will not function properly."
 msgstr ""
 
+#: phlib/svcsup.c:63
+msgid "Ignore"
+msgstr ""
+
 #: SystemInformer/memsrcht.c:1832
 msgid "Image"
 msgstr ""
@@ -2638,8 +3430,36 @@ msgstr ""
 msgid "Image coherency"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:115
+msgid "Image file name (Win32):"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:140
+msgid "Image file name:"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:137
+msgid "Image type:"
+msgstr ""
+
+#: SystemInformer/options.c:3999
+msgid "Images and DLLs"
+msgstr ""
+
+#: SystemInformer/options.c:3902
+msgid "Immersive modules"
+msgstr ""
+
+#: SystemInformer/options.c:3866
+msgid "Immersive processes and DLLs"
+msgstr ""
+
 #: SystemInformer/thrdlist.c:121
 msgid "Impersonation"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:1371
+msgid "In use"
 msgstr ""
 
 #: plugins/ExtendedNotifications/ExtendedNotifications.rc:61
@@ -2648,7 +3468,7 @@ msgstr ""
 msgid "Include"
 msgstr ""
 
-#: SystemInformer/options.c:1658
+#: SystemInformer/options.c:1622
 msgid "Include usage of collapsed processes"
 msgstr ""
 
@@ -2656,14 +3476,28 @@ msgstr ""
 msgid "Info"
 msgstr ""
 
+#: SystemInformer/options.c:3910
+msgid "Inheritable handles"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:117
+#: SystemInformer/SystemInformer.rc:142
+msgid "Inspect"
+msgstr ""
+
 #: SystemInformer/mainwnd.c:3769
 msgid "Inspect e&xecutable file..."
+msgstr ""
+
+#: plugins/AgentTools/schema.c:5166
+msgid "Inspect executable image"
 msgstr ""
 
 #: plugins/DotNetTools/asmpage.c:671
 msgid "Inspect native image"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:354
 #: SystemInformer/proctree.c:157
 msgid "Integrity"
 msgstr ""
@@ -2692,8 +3526,16 @@ msgstr ""
 msgid "Job Object ID"
 msgstr ""
 
+#: SystemInformer/options.c:3858
+msgid "Job processes"
+msgstr ""
+
 #: SystemInformer/proctree.c:162
 msgid "Kernel CPU time"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1315
+msgid "Kernel WS"
 msgstr ""
 
 #: SystemInformer/thrdlist.c:145
@@ -2704,7 +3546,7 @@ msgstr ""
 msgid "Kernel time"
 msgstr ""
 
-#: SystemInformer/srvlist.c:156
+#: SystemInformer/srvlist.c:157
 msgid "Key modified time"
 msgstr ""
 
@@ -2712,11 +3554,15 @@ msgstr ""
 msgid "Kickoff time"
 msgstr ""
 
+#: SystemInformer/options.c:3904
+msgid "Known DLLs"
+msgstr ""
+
 #: SystemInformer/modlist.c:121
 msgid "LDR flags"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1128
+#: SystemInformer/thrdstk.c:1130
 #: tools/peview/resprp.c:1174
 msgid "Language"
 msgstr ""
@@ -2745,7 +3591,7 @@ msgstr ""
 msgid "Last update check: N/A"
 msgstr ""
 
-#: plugins/AgentTools/options.c:1355
+#: plugins/AgentTools/options.c:1357
 msgid "Launcher"
 msgstr ""
 
@@ -2758,13 +3604,111 @@ msgstr ""
 msgid "Length"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1120
+#: SystemInformer/SystemInformer.rc:1304
+#: SystemInformer/SystemInformer.rc:1321
+#: SystemInformer/SystemInformer.rc:1336
+msgid "Limit"
+msgstr ""
+
+#: SystemInformer/thrdstk.c:1122
 #: SystemInformer/thrdstks.c:1598
 msgid "Line number"
 msgstr ""
 
 #: SystemInformer/tokprp.c:1992
 msgid "Linked Token"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4673
+msgid "List WMI event subscriptions"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4494
+msgid "List a directory"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3905
+msgid "List autostart entries"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3524
+msgid "List devices"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3637
+msgid "List graphics adapters"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3831
+msgid "List kernel drivers"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4379
+msgid "List kernel pool usage by tag"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1814
+msgid "List named pipes"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3200
+msgid "List network adapters"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3376
+msgid "List network connections"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1228
+msgid "List process handles"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1250
+msgid "List process memory regions"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1130
+msgid "List process modules"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1177
+msgid "List process threads"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1339
+msgid "List process windows"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:751
+msgid "List processes"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1020
+msgid "List recent events"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1059
+msgid "List recent process exits"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4746
+msgid "List scheduled tasks"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2652
+msgid "List services"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4307
+msgid "List terminal sessions"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:1544
+msgid "List the object namespace"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2983
+msgid "List windows"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:157
@@ -2787,6 +3731,16 @@ msgstr ""
 msgid "Load time"
 msgstr ""
 
+#: SystemInformer/thrdstk.c:2998
+#: SystemInformer/thrdstk.c:3080
+msgid "Loading symbols for image..."
+msgstr ""
+
+#: SystemInformer/thrdstk.c:2902
+#: SystemInformer/thrdstk.c:3502
+msgid "Loading symbols..."
+msgstr ""
+
 #: SystemInformer/netlist.c:131
 #: plugins/ExtendedTools/fwtab.c:335
 msgid "Local address"
@@ -2805,6 +3759,10 @@ msgstr ""
 msgid "Local hostname"
 msgstr ""
 
+#: SystemInformer/sysscmem.c:80
+msgid "Local non-volatile"
+msgstr ""
+
 #: SystemInformer/netlist.c:132
 #: plugins/ExtendedTools/fwtab.c:336
 msgid "Local port"
@@ -2814,6 +3772,7 @@ msgstr ""
 msgid "Local port service"
 msgstr ""
 
+#: plugins/ToolStatus/main.c:1900
 #: plugins/ToolStatus/main.c:226
 msgid "Lock the toolbar"
 msgstr ""
@@ -2823,7 +3782,7 @@ msgid "Locked WS"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1052
-#: SystemInformer/procprp.c:615
+#: SystemInformer/procprp.c:617
 msgid "Locks..."
 msgstr ""
 
@@ -2869,8 +3828,24 @@ msgstr ""
 msgid "Longon script"
 msgstr ""
 
+#: plugins/AgentTools/schema.c:4345
+msgid "Look up an account"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3311
+msgid "Look up an address country"
+msgstr ""
+
 #: SystemInformer/tokprp.c:2552
 msgid "Low"
+msgstr ""
+
+#: SystemInformer/options.c:3900
+msgid "Low image coherency"
+msgstr ""
+
+#: SystemInformer/options.c:3871
+msgid "Low process image coherency"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1065
@@ -2885,12 +3860,13 @@ msgstr ""
 msgid "MVID"
 msgstr ""
 
+#: plugins/ToolStatus/main.c:1892
 #: plugins/ToolStatus/main.c:218
 msgid "Main menu (auto-hide)"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:750
-#: SystemInformer/options.c:1571
+#: SystemInformer/options.c:1533
 msgid "Make default..."
 msgstr ""
 
@@ -2902,6 +3878,30 @@ msgstr ""
 
 #: SystemInformer/memsrcht.c:1833
 msgid "Mapped"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1380
+msgid "Mapped IO"
+msgstr ""
+
+#: SystemInformer/options.c:3906
+msgid "Mapped files, mapped images, and enclave modules."
+msgstr ""
+
+#: SystemInformer/options.c:3906
+msgid "Mapped modules"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1381
+msgid "Mapped reads"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1383
+msgid "Mapped writes"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1373
+msgid "Mapped writes delta"
 msgstr ""
 
 #: plugins/NetworkTools/NetworkTools.rc:68
@@ -2936,12 +3936,46 @@ msgstr ""
 msgid "Medium +"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1402
+#: SystemInformer/SystemInformer.rc:1405
+#: SystemInformer/SystemInformer.rc:691
+#: SystemInformer/options.c:3997
+#: SystemInformer/sysscmem.c:471
+msgid "Memory"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1461
+msgid "Memory Lists"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1339
+msgid "Memory lists"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1393
 #: SystemInformer/memsrcht.c:1295
 msgid "Memory type"
 msgstr ""
 
+#: plugins/ToolStatus/main.c:1895
 #: plugins/ToolStatus/main.c:221
 msgid "Menu bar"
+msgstr ""
+
+#: plugins/AgentTools/options.c:1095
+msgid "Merge into %USERPROFILE%\\.codeium\\windsurf\\mcp_config.json."
+msgstr ""
+
+#: plugins/AgentTools/options.c:1109
+msgid "Merge into %USERPROFILE%\\.config\\opencode\\opencode.json."
+msgstr ""
+
+#: plugins/AgentTools/options.c:1123
+msgid "Merge into %USERPROFILE%\\.omp\\agent\\mcp.json. omp also reads Claude Code and Codex configs."
+msgstr ""
+
+#: plugins/AgentTools/options.c:1102
+msgid "Merge into claude_desktop_config.json (Settings > Developer > Edit Config), then restart."
 msgstr ""
 
 #: plugins/WindowExplorer/wnddlg.c:525
@@ -2961,13 +3995,41 @@ msgstr ""
 msgid "Mitigation policies"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:132
+msgid "Mitigation policies:"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1341
+#: SystemInformer/SystemInformer.rc:1467
+#: SystemInformer/sysscmem.c:1372
+msgid "Modified"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:1373
+msgid "Modified (no write)"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1346
+#: SystemInformer/SystemInformer.rc:1468
+msgid "Modified no-write"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1375
+#: SystemInformer/SystemInformer.rc:1504
+msgid "Modified pagefile"
+msgstr ""
+
 #: SystemInformer/memlist.c:87
 msgid "Modified pages"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1054
-#: SystemInformer/procprp.c:617
+#: SystemInformer/procprp.c:619
 msgid "Modified pages..."
+msgstr ""
+
+#: SystemInformer/options.c:4270
+msgid "Modified services"
 msgstr ""
 
 #: SystemInformer/prpgmem.c:941
@@ -2978,15 +4040,48 @@ msgstr ""
 msgid "Module"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:151
+#: SystemInformer/options.c:3998
+msgid "Modules"
+msgstr ""
+
+#: SystemInformer/options.c:3902
+msgid "Modules associated with app-container or immersive applications."
+msgstr ""
+
+#: SystemInformer/options.c:3904
+msgid "Modules loaded from the KnownDLLs image set."
+msgstr ""
+
+#: SystemInformer/options.c:3899
+msgid "Modules that are not digitally signed or otherwise untrusted."
+msgstr ""
+
+#: SystemInformer/options.c:3901
+msgid "Modules that contain managed .NET code."
+msgstr ""
+
+#: SystemInformer/options.c:3903
+msgid "Modules that were not loaded at their preferred image base."
+msgstr ""
+
+#: SystemInformer/options.c:3900
+msgid "Modules whose backing image file has low coherency."
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:702
+msgid "Monitor"
+msgstr ""
+
 #: SystemInformer/SystemInformer.rc:749
 msgid "Monospace..."
 msgstr ""
 
-#: SystemInformer/sysinfo.c:217
+#: SystemInformer/sysinfo.c:218
 msgid "Move Down"
 msgstr ""
 
-#: SystemInformer/sysinfo.c:216
+#: SystemInformer/sysinfo.c:217
 msgid "Move Up"
 msgstr ""
 
@@ -3006,6 +4101,31 @@ msgstr ""
 msgid "N&otifications"
 msgstr ""
 
+#: SystemInformer/memlists.c:132
+#: SystemInformer/procprp.c:866
+#: SystemInformer/sysscmem.c:1482
+#: SystemInformer/sysscmem.c:1483
+#: SystemInformer/sysscmem.c:1484
+#: SystemInformer/sysscmem.c:1485
+#: SystemInformer/sysscmem.c:1486
+#: SystemInformer/sysscmem.c:1633
+#: SystemInformer/sysscmem.c:1640
+#: SystemInformer/sysscmem.c:1645
+#: SystemInformer/sysscmem.c:1725
+#: SystemInformer/sysscmem.c:1729
+#: SystemInformer/sysscmem.c:1730
+#: SystemInformer/sysscmem.c:1731
+#: SystemInformer/sysscmem.c:1732
+#: SystemInformer/sysscmem.c:1733
+#: SystemInformer/sysscmem.c:1734
+#: SystemInformer/sysscmem.c:1735
+#: SystemInformer/sysscmem.c:1736
+#: SystemInformer/sysscmem.c:1737
+#: SystemInformer/sysscmem.c:1738
+#: SystemInformer/sysscmem.c:1739
+#: SystemInformer/sysscmem.c:1740
+#: SystemInformer/sysscmem.c:1741
+#: SystemInformer/sysscmem.c:1742
 #: plugins/HardwareDevices/netgraph.c:134
 #: plugins/HardwareDevices/powergraph.c:283
 #: plugins/HardwareDevices/powergraph.c:291
@@ -3016,14 +4136,17 @@ msgstr ""
 msgid "N/A"
 msgstr ""
 
+#: plugins/ExtendedTools/main.c:336
 #: plugins/ExtendedTools/reparse.c:1166
 msgid "NTFS Object Identifiers"
 msgstr ""
 
+#: plugins/ExtendedTools/main.c:335
 #: plugins/ExtendedTools/reparse.c:1163
 msgid "NTFS Reparse Points"
 msgstr ""
 
+#: plugins/ExtendedTools/main.c:337
 #: plugins/ExtendedTools/reparse.c:1169
 msgid "NTFS Security Descriptors"
 msgstr ""
@@ -3032,17 +4155,23 @@ msgstr ""
 msgid "NTFS SecurityID"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1859
+msgid "NTVDM"
+msgstr ""
+
 #: SystemInformer/findobj.c:571
 #: SystemInformer/hndllist.c:90
 #: SystemInformer/modlist.c:91
 #: SystemInformer/netlist.c:129
-#: SystemInformer/options.c:2014
-#: SystemInformer/options.c:3451
+#: SystemInformer/options.c:1980
+#: SystemInformer/options.c:3417
+#: SystemInformer/options.c:3987
+#: SystemInformer/options.c:4307
 #: SystemInformer/proctree.c:124
 #: SystemInformer/prpgenv.c:1617
-#: SystemInformer/srvlist.c:145
+#: SystemInformer/srvlist.c:146
 #: SystemInformer/thrdlist.c:104
-#: SystemInformer/thrdstk.c:1110
+#: SystemInformer/thrdstk.c:1112
 #: plugins/ExtendedTools/disktab.c:309
 #: plugins/ExtendedTools/fwtab.c:328
 #: plugins/ExtendedTools/waitchain.c:942
@@ -3072,8 +4201,15 @@ msgstr ""
 msgid "Native image path"
 msgstr ""
 
+#: SystemInformer/options.c:3905
+msgid "Native modules"
+msgstr ""
+
 #: SystemInformer/mainwnd.c:707
 #: SystemInformer/mwpgnet.c:125
+#: SystemInformer/options.c:3993
+#: plugins/ExtendedTools/ExtendedTools.rc:614
+#: plugins/ExtendedTools/etwsys.c:1148
 msgid "Network"
 msgstr ""
 
@@ -3087,6 +4223,10 @@ msgstr ""
 
 #: plugins/NetworkTools/NetworkTools.rc:80
 msgid "Network Tools"
+msgstr ""
+
+#: plugins/ExtendedTools/etwsys.c:1151
+msgid "Network activity\x1fR: "
 msgstr ""
 
 #: plugins/NetworkTools/main.c:62
@@ -3105,12 +4245,24 @@ msgstr ""
 msgid "New objects:"
 msgstr ""
 
+#: SystemInformer/options.c:4264
+msgid "New processes"
+msgstr ""
+
+#: SystemInformer/options.c:4266
+msgid "New services"
+msgstr ""
+
 #: SystemInformer/prpgenv.c:1846
 msgid "New variable..."
 msgstr ""
 
 #: plugins/Updater/Updater.rc:62
 msgid "Next update check: N/A"
+msgstr ""
+
+#: plugins/AgentTools/options.c:1350
+msgid "No agents connected."
 msgstr ""
 
 #: tools/peview/start.c:486
@@ -3161,6 +4313,7 @@ msgstr ""
 msgid "Non-paged frees (total)"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1330
 #: SystemInformer/proctree.c:199
 msgid "Non-paged pool"
 msgstr ""
@@ -3169,8 +4322,29 @@ msgstr ""
 msgid "Nonpaged size"
 msgstr ""
 
+#: phlib/svcsup.c:64
+msgid "Normal"
+msgstr ""
+
+#: SystemInformer/options.c:3894
+msgid "Normal flag"
+msgstr ""
+
 #: SystemInformer/syssccpu.c:1150
 msgid "Not capable"
+msgstr ""
+
+#: plugins/AgentTools/options.c:239
+#: plugins/AgentTools/options.c:98
+msgid "Not required"
+msgstr ""
+
+#: plugins/AgentTools/options.c:127
+msgid "Not started: %s"
+msgstr ""
+
+#: plugins/AgentTools/options.c:121
+msgid "Not started: the pipe already exists (another instance in this session)."
 msgstr ""
 
 #: plugins/ExtendedTools/ExtendedTools.rc:162
@@ -3183,6 +4357,10 @@ msgstr ""
 
 #: plugins/NetworkTools/NetworkTools.rc:75
 msgid "Note: You can also download GeoLite updates from the Main menu > Tools > Network Tools > Update GeoLite..."
+msgstr ""
+
+#: SystemInformer/options.c:4310
+msgid "Notifications"
 msgstr ""
 
 #: plugins/ExtendedNotifications/main.c:344
@@ -3218,8 +4396,8 @@ msgstr ""
 msgid "One or more options you have changed requires a restart of PE Viewer."
 msgstr ""
 
-#: SystemInformer/options.c:1720
-#: SystemInformer/options.c:1758
+#: SystemInformer/options.c:1685
+#: SystemInformer/options.c:1723
 msgid "One or more options you have changed requires a restart of System Informer."
 msgstr ""
 
@@ -3227,8 +4405,17 @@ msgstr ""
 msgid "OnlineChecks"
 msgstr ""
 
+#: plugins/UserNotes/UserNotes.rc:69
+msgid "Only for processes with the same command line"
+msgstr ""
+
 #: SystemInformer/miniinfo.c:1314
 msgid "Opaque"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:118
+#: SystemInformer/SystemInformer.rc:143
+msgid "Open"
 msgstr ""
 
 #: tools/peview/start.c:578
@@ -3237,7 +4424,7 @@ msgstr ""
 
 #: SystemInformer/prpgvdm.c:376
 #: SystemInformer/prpgwmi.c:1915
-#: SystemInformer/thrdstk.c:1620
+#: SystemInformer/thrdstk.c:1623
 #: plugins/DotNetTools/asmpage.c:673
 #: plugins/ExtendedTools/wswatch.c:692
 #: plugins/WindowExplorer/wnddlg.c:551
@@ -3247,7 +4434,7 @@ msgstr ""
 #: SystemInformer/mwpgproc.c:1073
 #: SystemInformer/mwpgsrv.c:413
 #: SystemInformer/mwpgsrv.c:484
-#: SystemInformer/procprp.c:627
+#: SystemInformer/procprp.c:629
 #: SystemInformer/prpgmod.c:131
 msgid "Open &file location\bCtrl+Enter"
 msgstr ""
@@ -3262,7 +4449,7 @@ msgstr ""
 msgid "Open &key"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1621
+#: SystemInformer/thrdstk.c:1624
 msgid "Open &source link"
 msgstr ""
 
@@ -3284,14 +4471,23 @@ msgstr ""
 msgid "Open recent"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:156
+#: SystemInformer/SystemInformer.rc:166
 #: SystemInformer/SystemInformer.rc:1678
+#: SystemInformer/SystemInformer.rc:1730
+#: SystemInformer/SystemInformer.rc:175
+#: SystemInformer/SystemInformer.rc:188
+#: SystemInformer/SystemInformer.rc:196
+#: SystemInformer/SystemInformer.rc:696
 #: SystemInformer/SystemInformer.rc:885
+#: SystemInformer/procprp.c:921
 #: plugins/ExtendedTools/ExtendedTools.rc:148
 #: plugins/NetworkTools/NetworkTools.rc:62
 #: plugins/OnlineChecks/OnlineChecks.rc:61
 #: plugins/ToolStatus/ToolStatus.rc:52
 #: plugins/ToolStatus/toolbar.c:1119
 #: plugins/UserNotes/UserNotes.rc:53
+#: plugins/WindowExplorer/WindowExplorer.rc:57
 msgid "Options"
 msgstr ""
 
@@ -3322,6 +4518,24 @@ msgstr ""
 
 #: SystemInformer/memlist.c:85
 msgid "Original protection"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:32
+#: SystemInformer/sysscmem.c:53
+#: SystemInformer/sysscmem.c:90
+msgid "Other"
+msgstr ""
+
+#: phlib/svcsup.c:42
+msgid "Own interactive process"
+msgstr ""
+
+#: phlib/svcsup.c:40
+msgid "Own process"
+msgstr ""
+
+#: SystemInformer/options.c:3854
+msgid "Own processes"
 msgstr ""
 
 #: SystemInformer/netlist.c:137
@@ -3357,7 +4571,7 @@ msgstr ""
 #: SystemInformer/informerwnd.c:3052
 #: SystemInformer/netlist.c:130
 #: SystemInformer/proctree.c:125
-#: SystemInformer/srvlist.c:146
+#: SystemInformer/srvlist.c:147
 #: SystemInformer/thrdstks.c:1584
 #: plugins/ExtendedTools/disktab.c:310
 #: plugins/ExtendedTools/fwtab.c:329
@@ -3373,8 +4587,8 @@ msgid "PID (LXSS)"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1036
-#: SystemInformer/procprp.c:599
-#: SystemInformer/prpgthrd.c:558
+#: SystemInformer/procprp.c:601
+#: SystemInformer/prpgthrd.c:559
 msgid "Pa&ge priority"
 msgstr ""
 
@@ -3387,10 +4601,23 @@ msgstr ""
 msgid "Package name"
 msgstr ""
 
+#: phlib/svcsup.c:48
+msgid "Package own process"
+msgstr ""
+
+#: phlib/svcsup.c:49
+msgid "Package share process"
+msgstr ""
+
+#: SystemInformer/options.c:3870
+msgid "Packed processes"
+msgstr ""
+
 #: SystemInformer/proctree.c:145
 msgid "Page faults"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1367
 #: SystemInformer/proctree.c:181
 msgid "Page faults delta"
 msgstr ""
@@ -3398,6 +4625,10 @@ msgstr ""
 #: SystemInformer/proctree.c:159
 #: SystemInformer/thrdlist.c:111
 msgid "Page priority"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1372
+msgid "Page reads delta"
 msgstr ""
 
 #: plugins/ExtendedTools/pooltree.c:965
@@ -3432,12 +4663,21 @@ msgstr ""
 msgid "Paged frees (total)"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1319
 #: SystemInformer/proctree.c:197
 msgid "Paged pool"
 msgstr ""
 
 #: SystemInformer/hndllist.c:102
 msgid "Paged size"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1368
+msgid "Pagefile writes delta"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1366
+msgid "Paging"
 msgstr ""
 
 #: SystemInformer/proctree.c:226
@@ -3450,6 +4690,18 @@ msgstr ""
 
 #: SystemInformer/proctree.c:227
 msgid "Parent console PID"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:126
+msgid "Parent console:"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:129
+msgid "Parent process:"
+msgstr ""
+
+#: SystemInformer/options.c:3868
+msgid "Partially suspended processes and threads"
 msgstr ""
 
 #: SystemInformer/usrlist.c:1122
@@ -3470,6 +4722,27 @@ msgstr ""
 
 #: SystemInformer/informerwnd.c:3060
 msgid "Path"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:705
+#: plugins/WindowExplorer/WindowExplorer.rc:59
+msgid "Pause"
+msgstr ""
+
+#: phlib/svcsup.c:31
+msgid "Pause pending"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2733
+msgid "Pause service"
+msgstr ""
+
+#: phlib/svcsup.c:32
+msgid "Paused"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1303
+msgid "Peak"
 msgstr ""
 
 #: SystemInformer/proctree.c:200
@@ -3503,12 +4776,41 @@ msgstr ""
 msgid "Pending..."
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:536
+#: SystemInformer/prpgthrd.c:537
 msgid "Per&missions"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:860
+msgid "Performance"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:145
+#: SystemInformer/SystemInformer.rc:356
+msgid "Permissions"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:788
 msgid "Persist tray icon layout"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1308
+msgid "Physical memory"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1410
+msgid "Physical memory:"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:1119
+msgid "Physical memory: "
+msgstr ""
+
+#: SystemInformer/notifico.c:371
+msgid "Physical usage (text)"
+msgstr ""
+
+#: SystemInformer/options.c:3865
+msgid "Pico processes"
 msgstr ""
 
 #: plugins/NetworkTools/tracert.c:1026
@@ -3523,16 +4825,29 @@ msgstr ""
 msgid "Plugin"
 msgstr ""
 
-#: SystemInformer/options.c:484
+#: SystemInformer/options.c:446
 msgid "Plugins"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:144
 #: SystemInformer/tokprp.c:6956
 msgid "Policy"
 msgstr ""
 
 #: plugins/ExtendedTools/fwtab.c:356
 msgid "Policy app ID"
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:325
+msgid "Poo&l Table"
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:332
+msgid "Power &Forecast"
+msgstr ""
+
+#: SystemInformer/options.c:3915
+msgid "Power efficiency"
 msgstr ""
 
 #: SystemInformer/proctree.c:224
@@ -3547,6 +4862,46 @@ msgstr ""
 
 #: SystemInformer/thrdlist.c:101
 msgid "Priority (symbolic)"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1349
+#: SystemInformer/SystemInformer.rc:1471
+msgid "Priority 0"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1350
+#: SystemInformer/SystemInformer.rc:1472
+msgid "Priority 1"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1351
+#: SystemInformer/SystemInformer.rc:1473
+msgid "Priority 2"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1352
+#: SystemInformer/SystemInformer.rc:1474
+msgid "Priority 3"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1353
+#: SystemInformer/SystemInformer.rc:1475
+msgid "Priority 4"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1354
+#: SystemInformer/SystemInformer.rc:1476
+msgid "Priority 5"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1355
+#: SystemInformer/SystemInformer.rc:1477
+msgid "Priority 6"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1356
+#: SystemInformer/SystemInformer.rc:1478
+msgid "Priority 7"
 msgstr ""
 
 #: SystemInformer/proctree.c:229
@@ -3568,6 +4923,7 @@ msgstr ""
 msgid "Private WS"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:867
 #: SystemInformer/proctree.c:128
 msgid "Private bytes"
 msgstr ""
@@ -3580,11 +4936,20 @@ msgstr ""
 msgid "Private bytes history"
 msgstr ""
 
+#: SystemInformer/options.c:3895
+msgid "Private pages"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:119
 #: SystemInformer/findobj.c:569
 #: SystemInformer/informerwnd.c:3051
 #: SystemInformer/miniinfo.c:1660
 #: plugins/WindowExplorer/wndtree.c:133
 msgid "Process"
+msgstr ""
+
+#: SystemInformer/options.c:3882
+msgid "Process environment"
 msgstr ""
 
 #: SystemInformer/thrdstks.c:1602
@@ -3597,8 +4962,80 @@ msgstr ""
 
 #: SystemInformer/mainwnd.c:699
 #: SystemInformer/mwpgproc.c:114
+#: SystemInformer/options.c:3991
 #: plugins/ExtendedNotifications/ExtendedNotifications.rc:53
 msgid "Processes"
+msgstr ""
+
+#: SystemInformer/options.c:3866
+msgid "Processes and DLLs that belong to a Modern UI app."
+msgstr ""
+
+#: SystemInformer/options.c:3868
+msgid "Processes and threads that are partially suspended from execution."
+msgstr ""
+
+#: SystemInformer/options.c:3867
+msgid "Processes and threads that are suspended from execution."
+msgstr ""
+
+#: SystemInformer/options.c:3915
+msgid "Processes and threads with power efficiency."
+msgstr ""
+
+#: SystemInformer/options.c:3858
+msgid "Processes associated with a job."
+msgstr ""
+
+#: SystemInformer/options.c:3860
+msgid "Processes running under WOW64, i.e. 32-bit."
+msgstr ""
+
+#: SystemInformer/options.c:3855
+msgid "Processes running under the NT AUTHORITY\\SYSTEM user account."
+msgstr ""
+
+#: SystemInformer/options.c:3854
+msgid "Processes running under the same user account as System Informer."
+msgstr ""
+
+#: SystemInformer/options.c:3862
+msgid "Processes that are currently being debugged."
+msgstr ""
+
+#: SystemInformer/options.c:3911
+msgid "Processes that are protected by handle object callbacks."
+msgstr ""
+
+#: SystemInformer/options.c:3865
+msgid "Processes that belong to the Windows subsystem for Linux."
+msgstr ""
+
+#: SystemInformer/options.c:3856
+msgid "Processes which host one or more services."
+msgstr ""
+
+#: SystemInformer/options.c:3864
+msgid "Processes with UIAccess privileges."
+msgstr ""
+
+#: SystemInformer/options.c:3857
+msgid "Processes with a background scheduling priority."
+msgstr ""
+
+#: SystemInformer/options.c:3909
+msgid "Processes with built-in protection levels."
+msgstr ""
+
+#: SystemInformer/options.c:3863
+msgid "Processes with full privileges on a system with UAC enabled."
+msgstr ""
+
+#: SystemInformer/thrdstk.c:2577
+#: SystemInformer/thrdstk.c:2997
+#: SystemInformer/thrdstk.c:3079
+#: SystemInformer/thrdstk.c:3529
+msgid "Processing stack frames..."
 msgstr ""
 
 #: SystemInformer/usrlist.c:1117
@@ -3630,15 +5067,36 @@ msgstr ""
 msgid "Property Editor"
 msgstr ""
 
+#: SystemInformer/sysscmem.c:39
+msgid "Proprietary"
+msgstr ""
+
 #: SystemInformer/tokprp.c:2547
 msgid "Protected"
 msgstr ""
 
+#: SystemInformer/options.c:3908
+msgid "Protected handles"
+msgstr ""
+
+#: SystemInformer/options.c:3909
+msgid "Protected processes"
+msgstr ""
+
 #: SystemInformer/memlist.c:74
 #: SystemInformer/memsrcht.c:1294
+#: SystemInformer/procprp.c:963
 #: SystemInformer/proctree.c:214
-#: SystemInformer/thrdstk.c:1123
+#: SystemInformer/thrdstk.c:1125
 msgid "Protection"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:135
+msgid "Protection:"
+msgstr ""
+
+#: SystemInformer/procprp.c:865
+msgid "Protection: %s"
 msgstr ""
 
 #: SystemInformer/netlist.c:135
@@ -3650,7 +5108,12 @@ msgstr ""
 msgid "Provider"
 msgstr ""
 
+#: SystemInformer/options.c:3877
+msgid "Queue"
+msgstr ""
+
 #: SystemInformer/mainwnd.c:3652
+#: plugins/ExtendedServices/main.c:403
 #: plugins/ToolStatus/main.c:1266
 #: plugins/ToolStatus/main.c:1415
 msgid "R&estart"
@@ -3662,6 +5125,10 @@ msgstr ""
 
 #: SystemInformer/mainwnd.c:3670
 msgid "R&estart (Native)"
+msgstr ""
+
+#: SystemInformer/sysscio.c:204
+msgid "R+O: "
 msgstr ""
 
 #: plugins/HardwareDevices/HardwareDevices.rc:205
@@ -3711,9 +5178,21 @@ msgstr ""
 msgid "RVA (start)"
 msgstr ""
 
+#: plugins/AgentTools/schema.c:980
+msgid "Rank processes by recent activity"
+msgstr ""
+
 #: SystemInformer/tokprp.c:2824
 #: SystemInformer/tokprp.c:2840
 msgid "Re&set"
+msgstr ""
+
+#: plugins/ExtendedTools/ExtendedTools.rc:127
+msgid "Read"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4981
+msgid "Read a registry key"
 msgstr ""
 
 #: plugins/ExtendedTools/disktab.c:318
@@ -3728,6 +5207,10 @@ msgstr ""
 msgid "Read rate average"
 msgstr ""
 
+#: plugins/AgentTools/schema.c:5130
+msgid "Read strings from a file"
+msgstr ""
+
 #: SystemInformer/prpgmem.c:939
 msgid "Read/Write &address..."
 msgstr ""
@@ -3736,8 +5219,12 @@ msgstr ""
 msgid "Read/Write memory"
 msgstr ""
 
+#: plugins/ExtendedTools/ExtendedTools.rc:617
+msgid "Receive"
+msgstr ""
+
 #: SystemInformer/mwpgproc.c:1055
-#: SystemInformer/procprp.c:618
+#: SystemInformer/procprp.c:620
 msgid "Reduce working &set"
 msgstr ""
 
@@ -3749,7 +5236,12 @@ msgstr ""
 msgid "References"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1729
+#: SystemInformer/SystemInformer.rc:187
+#: SystemInformer/SystemInformer.rc:201
+#: SystemInformer/SystemInformer.rc:694
 #: SystemInformer/SystemInformer.rc:887
+#: plugins/HardwareDevices/devicetree.c:1581
 #: plugins/ToolStatus/toolbar.c:1117
 #: tools/peview/strings.c:1174
 msgid "Refresh"
@@ -3762,6 +5254,10 @@ msgstr ""
 #: SystemInformer/mainwnd.c:3750
 #: SystemInformer/miniinfo.c:1318
 msgid "Refresh a&utomatically\bF6"
+msgstr ""
+
+#: plugins/HardwareDevices/devicetree.c:1582
+msgid "Refresh automatically"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3742
@@ -3784,7 +5280,7 @@ msgstr ""
 msgid "Region type"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:537
+#: SystemInformer/prpgthrd.c:538
 msgid "Registe&rs"
 msgstr ""
 
@@ -3792,11 +5288,19 @@ msgstr ""
 msgid "Relative start time"
 msgstr ""
 
+#: SystemInformer/options.c:3907
+msgid "Relocated DLLs"
+msgstr ""
+
+#: SystemInformer/options.c:3903
+msgid "Relocated modules"
+msgstr ""
+
 #: SystemInformer/actions.c:1335
 msgid "Rem&ote control"
 msgstr ""
 
-#: SystemInformer/options.c:1645
+#: SystemInformer/options.c:1608
 msgid "Remember last selected window"
 msgstr ""
 
@@ -3838,8 +5342,16 @@ msgstr ""
 msgid "Remove..."
 msgstr ""
 
+#: SystemInformer/options.c:4272
+msgid "Removed devices"
+msgstr ""
+
 #: SystemInformer/SystemInformer.rc:772
 msgid "Removed objects:"
+msgstr ""
+
+#: SystemInformer/options.c:3891
+msgid "Removed privilege"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:1020
@@ -3848,20 +5360,28 @@ msgstr ""
 
 #: SystemInformer/mainwnd.c:5040
 #: SystemInformer/mwpgproc.c:979
-#: SystemInformer/procprp.c:542
+#: SystemInformer/procprp.c:544
 msgid "Res&tart"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:5038
 #: SystemInformer/mwpgproc.c:975
-#: SystemInformer/procprp.c:538
-#: SystemInformer/prpgthrd.c:528
+#: SystemInformer/procprp.c:540
+#: SystemInformer/prpgthrd.c:529
 #: SystemInformer/prpgwmi.c:1906
 msgid "Res&ume"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1379
+msgid "Reserved"
+msgstr ""
+
 #: SystemInformer/SystemInformer.rc:1684
 msgid "Reset"
+msgstr ""
+
+#: plugins/AgentTools/options.c:387
+msgid "Reset all to defaults"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:792
@@ -3872,13 +5392,17 @@ msgstr ""
 msgid "Reset persistent layout"
 msgstr ""
 
-#: SystemInformer/appsup.c:1890
+#: SystemInformer/appsup.c:1891
 #: phlib/extlv.c:251
 #: tools/peview/misc.c:471
 msgid "Reset sort"
 msgstr ""
 
-#: SystemInformer/options.c:1651
+#: plugins/AgentTools/options.c:387
+msgid "Reset to defaults"
+msgstr ""
+
+#: SystemInformer/options.c:1615
 msgid "Resolve DNS over HTTPS (DoH)"
 msgstr ""
 
@@ -3886,7 +5410,7 @@ msgstr ""
 msgid "Resolve ghost windows to hung windows"
 msgstr ""
 
-#: SystemInformer/options.c:1650
+#: SystemInformer/options.c:1614
 msgid "Resolve network addresses"
 msgstr ""
 
@@ -3899,6 +5423,10 @@ msgstr ""
 #: plugins/HardwareDevices/devicetree.c:846
 #: plugins/HardwareDevices/main.c:689
 msgid "Restart"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2767
+msgid "Restart service"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3653
@@ -3934,7 +5462,7 @@ msgstr ""
 msgid "Restore"
 msgstr ""
 
-#: SystemInformer/options.c:1566
+#: SystemInformer/options.c:1528
 msgid "Restore default..."
 msgstr ""
 
@@ -3942,18 +5470,34 @@ msgstr ""
 msgid "Result"
 msgstr ""
 
+#: plugins/AgentTools/schema.c:2403
+msgid "Resume process"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2610
+msgid "Resume thread"
+msgstr ""
+
 #: SystemInformer/mwpgproc.c:976
-#: SystemInformer/procprp.c:539
+#: SystemInformer/procprp.c:541
 msgid "Resume tree"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1118
+#: SystemInformer/thrdstk.c:1120
 #: SystemInformer/thrdstks.c:1596
 msgid "Return address"
 msgstr ""
 
+#: plugins/UserNotes/UserNotes.rc:68
+msgid "Revert"
+msgstr ""
+
 #: plugins/AgentTools/AgentTools.rc:76
 msgid "Revoke grants"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:42
+msgid "Row of chips"
 msgstr ""
 
 #: plugins/ExtendedTools/fwtab.c:332
@@ -3961,7 +5505,7 @@ msgid "Rule"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1057
-#: SystemInformer/procprp.c:620
+#: SystemInformer/procprp.c:622
 msgid "Run &as this user..."
 msgstr ""
 
@@ -3973,7 +5517,31 @@ msgstr ""
 msgid "Run as &package...\bCtrl+Shift+P"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1617
+#: plugins/AgentTools/options.c:1088
+msgid "Run in a terminal, then confirm the install in Cursor."
+msgstr ""
+
+#: plugins/AgentTools/options.c:1081
+msgid "Run in a terminal, then confirm the install in VS Code."
+msgstr ""
+
+#: plugins/AgentTools/options.c:1053
+#: plugins/AgentTools/options.c:1060
+#: plugins/AgentTools/options.c:1067
+#: plugins/AgentTools/options.c:1074
+#: plugins/AgentTools/options.c:1116
+msgid "Run in a terminal."
+msgstr ""
+
+#: plugins/AgentTools/options.c:1130
+msgid "Run in a terminal. Under WSL, use the /mnt/c/... form of the path."
+msgstr ""
+
+#: phlib/svcsup.c:29
+msgid "Running"
+msgstr ""
+
+#: SystemInformer/thrdstk.c:1620
 msgid "S&hadow stack..."
 msgstr ""
 
@@ -3990,6 +5558,10 @@ msgstr ""
 
 #: SystemInformer/usrlist.c:1107
 msgid "SID"
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:327
+msgid "SM&BIOS"
 msgstr ""
 
 #: tools/peview/secprp.c:207
@@ -4009,6 +5581,19 @@ msgstr ""
 msgid "Sa&ve column set..."
 msgstr ""
 
+#: plugins/UserNotes/main.c:2191
+#: plugins/UserNotes/main.c:2214
+#: plugins/UserNotes/main.c:2247
+#: plugins/UserNotes/main.c:2282
+#: plugins/UserNotes/main.c:2308
+#: plugins/UserNotes/main.c:2334
+msgid "Save &for this command line"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2959
+msgid "Save a process comment"
+msgstr ""
+
 #: tools/peview/secprp.c:1713
 msgid "Save certificate..."
 msgstr ""
@@ -4019,12 +5604,18 @@ msgstr ""
 
 #: SystemInformer/prpgmem.c:946
 #: SystemInformer/prpgmod.c:1012
-#: SystemInformer/prpgthrd.c:1695
+#: SystemInformer/prpgthrd.c:1696
 msgid "Save..."
 msgstr ""
 
 #: plugins/OnlineChecks/OnlineChecks.rc:78
 msgid "Scan exclusions"
+msgstr ""
+
+#: plugins/OnlineChecks/main.c:580
+#: plugins/OnlineChecks/main.c:631
+#: plugins/OnlineChecks/main.c:669
+msgid "Scan with"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:123
@@ -4036,7 +5627,7 @@ msgid "Scroll Here"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1071
-#: SystemInformer/procprp.c:625
+#: SystemInformer/procprp.c:627
 #: plugins/HardwareDevices/devicetree.c:841
 #: plugins/HardwareDevices/main.c:692
 msgid "Search &online\bCtrl+M"
@@ -4067,6 +5658,11 @@ msgstr ""
 msgid "Search Services (Ctrl+K)"
 msgstr ""
 
+#: SystemInformer/prpgthrd.c:1056
+msgid "Search Threads (Ctrl+K)"
+msgstr ""
+
+#: plugins/ToolStatus/main.c:1893
 #: plugins/ToolStatus/main.c:219
 msgid "Search box"
 msgstr ""
@@ -4084,6 +5680,14 @@ msgstr ""
 msgid "Search engine:"
 msgstr ""
 
+#: SystemInformer/thrdstk.c:1468
+msgid "Search stack frames"
+msgstr ""
+
+#: plugins/AgentTools/options.c:630
+msgid "Search tools"
+msgstr ""
+
 #: tools/peview/pdbprp.c:679
 #: tools/peview/pedirprp.c:1140
 #: tools/peview/pedynrelocprp.c:1159
@@ -4096,7 +5700,7 @@ msgstr ""
 msgid "Secu&rity"
 msgstr ""
 
-#: SystemInformer/procprp.c:629
+#: SystemInformer/procprp.c:631
 msgid "Security"
 msgstr ""
 
@@ -4124,12 +5728,37 @@ msgstr ""
 msgid "Select the graph to show on the taskbar:"
 msgstr ""
 
+#: plugins/OnlineChecks/main.c:536
+#: plugins/OnlineChecks/main.c:575
+#: plugins/OnlineChecks/main.c:626
+#: plugins/OnlineChecks/main.c:664
+msgid "Sen&d to"
+msgstr ""
+
+#: plugins/ExtendedTools/ExtendedTools.rc:618
+msgid "Send"
+msgstr ""
+
 #: SystemInformer/actions.c:1336
 msgid "Send &message..."
 msgstr ""
 
+#: plugins/ExtendedServices/main.c:152
+#: plugins/ExtendedServices/main.c:463
+#: plugins/ExtendedTools/main.c:559
+msgid "Ser&vices"
+msgstr ""
+
 #: plugins/AgentTools/AgentTools.rc:57
 msgid "Serve agent tools (MCP) for this session"
+msgstr ""
+
+#: plugins/AgentTools/options.c:114
+msgid "Server running. Pipe: %s%s%u"
+msgstr ""
+
+#: plugins/AgentTools/options.c:132
+msgid "Server stopped."
 msgstr ""
 
 #: SystemInformer/modlist.c:116
@@ -4145,11 +5774,25 @@ msgstr ""
 msgid "Service SIDs"
 msgstr ""
 
+#: SystemInformer/options.c:3856
+msgid "Service processes"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1148
 #: SystemInformer/mainwnd.c:703
 #: SystemInformer/mwpgsrv.c:110
+#: SystemInformer/options.c:4001
 #: SystemInformer/proctree.c:239
 #: plugins/ExtendedNotifications/ExtendedNotifications.rc:70
 msgid "Services"
+msgstr ""
+
+#: SystemInformer/options.c:3912
+msgid "Services and DLLs which are not digitally signed."
+msgstr ""
+
+#: SystemInformer/options.c:3913
+msgid "Services which have been disabled."
 msgstr ""
 
 #: SystemInformer/proctree.c:146
@@ -4157,11 +5800,47 @@ msgstr ""
 msgid "Session ID"
 msgstr ""
 
-#: plugins/AgentTools/options.c:1358
+#: plugins/AgentTools/options.c:1360
 msgid "Session grants"
 msgstr ""
 
-#: SystemInformer/options.c:2485
+#: SystemInformer/SystemInformer.rc:347
+msgid "Session:"
+msgstr ""
+
+#: plugins/UserNotes/main.c:2188
+msgid "Set &affinity"
+msgstr ""
+
+#: plugins/UserNotes/main.c:2211
+msgid "Set &boost"
+msgstr ""
+
+#: plugins/UserNotes/main.c:2244
+msgid "Set &efficiency mode"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2542
+msgid "Set process I/O priority"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2516
+msgid "Set process affinity"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2492
+msgid "Set process page priority"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2412
+msgid "Set process priority"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2846
+msgid "Set window state"
+msgstr ""
+
+#: SystemInformer/options.c:2451
 msgid "Setting Editor"
 msgstr ""
 
@@ -4173,13 +5852,25 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:538
-#: SystemInformer/thrdstk.c:1129
+#: phlib/svcsup.c:65
+msgid "Severe"
+msgstr ""
+
+#: SystemInformer/prpgthrd.c:539
+#: SystemInformer/thrdstk.c:1131
 msgid "Shadow stack"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1768
+#: SystemInformer/thrdstk.c:1771
 msgid "Shadow stack..."
+msgstr ""
+
+#: phlib/svcsup.c:43
+msgid "Share interactive process"
+msgstr ""
+
+#: phlib/svcsup.c:41
+msgid "Share process"
 msgstr ""
 
 #: SystemInformer/memlist.c:78
@@ -4208,7 +5899,7 @@ msgstr ""
 msgid "Show CPU &below 0.01"
 msgstr ""
 
-#: SystemInformer/options.c:1661
+#: SystemInformer/options.c:1625
 msgid "Show advanced options"
 msgstr ""
 
@@ -4233,6 +5924,18 @@ msgstr ""
 msgid "Show details for all processes"
 msgstr ""
 
+#: plugins/HardwareDevices/devicetree.c:1586
+msgid "Show device interfaces"
+msgstr ""
+
+#: plugins/HardwareDevices/devicetree.c:1587
+msgid "Show disabled device interfaces"
+msgstr ""
+
+#: plugins/HardwareDevices/devicetree.c:1584
+msgid "Show disconnected devices"
+msgstr ""
+
 #: plugins/HardwareDevices/HardwareDevices.rc:269
 #: plugins/HardwareDevices/HardwareDevices.rc:56
 msgid "Show hidden adapters"
@@ -4254,7 +5957,11 @@ msgstr ""
 msgid "Show physical adapters"
 msgstr ""
 
-#: SystemInformer/options.c:1652
+#: plugins/HardwareDevices/devicetree.c:1585
+msgid "Show software components"
+msgstr ""
+
+#: SystemInformer/options.c:1616
 msgid "Show tooltips instantly"
 msgstr ""
 
@@ -4285,7 +5992,7 @@ msgid "Signing level"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:786
-#: SystemInformer/options.c:1656
+#: SystemInformer/options.c:1620
 msgid "Single-click tray icons"
 msgstr ""
 
@@ -4298,13 +6005,13 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: SystemInformer/appsup.c:1874
+#: SystemInformer/appsup.c:1875
 #: phlib/extlv.c:246
 #: tools/peview/misc.c:455
 msgid "Size all columns to fit"
 msgstr ""
 
-#: SystemInformer/appsup.c:1873
+#: SystemInformer/appsup.c:1874
 #: phlib/extlv.c:245
 #: tools/peview/misc.c:454
 msgid "Size column to fit"
@@ -4335,6 +6042,10 @@ msgstr ""
 msgid "Slack space"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1387
+msgid "Slots used"
+msgstr ""
+
 #: plugins/ExtendedServices/svcpnp.c:278
 #: plugins/HardwareDevices/devicetree.c:851
 #: plugins/HardwareDevices/main.c:697
@@ -4349,35 +6060,61 @@ msgstr ""
 msgid "Sort &root processes"
 msgstr ""
 
+#: plugins/HardwareDevices/devicetree.c:1588
+msgid "Sort child devices"
+msgstr ""
+
+#: plugins/HardwareDevices/devicetree.c:1589
+msgid "Sort root devices"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1395
+msgid "Speed"
+msgstr ""
+
 #: SystemInformer/mainwnd.c:4111
 msgid "St&arted services"
+msgstr ""
+
+#: plugins/ExtendedServices/main.c:187
+#: plugins/ExtendedServices/main.c:498
+msgid "St&op"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:4112
 msgid "St&opped services"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1111
+#: plugins/ExtendedServices/main.c:184
+#: plugins/ExtendedServices/main.c:495
+msgid "Sta&rt"
+msgstr ""
+
+#: SystemInformer/thrdstk.c:1455
+msgid "Stack - thread %lu"
+msgstr ""
+
+#: SystemInformer/thrdstk.c:1113
 #: SystemInformer/thrdstks.c:1589
 msgid "Stack address"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1113
+#: SystemInformer/thrdstk.c:1115
 #: SystemInformer/thrdstks.c:1591
 msgid "Stack parameter #1"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1114
+#: SystemInformer/thrdstk.c:1116
 #: SystemInformer/thrdstks.c:1592
 msgid "Stack parameter #2"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1115
+#: SystemInformer/thrdstk.c:1117
 #: SystemInformer/thrdstks.c:1593
 msgid "Stack parameter #3"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1116
+#: SystemInformer/thrdstk.c:1118
 #: SystemInformer/thrdstks.c:1594
 msgid "Stack parameter #4"
 msgstr ""
@@ -4386,8 +6123,18 @@ msgstr ""
 msgid "Stack usage"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1125
+#: SystemInformer/thrdstk.c:1127
 msgid "Stack valid"
+msgstr ""
+
+#: SystemInformer/options.c:3905
+msgid "Standard loaded native modules, including trusted Microsoft modules."
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1348
+#: SystemInformer/SystemInformer.rc:1470
+#: SystemInformer/sysscmem.c:1374
+msgid "Standby"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3780
@@ -4418,7 +6165,7 @@ msgstr ""
 msgid "Start address (symbolic)"
 msgstr ""
 
-#: SystemInformer/options.c:1632
+#: SystemInformer/options.c:1595
 msgid "Start hidden"
 msgstr ""
 
@@ -4431,6 +6178,14 @@ msgstr ""
 msgid "Start module"
 msgstr ""
 
+#: phlib/svcsup.c:27
+msgid "Start pending"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2724
+msgid "Start service"
+msgstr ""
+
 #: SystemInformer/mwpgsrv.c:133
 msgid "Start t&ype"
 msgstr ""
@@ -4439,12 +6194,20 @@ msgstr ""
 msgid "Start time"
 msgstr ""
 
-#: SystemInformer/srvlist.c:150
+#: SystemInformer/srvlist.c:151
 msgid "Start type"
 msgstr ""
 
-#: SystemInformer/options.c:1631
+#: SystemInformer/options.c:1594
 msgid "Start when I log on"
+msgstr ""
+
+#: SystemInformer/options.c:4267
+msgid "Started services"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:124
+msgid "Started:"
 msgstr ""
 
 #: plugins/OnlineChecks/OnlineChecks.rc:65
@@ -4456,13 +6219,34 @@ msgstr ""
 msgid "State"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:873
 #: SystemInformer/prpghndl.c:820
 msgid "Statistics"
 msgstr ""
 
-#: SystemInformer/srvlist.c:149
+#: SystemInformer/srvlist.c:150
 #: plugins/ExtendedTools/waitchain.c:937
 msgid "Status"
+msgstr ""
+
+#: phlib/svcsup.c:28
+msgid "Stop pending"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2757
+msgid "Stop service"
+msgstr ""
+
+#: plugins/AgentTools/options.c:1137
+msgid "Stop the OpenClaw gateway, then run in a terminal."
+msgstr ""
+
+#: phlib/svcsup.c:26
+msgid "Stopped"
+msgstr ""
+
+#: SystemInformer/options.c:4268
+msgid "Stopped services"
 msgstr ""
 
 #: SystemInformer/memsrcht.c:1293
@@ -4491,15 +6275,35 @@ msgstr ""
 msgid "Subsystem"
 msgstr ""
 
+#: SystemInformer/options.c:3881
+msgid "Subsystem process"
+msgstr ""
+
 #: plugins/UserNotes/main.c:1013
 #: plugins/UserNotes/main.c:939
 #: plugins/UserNotes/main.c:976
 msgid "Successfully deleted the IFEO key."
 msgstr ""
 
+#: plugins/AgentTools/schema.c:2394
+msgid "Suspend process"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2601
+msgid "Suspend thread"
+msgstr ""
+
 #: SystemInformer/mwpgproc.c:974
-#: SystemInformer/procprp.c:537
+#: SystemInformer/procprp.c:539
 msgid "Suspend tree"
+msgstr ""
+
+#: SystemInformer/options.c:3873
+msgid "Suspended"
+msgstr ""
+
+#: SystemInformer/options.c:3867
+msgid "Suspended processes and threads"
 msgstr ""
 
 #: SystemInformer/thrdstks.c:1583
@@ -4532,21 +6336,45 @@ msgstr ""
 msgid "System Informer has crashed :(\r\n\r\n%s"
 msgstr ""
 
-#: SystemInformer/options.c:1570
+#: SystemInformer/notifico.c:372
+msgid "System Informer icon (static)"
+msgstr ""
+
+#: SystemInformer/options.c:1532
 msgid "System Informer is not the default Task Manager:"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:758
-#: SystemInformer/options.c:1565
+#: SystemInformer/options.c:1527
 msgid "System Informer is the default Task Manager:"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:3882
+msgid "System Informer status"
 msgstr ""
 
 #: SystemInformer/main.c:1558
 msgid "System Informer's settings file is corrupt. Do you want to reset it?"
 msgstr ""
 
+#: SystemInformer/options.c:3884
+msgid "System environment"
+msgstr ""
+
 #: plugins/ToolStatus/toolbar.c:1123
 msgid "System information"
+msgstr ""
+
+#: SystemInformer/options.c:3896
+msgid "System pages"
+msgstr ""
+
+#: SystemInformer/options.c:3855
+msgid "System processes"
+msgstr ""
+
+#: phlib/svcsup.c:55
+msgid "System start"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:5026
@@ -4554,8 +6382,8 @@ msgid "T&erminate"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:971
-#: SystemInformer/procprp.c:534
-#: SystemInformer/prpgthrd.c:526
+#: SystemInformer/procprp.c:536
+#: SystemInformer/prpgthrd.c:527
 msgid "T&erminate\bDel"
 msgstr ""
 
@@ -4602,17 +6430,34 @@ msgstr ""
 msgid "Taskbar configuration"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1391
+msgid "Technology"
+msgstr ""
+
 #: SystemInformer/mainwnd.c:3788
 msgid "Terminal Server Listener"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:146
 #: SystemInformer/prpgvdm.c:374
 msgid "Terminate"
 msgstr ""
 
+#: plugins/AgentTools/schema.c:2385
+msgid "Terminate process"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2641
+msgid "Terminate thread"
+msgstr ""
+
 #: SystemInformer/mwpgproc.c:972
-#: SystemInformer/procprp.c:535
+#: SystemInformer/procprp.c:537
 msgid "Terminate tree\bShift+Del"
+msgstr ""
+
+#: SystemInformer/options.c:4265
+msgid "Terminated processes"
 msgstr ""
 
 #: plugins/WindowExplorer/wndtree.c:132
@@ -4620,8 +6465,12 @@ msgid "Text"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:978
-#: SystemInformer/procprp.c:541
+#: SystemInformer/procprp.c:543
 msgid "Thaw"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2451
+msgid "Thaw a process"
 msgstr ""
 
 #: SystemInformer/mdump.c:517
@@ -4634,6 +6483,10 @@ msgstr ""
 
 #: plugins/ExtendedServices/trigger.c:1463
 msgid "The custom subtype is invalid."
+msgstr ""
+
+#: SystemInformer/options.c:3871
+msgid "The image file backing the process has low coherency when compared to the mapped image."
 msgstr ""
 
 #: plugins/ToolStatus/main.c:862
@@ -4681,7 +6534,7 @@ msgstr ""
 msgid "The service does not exist."
 msgstr ""
 
-#: SystemInformer/options.c:2579
+#: SystemInformer/options.c:2545
 msgid "The value is outside the schema's supported values."
 msgstr ""
 
@@ -4719,6 +6572,10 @@ msgstr ""
 msgid "Thread"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:193
+msgid "Thread Stack"
+msgstr ""
+
 #: SystemInformer/proctree.c:234
 msgid "Thread local storage"
 msgstr ""
@@ -4731,8 +6588,14 @@ msgstr ""
 msgid "ThreadId"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:161
+#: SystemInformer/options.c:3992
 #: SystemInformer/proctree.c:151
 msgid "Threads"
+msgstr ""
+
+#: SystemInformer/options.c:3872
+msgid "Threads that have made at least one GUI-related system call."
 msgstr ""
 
 #: tools/peview/secprp.c:203
@@ -4743,7 +6606,7 @@ msgstr ""
 msgid "Time"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:542
+#: SystemInformer/prpgthrd.c:543
 msgid "Time &critical"
 msgstr ""
 
@@ -4772,7 +6635,7 @@ msgstr ""
 #: SystemInformer/modlist.c:114
 #: SystemInformer/netlist.c:142
 #: SystemInformer/proctree.c:223
-#: SystemInformer/srvlist.c:160
+#: SystemInformer/srvlist.c:161
 #: SystemInformer/thrdlist.c:125
 msgid "Timeline"
 msgstr ""
@@ -4789,7 +6652,44 @@ msgstr ""
 msgid "To"
 msgstr ""
 
-#: plugins/AgentTools/options.c:617
+#: SystemInformer/SystemInformer.rc:340
+#: SystemInformer/options.c:3996
+msgid "Token"
+msgstr ""
+
+#: SystemInformer/options.c:3894
+msgid "Token dangerous flags that are disabled."
+msgstr ""
+
+#: SystemInformer/options.c:3893
+msgid "Token dangerous flags that are enabled."
+msgstr ""
+
+#: SystemInformer/options.c:3889
+msgid "Token groups or privileges that are disabled but enabled by default."
+msgstr ""
+
+#: SystemInformer/options.c:3890
+msgid "Token groups or privileges that are disabled."
+msgstr ""
+
+#: SystemInformer/options.c:3887
+msgid "Token groups or privileges that are enabled by default."
+msgstr ""
+
+#: SystemInformer/options.c:3888
+msgid "Token groups or privileges that are enabled."
+msgstr ""
+
+#: SystemInformer/options.c:3892
+msgid "Token groups or privileges that cause the token to report as elevated."
+msgstr ""
+
+#: SystemInformer/options.c:3891
+msgid "Token privileges that have been removed."
+msgstr ""
+
+#: plugins/AgentTools/options.c:618
 msgid "Tool"
 msgstr ""
 
@@ -4797,8 +6697,16 @@ msgstr ""
 msgid "ToolStatus"
 msgstr ""
 
+#: plugins/ToolStatus/main.c:1891
+msgid "Toolbar"
+msgstr ""
+
 #: plugins/ToolStatus/ToolStatus.rc:73
 msgid "Toolbar configuration"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1314
+msgid "Total"
 msgstr ""
 
 #: SystemInformer/proctree.c:161
@@ -4811,6 +6719,18 @@ msgstr ""
 
 #: plugins/ExtendedTools/disktab.c:320
 msgid "Total bytes"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:1125
+msgid "Total compressed: "
+msgstr ""
+
+#: SystemInformer/sysscmem.c:1128
+msgid "Total memory saved: "
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1408
+msgid "Total physical"
 msgstr ""
 
 #: plugins/ExtendedTools/disktab.c:317
@@ -4830,8 +6750,12 @@ msgid "Transparent tray icons"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:782
-#: SystemInformer/options.c:482
+#: SystemInformer/options.c:444
 msgid "Tray Icon"
+msgstr ""
+
+#: SystemInformer/options.c:4311
+msgid "Tray icons"
 msgstr ""
 
 #: SystemInformer/findobj.c:570
@@ -4839,9 +6763,9 @@ msgstr ""
 #: SystemInformer/memlist.c:72
 #: SystemInformer/memsrcht.c:1291
 #: SystemInformer/modlist.c:99
-#: SystemInformer/options.c:3452
-#: SystemInformer/srvlist.c:148
-#: SystemInformer/thrdstk.c:1124
+#: SystemInformer/options.c:3418
+#: SystemInformer/srvlist.c:149
+#: SystemInformer/thrdstk.c:1126
 #: plugins/ExtendedTools/waitchain.c:934
 #: tools/peview/pdbprp.c:672
 #: tools/peview/pedynrelocprp.c:1157
@@ -4849,6 +6773,10 @@ msgstr ""
 #: tools/peview/secprp.c:199
 #: tools/peview/strings.c:873
 msgid "Type"
+msgstr ""
+
+#: SystemInformer/options.c:3864
+msgid "UIAccess processes"
 msgstr ""
 
 #: SystemInformer/proctree.c:154
@@ -4887,7 +6815,7 @@ msgstr ""
 msgid "Unable to cancel synchronous I/O"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:2215
+#: SystemInformer/thrdstk.c:2218
 msgid "Unable to capture the thread shadow stack."
 msgstr ""
 
@@ -4919,7 +6847,7 @@ msgstr ""
 msgid "Unable to change service trigger information."
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1443
+#: SystemInformer/prpgthrd.c:1444
 msgid "Unable to change the thread critical status."
 msgstr ""
 
@@ -4969,7 +6897,7 @@ msgstr ""
 msgid "Unable to configure the boot application."
 msgstr ""
 
-#: SystemInformer/options.c:2284
+#: SystemInformer/options.c:2250
 msgid "Unable to configure this option."
 msgstr ""
 
@@ -4998,7 +6926,7 @@ msgstr ""
 #: SystemInformer/prpgmem.c:497
 #: SystemInformer/prpgmem.c:800
 #: SystemInformer/prpgmod.c:658
-#: SystemInformer/prpgthrd.c:917
+#: SystemInformer/prpgthrd.c:918
 #: plugins/ExtendedTools/firmware_editor.c:248
 #: plugins/ExtendedTools/tpm_editor.c:236
 msgid "Unable to create the file"
@@ -5034,10 +6962,10 @@ msgstr ""
 #: SystemInformer/findobj.c:1833
 #: SystemInformer/ksisup.c:1836
 #: SystemInformer/main.c:207
-#: SystemInformer/memlists.c:559
+#: SystemInformer/memlists.c:561
 #: SystemInformer/memsrcht.c:2071
-#: SystemInformer/sysinfo.c:298
-#: SystemInformer/thrdstk.c:1338
+#: SystemInformer/sysinfo.c:299
+#: SystemInformer/thrdstk.c:1340
 #: SystemInformer/thrdstks.c:1899
 #: SystemInformer/usrlist.c:1347
 #: plugins/ExtendedTools/gpudetails.c:621
@@ -5120,7 +7048,7 @@ msgstr ""
 msgid "Unable to edit the memory region."
 msgstr ""
 
-#: SystemInformer/memlists.c:719
+#: SystemInformer/memlists.c:721
 msgid "Unable to empty the memory list."
 msgstr ""
 
@@ -5136,11 +7064,11 @@ msgstr ""
 msgid "Unable to enable environment privilege."
 msgstr ""
 
-#: SystemInformer/options.c:2301
+#: SystemInformer/options.c:2267
 msgid "Unable to enable option start as admin."
 msgstr ""
 
-#: SystemInformer/options.c:2337
+#: SystemInformer/options.c:2303
 msgid "Unable to enable start as admin."
 msgstr ""
 
@@ -5164,16 +7092,16 @@ msgstr ""
 msgid "Unable to enumerate the objects."
 msgstr ""
 
-#: SystemInformer/appsup.c:1196
-#: SystemInformer/appsup.c:1207
+#: SystemInformer/appsup.c:1197
+#: SystemInformer/appsup.c:1208
 #: SystemInformer/runas.c:3544
 #: SystemInformer/runaspkg.c:1012
 msgid "Unable to execute the command."
 msgstr ""
 
-#: SystemInformer/appsup.c:2542
-#: SystemInformer/appsup.c:2572
-#: SystemInformer/appsup.c:2590
+#: SystemInformer/appsup.c:2541
+#: SystemInformer/appsup.c:2571
+#: SystemInformer/appsup.c:2589
 #: phlib/util.c:7757
 #: phlib/util.c:7920
 msgid "Unable to execute the program."
@@ -5228,8 +7156,8 @@ msgstr ""
 msgid "Unable to load the settings file."
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1532
-#: SystemInformer/thrdstk.c:1985
+#: SystemInformer/thrdstk.c:1535
+#: SystemInformer/thrdstk.c:1988
 msgid "Unable to load the stack."
 msgstr ""
 
@@ -5241,7 +7169,7 @@ msgstr ""
 msgid "Unable to locate routines."
 msgstr ""
 
-#: SystemInformer/appsup.c:1071
+#: SystemInformer/appsup.c:1072
 msgid "Unable to locate the application directory."
 msgstr ""
 
@@ -5249,7 +7177,7 @@ msgstr ""
 #: SystemInformer/mainwnd.c:2471
 #: SystemInformer/mainwnd.c:2651
 #: SystemInformer/mainwnd.c:2658
-#: SystemInformer/procprp.c:794
+#: SystemInformer/procprp.c:796
 #: SystemInformer/prpggen.c:815
 #: SystemInformer/prpggen.c:840
 #: SystemInformer/srvctl.c:774
@@ -5335,14 +7263,14 @@ msgstr ""
 msgid "Unable to open the semaphore"
 msgstr ""
 
-#: SystemInformer/prpgthrd.c:1492
+#: SystemInformer/prpgthrd.c:1493
 msgid "Unable to open the thread"
 msgstr ""
 
 #: SystemInformer/anawait.c:134
 #: SystemInformer/anawait.c:197
-#: SystemInformer/thrdstk.c:1284
-#: SystemInformer/thrdstk.c:1303
+#: SystemInformer/thrdstk.c:1286
+#: SystemInformer/thrdstk.c:1305
 msgid "Unable to open the thread."
 msgstr ""
 
@@ -5365,7 +7293,7 @@ msgstr ""
 #: SystemInformer/prpggen.c:1123
 #: SystemInformer/prpgwmi.c:1865
 #: SystemInformer/prpgwmi.c:1878
-#: SystemInformer/srvlist.c:1557
+#: SystemInformer/srvlist.c:1541
 #: phlib/util.c:1470
 #: phlib/util.c:1477
 #: phlib/util.c:1479
@@ -5525,7 +7453,7 @@ msgstr ""
 msgid "Unable to read the measured boot log"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1598
+#: SystemInformer/thrdstk.c:1601
 msgid "Unable to refresh the stack."
 msgstr ""
 
@@ -5537,7 +7465,7 @@ msgstr ""
 #: SystemInformer/delayhook.c:1623
 #: SystemInformer/delayhook.c:1646
 #: SystemInformer/delayhook.c:1669
-#: phlib/controls/propwnd.c:1748
+#: phlib/controls/propwnd.c:1749
 #: tools/peview/delayhook.c:1285
 #: tools/peview/delayhook.c:1305
 #: tools/peview/delayhook.c:1325
@@ -5574,7 +7502,7 @@ msgstr ""
 msgid "Unable to rename the style."
 msgstr ""
 
-#: SystemInformer/options.c:1237
+#: SystemInformer/options.c:1199
 msgid "Unable to replace Task Manager"
 msgstr ""
 
@@ -5752,6 +7680,12 @@ msgstr ""
 msgid "Undecorated name"
 msgstr ""
 
+#: SystemInformer/sysscmem.c:1499
+#: SystemInformer/sysscmem.c:1504
+#: SystemInformer/sysscmem.c:1509
+msgid "Undefined"
+msgstr ""
+
 #: phlib/controls/searchbox.c:1292
 msgid "Undo"
 msgstr ""
@@ -5773,11 +7707,35 @@ msgstr ""
 msgid "Uninstall"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:348
+#: SystemInformer/SystemInformer.rc:350
+#: SystemInformer/SystemInformer.rc:352
+#: SystemInformer/sysscmem.c:33
+#: SystemInformer/sysscmem.c:54
+#: SystemInformer/sysscmem.c:91
+#: phlib/svcsup.c:21
+#: phlib/svcsup.c:25
+#: phlib/svcsup.c:37
+msgid "Unknown"
+msgstr ""
+
+#: SystemInformer/options.c:3880
+msgid "Unknown process"
+msgstr ""
+
 #: SystemInformer/tokprp.c:2553
 msgid "Untrusted"
 msgstr ""
 
-#: SystemInformer/thrdstk.c:1126
+#: SystemInformer/options.c:3912
+msgid "Untrusted DLLs and Services"
+msgstr ""
+
+#: SystemInformer/options.c:3899
+msgid "Untrusted modules"
+msgstr ""
+
+#: SystemInformer/thrdstk.c:1128
 msgid "Unwind"
 msgstr ""
 
@@ -5801,8 +7759,32 @@ msgstr ""
 msgid "Updater Options"
 msgstr ""
 
+#: plugins/OnlineChecks/main.c:519
+msgid "Upload file to &Filescan..."
+msgstr ""
+
+#: plugins/OnlineChecks/main.c:520
+msgid "Upload file to &Hybrid-Analysis..."
+msgstr ""
+
+#: plugins/OnlineChecks/main.c:522
+msgid "Upload file to &Jotti..."
+msgstr ""
+
+#: plugins/OnlineChecks/main.c:521
+msgid "Upload file to &VirusTotal..."
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1331
+msgid "Usage"
+msgstr ""
+
 #: SystemInformer/memlist.c:75
 msgid "Use"
+msgstr ""
+
+#: SystemInformer/options.c:1610
+msgid "Use custom popup menus"
 msgstr ""
 
 #: SystemInformer/SystemInformer.rc:1017
@@ -5826,7 +7808,7 @@ msgid "Use snapshot window finder"
 msgstr ""
 
 #: SystemInformer/prpgwmi.c:2547
-#: plugins/AgentTools/options.c:1353
+#: plugins/AgentTools/options.c:1355
 #: plugins/ExtendedServices/svcpnp.c:279
 #: plugins/HardwareDevices/devicetree.c:852
 #: plugins/HardwareDevices/main.c:698
@@ -5835,6 +7817,14 @@ msgstr ""
 
 #: SystemInformer/proctree.c:163
 msgid "User CPU time"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:345
+msgid "User SID:"
+msgstr ""
+
+#: SystemInformer/options.c:3883
+msgid "User environment"
 msgstr ""
 
 #: SystemInformer/usrlist.c:1112
@@ -5850,24 +7840,48 @@ msgstr ""
 msgid "User name"
 msgstr ""
 
+#: phlib/svcsup.c:44
+msgid "User own process"
+msgstr ""
+
+#: phlib/svcsup.c:45
+msgid "User own process (instance)"
+msgstr ""
+
 #: SystemInformer/usrlist.c:1111
 msgid "User principal name"
+msgstr ""
+
+#: SystemInformer/options.c:3875
+msgid "User request"
+msgstr ""
+
+#: phlib/svcsup.c:46
+msgid "User share process"
+msgstr ""
+
+#: phlib/svcsup.c:47
+msgid "User share process (instance)"
 msgstr ""
 
 #: SystemInformer/thrdlist.c:116
 msgid "User time"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:343
+msgid "User:"
+msgstr ""
+
 #: plugins/UserNotes/main.c:308
 msgid "UserNotes"
 msgstr ""
 
-#: SystemInformer/srvlist.c:162
+#: SystemInformer/srvlist.c:163
 #: plugins/ExtendedTools/fwtab.c:344
 msgid "Username"
 msgstr ""
 
-#: SystemInformer/options.c:3453
+#: SystemInformer/options.c:3419
 #: SystemInformer/prpgenv.c:1618
 #: SystemInformer/tokprp.c:6957
 #: tools/peview/layout.c:97
@@ -5877,14 +7891,18 @@ msgstr ""
 
 #: SystemInformer/modlist.c:101
 #: SystemInformer/proctree.c:164
-#: SystemInformer/srvlist.c:157
+#: SystemInformer/srvlist.c:158
 msgid "Verification status"
 msgstr ""
 
 #: SystemInformer/modlist.c:102
 #: SystemInformer/proctree.c:165
-#: SystemInformer/srvlist.c:158
+#: SystemInformer/srvlist.c:159
 msgid "Verified signer"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:4846
+msgid "Verify file signature"
 msgstr ""
 
 #: SystemInformer/modlist.c:97
@@ -5892,6 +7910,16 @@ msgstr ""
 #: SystemInformer/proctree.c:134
 #: SystemInformer/runaspkg.c:600
 msgid "Version"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:113
+msgid "Version:"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:128
+#: SystemInformer/SystemInformer.rc:131
+#: SystemInformer/SystemInformer.rc:139
+msgid "View"
 msgstr ""
 
 #: tools/peview/secprp.c:1712
@@ -5906,12 +7934,13 @@ msgstr ""
 msgid "Virtual machine"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1325
 #: SystemInformer/proctree.c:143
 msgid "Virtual size"
 msgstr ""
 
 #: SystemInformer/mwpgproc.c:1058
-#: SystemInformer/procprp.c:621
+#: SystemInformer/procprp.c:623
 msgid "Virtuali&zation"
 msgstr ""
 
@@ -5919,7 +7948,14 @@ msgstr ""
 msgid "Virtualized"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:351
+msgid "Virtualized:"
+msgstr ""
+
 #: plugins/OnlineChecks/OnlineChecks.rc:73
+#: plugins/OnlineChecks/main.c:581
+#: plugins/OnlineChecks/main.c:632
+#: plugins/OnlineChecks/main.c:670
 msgid "VirusTotal"
 msgstr ""
 
@@ -5927,12 +7963,22 @@ msgstr ""
 msgid "Visible"
 msgstr ""
 
-#: SystemInformer/options.c:1806
+#: SystemInformer/options.c:1771
 msgid "WARNING: You have not installed System Informer into a secure location."
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1726
+#: SystemInformer/options.c:3995
+msgid "WMI"
 msgstr ""
 
 #: SystemInformer/mainwnd.c:3789
 msgid "WMI Root Namespace"
+msgstr ""
+
+#: plugins/ExtendedTools/main.c:467
+#: plugins/ExtendedTools/main.c:512
+msgid "Wait Chain Tra&versal"
 msgstr ""
 
 #: SystemInformer/thrdlist.c:134
@@ -5941,6 +7987,10 @@ msgstr ""
 
 #: plugins/ExtendedTools/waitchain.c:939
 msgid "WaitTime"
+msgstr ""
+
+#: SystemInformer/thrdstk.c:3412
+msgid "Walking stack..."
 msgstr ""
 
 #: SystemInformer/main.c:166
@@ -5960,16 +8010,29 @@ msgstr ""
 msgid "Window title"
 msgstr ""
 
+#: plugins/WindowExplorer/WindowExplorer.rc:54
+msgid "Windows"
+msgstr ""
+
 #: SystemInformer/mainwnd.c:3660
 msgid "Windows Defender Offline Scan"
 msgstr ""
 
+#: SystemInformer/SystemInformer.rc:1320
 #: SystemInformer/proctree.c:138
 msgid "Working set"
 msgstr ""
 
+#: plugins/ExtendedTools/ExtendedTools.rc:128
+msgid "Write"
+msgstr ""
+
 #: plugins/ExtendedTools/disktab.c:319
 msgid "Write bytes"
+msgstr ""
+
+#: plugins/AgentTools/schema.c:2558
+msgid "Write process memory dump"
 msgstr ""
 
 #: plugins/ExtendedTools/disktab.c:316
@@ -5996,4 +8059,52 @@ msgstr ""
 #: SystemInformer/prpgmem.c:937
 #: SystemInformer/prpgmod.c:1007
 msgid "Zero pad addresses"
+msgstr ""
+
+#: SystemInformer/SystemInformer.rc:1340
+#: SystemInformer/SystemInformer.rc:1465
+#: SystemInformer/sysscmem.c:1375
+msgid "Zeroed"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:1628
+#: SystemInformer/sysscmem.c:1644
+msgid "no driver"
+msgstr ""
+
+#: SystemInformer/sysscmem.c:1628
+#: SystemInformer/sysscmem.c:1639
+msgid "no symbols"
+msgstr ""
+
+#: plugins/AgentTools/options.c:837
+msgid "none"
+msgstr ""
+
+#: plugins/AgentTools/options.c:272
+msgid "remove"
+msgstr ""
+
+#: plugins/AgentTools/options.c:268
+msgid "the authorization for %u tools"
+msgstr ""
+
+#: plugins/AgentTools/options.c:266
+msgid "the authorization for this tool"
+msgstr ""
+
+#: plugins/AgentTools/options.c:774
+#: plugins/AgentTools/options.c:784
+msgid "unknown"
+msgstr ""
+
+#: plugins/AgentTools/options.c:127
+msgid "unknown error"
+msgstr ""
+
+#: plugins/OnlineChecks/main.c:539
+#: plugins/OnlineChecks/main.c:578
+#: plugins/OnlineChecks/main.c:629
+#: plugins/OnlineChecks/main.c:667
+msgid "virusscan.&jotti.org"
 msgstr ""

@@ -312,6 +312,7 @@ def test_scanner_ignores_non_ui() -> None:
     """
     source = (
         'PhCreateEMenuItem(0, 1, L"&Open", NULL, NULL);\n'
+        'PhPluginCreateEMenuItem(plugin, 0, 1, L"Scan with", NULL);\n'
         "SomeOtherFunction(L\"*.exe;*.sys\", 0);\n"
         'PhAddTreeNewColumn(hwnd, 1, TRUE, L"Name", 200, PH_ALIGN_LEFT, 0, 0);\n'
         'PhShowError(hwnd, L"Unable to create the window.", 0);\n'
@@ -323,8 +324,8 @@ def test_scanner_ignores_non_ui() -> None:
     found = extract.extract_file_text(source, {})
     literals = sorted(literal for _, _, literal in found)
 
-    check(literals == sorted(["&Open", "Name", "Unable to create the window.", "Agent Tools", "Search Disk"]),
-          f"unexpected scan result: {literals}")
+    expected = ["&Open", "Scan with", "Name", "Unable to create the window.", "Agent Tools", "Search Disk"]
+    check(literals == sorted(expected), f"unexpected scan result: {literals}")
 
 
 def test_scanner_handles_escapes() -> None:
@@ -342,7 +343,7 @@ def test_scanner_skips_macros() -> None:
     check(not extract.extract_file_text(source, {}), "a macro definition was scanned as a call")
 
 
-def test_options_resources_extract_display_labels() -> None:
+def test_dialog_resources_extract_display_labels() -> None:
     source = """
 IDD_OPTIONS DIALOGEX 0, 0, 200, 100
 CAPTION "Notifications"
@@ -350,6 +351,9 @@ BEGIN
     CONTROL "Enable notifications",IDC_ENABLE,
         "Button",BS_AUTOCHECKBOX,0,0,100,10
     LTEXT "Logging",IDC_STATIC,0,0,100,10
+    LTEXT "Panel layout",IDC_LAYOUT,0,0,100,10,NOT WS_VISIBLE
+    RTEXT "Static",IDC_VALUE,0,0,100,10
+    PUSHBUTTON "Apply",ID_APPLY_NOW,0,0,100,10,NOT WS_VISIBLE
     CONTROL "<a>Learn more</a>",IDC_HELP,"SysLink",WS_CHILD,0,0,100,10
     EDITTEXT IDC_FILENAME,0,0,100,10
 END
@@ -359,10 +363,10 @@ BEGIN
     PUSHBUTTON "Other action",IDOK,0,0,100,10
 END
 """
-    found = extract.extract_options_resources(source, {"IDD_OPTIONS"})
+    found = extract.extract_dialog_resources(source, {"IDD_OPTIONS"})
     labels = [literal for _, _, literal in found]
-    check(labels == ["Notifications", "Enable notifications", "Logging"],
-          f"unexpected options resource labels: {labels}")
+    check(labels == ["Notifications", "Enable notifications", "Logging", "Apply"],
+          f"unexpected dialog resource labels: {labels}")
 
 
 def test_label_filter() -> None:

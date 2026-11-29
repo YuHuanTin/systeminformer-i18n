@@ -11,6 +11,7 @@
  */
 
 #include <phapp.h>
+#include <i18n.h>
 #include <procprp.h>
 #include <procprpp.h>
 #include <mainwnd.h>
@@ -1052,7 +1053,7 @@ INT_PTR CALLBACK PhpProcessThreadsDlgProc(
             PhCreateSearchControl2(
                 hwndDlg,
                 threadsContext->SearchboxHandle,
-                L"Search Threads (Ctrl+K)",
+                PhTr(L"Search Threads (Ctrl+K)"),
                 SETTING_SEARCH_THREADS_REGEX,
                 SETTING_SEARCH_THREADS_CASE_SENSITIVE,
                 PhpProcessThreadsSearchControlCallback,

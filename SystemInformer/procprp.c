@@ -11,6 +11,8 @@
  */
 
 #include <phapp.h>
+#include <i18n.h>
+#include <localization.h>
 #include <procprp.h>
 #include <procprpp.h>
 #include <proctree.h>
@@ -838,9 +840,6 @@ LRESULT CALLBACK PhpOptionsButtonWndProc(
         {
             if (propSheetContext->ButtonsLabelWindowHandle)
             {
-                static CONST PH_STRINGREF text = PH_STRINGREF_INIT(L"Protection");
-                static CONST PH_STRINGREF seperator = PH_STRINGREF_INIT(L": ");
-                static CONST PH_STRINGREF natext = PH_STRINGREF_INIT(L"N/A");
                 HWND pageWindow;
                 LPPROPSHEETPAGE propSheetPage;
                 PPH_PROCESS_PROPPAGECONTEXT propPageContext;
@@ -862,14 +861,10 @@ LRESULT CALLBACK PhpOptionsButtonWndProc(
 
                 PPH_STRING string = PhGetProcessProtectionString(propContext->ProcessItem->Protection, (BOOLEAN)propContext->ProcessItem->IsSecureProcess);
 
-                if (string)
-                {
-                    PhMoveReference(&string, PhConcatStringRef3(&text, &seperator, &string->sr));
-                }
-                else
-                {
-                    PhMoveReference(&string, PhConcatStringRef3(&text, &seperator, &natext));
-                }
+                PhMoveReference(&string, PhFormatString(
+                    PhTr(L"Protection: %s"),
+                    PhTr(PhGetStringOrDefault(string, PhTrLiteral(L"N/A")))
+                    ));
 
                 PhSetWindowText(propSheetContext->ButtonsLabelWindowHandle, string->Buffer);
                 PhClearReference(&string);
@@ -923,7 +918,7 @@ VOID PhpCreateProcessPropButtons(
         PropSheetContext->OptionsButtonWindowHandle = CreateWindowEx(
             WS_EX_NOPARENTNOTIFY,
             WC_BUTTON,
-            L"Options",
+            PhTr(L"Options"),
             WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_TABSTOP,
             clientRect.right - rect.right,
             rect.top,
@@ -965,7 +960,7 @@ VOID PhpCreateProcessPropButtons(
         PropSheetContext->ButtonsLabelWindowHandle = CreateWindowEx(
             WS_EX_NOPARENTNOTIFY,
             WC_STATIC,
-            L"Protection",
+            PhTr(L"Protection"),
             WS_CHILD | WS_VISIBLE | SS_LEFT,
             clientRect.right - rect.right + buttonWidth + buttonSpacing + labelOffset,
             rect.top + labelTopOffset,
@@ -1538,6 +1533,7 @@ BOOLEAN PhPropPageDlgProcHeader(
         }
 
         PhSetWindowContext(hwndDlg, PH_WINDOW_CONTEXT_DEFAULT, propSheetPage);
+        PhTranslateDialog(hwndDlg);
     }
     else
     {

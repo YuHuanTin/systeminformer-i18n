@@ -35,6 +35,7 @@
  */
 
 #include <phapp.h>
+#include <i18n.h>
 #include <settings.h>
 #include <sysinfo.h>
 #include <sysinfop.h>
@@ -1797,7 +1798,7 @@ VOID PhSipDrawRestoreSummaryPanel(
     }
 
     SelectFont(bufferDc, CurrentParameters.MediumFont);
-    DrawText(bufferDc, L"Back", 4, &bufferRect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+    DrawText(bufferDc, PhTr(L"Back"), -1, &bufferRect, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
     BitBlt(
         DrawItemStruct->hDC,

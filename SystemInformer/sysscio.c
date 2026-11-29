@@ -11,6 +11,7 @@
  */
 
 #include <phapp.h>
+#include <i18n.h>
 #include <sysinfo.h>
 #include <sysinfop.h>
 
@@ -197,12 +198,12 @@ BOOLEAN PhSipIoSectionCallback(
             PPH_SYSINFO_DRAW_PANEL drawPanel = Parameter1;
             PH_FORMAT format[4];
 
-            drawPanel->Title = PhCreateString(L"I/O");
+            drawPanel->Title = PhCreateString(PhTr(L"I/O"));
 
             // R+O: %s\nW: %s
-            PhInitFormatS(&format[0], L"R+O: ");
+            PhInitFormatS(&format[0], PhTr(L"R+O: "));
             PhInitFormatSizeWithPrecision(&format[1], PhIoReadDelta.Delta + PhIoOtherDelta.Delta, 1);
-            PhInitFormatS(&format[2], L"\nW: ");
+            PhInitFormatS(&format[2], PhTr(L"\nW: "));
             PhInitFormatSizeWithPrecision(&format[3], PhIoWriteDelta.Delta, 1);
 
             drawPanel->SubTitle = PhFormat(format, RTL_NUMBER_OF(format), 64);

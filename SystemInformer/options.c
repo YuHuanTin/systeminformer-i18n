@@ -33,44 +33,6 @@
 
 #define WM_PH_CHILD_EXIT (WM_APP + 301)
 
-static VOID PhpTranslateOptionsControl(
-    _In_ HWND WindowHandle
-    )
-{
-    PPH_STRING text = PhGetWindowText(WindowHandle);
-
-    if (!text)
-        return;
-
-    PCWSTR translated = PhTr(text->Buffer);
-
-    if (translated != text->Buffer)
-        PhSetWindowText(WindowHandle, translated);
-
-    PhDereferenceObject(text);
-}
-
-static VOID PhpTranslateOptionsDialog(
-    _In_ HWND WindowHandle
-    )
-{
-    if (!WindowHandle || !PhIsLocalizationLoaded())
-        return;
-
-    PhpTranslateOptionsControl(WindowHandle);
-
-    for (HWND child = GetWindow(WindowHandle, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT))
-    {
-        WCHAR className[32];
-
-        if (!GetClassName(child, className, RTL_NUMBER_OF(className)) ||
-            (_wcsicmp(className, L"Button") != 0 && _wcsicmp(className, L"Static") != 0))
-            continue;
-
-        PhpTranslateOptionsControl(child);
-    }
-}
-
 INT_PTR CALLBACK PhpOptionsGeneralDlgProc(
     _In_ HWND hwndDlg,
     _In_ UINT uMsg,
@@ -437,7 +399,7 @@ INT_PTR CALLBACK PhOptionsDialogProc(
     {
     case WM_INITDIALOG:
         {
-            PhpTranslateOptionsDialog(hwndDlg);
+            PhTranslateDialog(hwndDlg);
             OptionsTreeControl = GetDlgItem(hwndDlg, IDC_SECTIONTREE);
             ContainerControl = GetDlgItem(hwndDlg, IDD_CONTAINER);
 
@@ -877,7 +839,7 @@ VOID PhOptionsCreateSectionDialog(
         Section->Parameter
         );
 
-    PhpTranslateOptionsDialog(Section->DialogHandle);
+    PhTranslateDialog(Section->DialogHandle);
     PhInitializeWindowTheme(Section->DialogHandle, PhEnableThemeSupport);
 }
 
@@ -1593,6 +1555,7 @@ typedef enum _PHP_OPTIONS_INDEX
     PHP_OPTIONS_INDEX_ENABLE_MEMSTRINGS_TREE,
     PHP_OPTIONS_INDEX_ENABLE_LASTTAB_SUPPORT,
     PHP_OPTIONS_INDEX_ENABLE_THEME_SUPPORT,
+    PHP_OPTIONS_INDEX_ENABLE_CUSTOM_POPUP_MENUS,
     PHP_OPTIONS_INDEX_ENABLE_START_ASADMIN,
     PHP_OPTIONS_INDEX_ENABLE_STREAM_MODE,
     PHP_OPTIONS_INDEX_ENABLE_NETWORK_RESOLVE,
@@ -1644,6 +1607,7 @@ static VOID PhpAdvancedPageLoad(
         PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_MEMSTRINGS_TREE, PhTr(L"Enable new memory strings dialog"), NULL);
         PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_LASTTAB_SUPPORT, PhTr(L"Remember last selected window"), NULL);
         PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_THEME_SUPPORT, PhTr(L"Enable theme support (experimental)"), NULL);
+        PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_CUSTOM_POPUP_MENUS, PhTr(L"Use custom popup menus"), NULL);
         PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_START_ASADMIN, PhTr(L"Enable start as admin (experimental)"), NULL);
         PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_STREAM_MODE, PhTr(L"Enable streamer mode (disable window capture) (experimental)"), NULL);
         //PhAddListViewItem(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_LINUX_SUPPORT, L"Enable Windows subsystem for Linux support", NULL);
@@ -1678,6 +1642,7 @@ static VOID PhpAdvancedPageLoad(
     SetLvItemCheckForSetting(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_CYCLE_CPU_USAGE, SETTING_ENABLE_CYCLE_CPU_USAGE);
     SetLvItemCheckForSetting(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_LOW_LATENCY_MODE, SETTING_ENABLE_HIGH_RESOLUTION);
     SetLvItemCheckForSetting(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_THEME_SUPPORT, SETTING_ENABLE_THEME_SUPPORT);
+    SetLvItemCheckForSetting(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_CUSTOM_POPUP_MENUS, SETTING_ENABLE_CUSTOM_POPUP_MENUS);
     SetLvItemCheckForSetting(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_START_ASADMIN, SETTING_ENABLE_START_AS_ADMIN);
     SetLvItemCheckForSetting(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_STREAM_MODE, SETTING_ENABLE_STREAMER_MODE);
     SetLvItemCheckForSetting(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_MONOSPACE, SETTING_ENABLE_MONOSPACE_FONT);
@@ -1898,6 +1863,7 @@ static VOID PhpAdvancedPageSave(
     SetSettingForLvItemCheckRestartRequired(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_CYCLE_CPU_USAGE, SETTING_ENABLE_CYCLE_CPU_USAGE);
     SetSettingForLvItemCheckRestartRequired(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_LOW_LATENCY_MODE, SETTING_ENABLE_HIGH_RESOLUTION);
     SetSettingForLvItemCheckRestartRequired(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_THEME_SUPPORT, SETTING_ENABLE_THEME_SUPPORT);
+    SetSettingForLvItemCheck(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_CUSTOM_POPUP_MENUS, SETTING_ENABLE_CUSTOM_POPUP_MENUS);
     SetSettingForLvItemCheck(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_START_ASADMIN, SETTING_ENABLE_START_AS_ADMIN);
     SetSettingForLvItemCheckRestartRequired(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_STREAM_MODE, SETTING_ENABLE_STREAMER_MODE);
     SetSettingForLvItemCheck(listViewHandle, PHP_OPTIONS_INDEX_ENABLE_MONOSPACE, SETTING_ENABLE_MONOSPACE_FONT);
@@ -3885,68 +3851,68 @@ typedef enum _PH_OPTIONS_HIGHLIGHTING_GROUP
 
 static COLOR_ITEM ColorItems[] =
 {
-    COLOR_ITEM(SETTING_COLOR_OWN_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Own processes", L"Processes running under the same user account as System Informer."),
-    COLOR_ITEM(SETTING_COLOR_SYSTEM_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"System processes", L"Processes running under the NT AUTHORITY\\SYSTEM user account."),
-    COLOR_ITEM(SETTING_COLOR_SERVICE_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Service processes", L"Processes which host one or more services."),
-    COLOR_ITEM(SETTING_COLOR_BACKGROUND_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Background processes", L"Processes with a background scheduling priority."),
-    COLOR_ITEM(SETTING_COLOR_JOB_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Job processes", L"Processes associated with a job."),
+    COLOR_ITEM(SETTING_COLOR_OWN_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Own processes"), PhTrLiteral(L"Processes running under the same user account as System Informer.")),
+    COLOR_ITEM(SETTING_COLOR_SYSTEM_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"System processes"), PhTrLiteral(L"Processes running under the NT AUTHORITY\\SYSTEM user account.")),
+    COLOR_ITEM(SETTING_COLOR_SERVICE_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Service processes"), PhTrLiteral(L"Processes which host one or more services.")),
+    COLOR_ITEM(SETTING_COLOR_BACKGROUND_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Background processes"), PhTrLiteral(L"Processes with a background scheduling priority.")),
+    COLOR_ITEM(SETTING_COLOR_JOB_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Job processes"), PhTrLiteral(L"Processes associated with a job.")),
 #ifdef _WIN64
-    COLOR_ITEM(SETTING_COLOR_WOW64_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"32-bit processes", L"Processes running under WOW64, i.e. 32-bit."),
+    COLOR_ITEM(SETTING_COLOR_WOW64_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"32-bit processes"), PhTrLiteral(L"Processes running under WOW64, i.e. 32-bit.")),
 #endif
-    COLOR_ITEM(SETTING_COLOR_DEBUGGED_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Debugged processes", L"Processes that are currently being debugged."),
-    COLOR_ITEM(SETTING_COLOR_ELEVATED_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Elevated processes", L"Processes with full privileges on a system with UAC enabled."),
-    COLOR_ITEM(SETTING_COLOR_UI_ACCESS_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"UIAccess processes", L"Processes with UIAccess privileges."),
-    COLOR_ITEM(SETTING_COLOR_PICO_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Pico processes", L"Processes that belong to the Windows subsystem for Linux."),
-    COLOR_ITEM(SETTING_COLOR_IMMERSIVE_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, L"Immersive processes and DLLs", L"Processes and DLLs that belong to a Modern UI app."),
-    COLOR_ITEM(SETTING_COLOR_SUSPENDED, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Suspended processes and threads", L"Processes and threads that are suspended from execution."),
-    COLOR_ITEM(SETTING_COLOR_PARTIALLY_SUSPENDED, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Partially suspended processes and threads", L"Processes and threads that are partially suspended from execution."),
-    COLOR_ITEM(SETTING_COLOR_DOT_NET, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, L".NET processes and DLLs", L".NET (i.e. managed) processes and DLLs."),
-    COLOR_ITEM(SETTING_COLOR_PACKED, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, L"Packed processes", L"Executables are sometimes \"packed\" to reduce their size."),
-    COLOR_ITEM(SETTING_COLOR_LOW_IMAGE_COHERENCY, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, L"Low process image coherency", L"The image file backing the process has low coherency when compared to the mapped image."),
-    COLOR_ITEM(SETTING_COLOR_GUI_THREADS, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"GUI threads", L"Threads that have made at least one GUI-related system call."),
-    COLOR_ITEM(SETTING_COLOR_THREAD_SUSPENDED, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, L"Suspended", L"Highlight suspended threads in the Threads list."),
-    COLOR_ITEM(SETTING_COLOR_THREAD_DELAY_EXECUTION, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, L"Delay execution", L"Highlight delay-execution waits in the Threads list."),
-    COLOR_ITEM(SETTING_COLOR_THREAD_USER_REQUEST, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, L"User request", L"Highlight user-request waits in the Threads list."),
-    COLOR_ITEM(SETTING_COLOR_THREAD_ALERT_BY_THREAD_ID, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, L"Alert by thread ID", L"Highlight alert-by-thread-ID waits in the Threads list."),
-    COLOR_ITEM(SETTING_COLOR_THREAD_QUEUE, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, L"Queue", L"Highlight queue waits in the Threads list."),
-    COLOR_ITEM(SETTING_COLOR_THREAD_EXECUTIVE, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, L"Executive", L"Highlight executive waits in the Threads list."),
-    COLOR_ITEM(SETTING_COLOR_THREAD_GUI_THREADS, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, L"GUI threads", L"Highlight GUI threads in the Threads list."),
-    COLOR_ITEM(SETTING_COLOR_NETWORK_UNKNOWN_PROCESS, PH_OPTIONS_HIGHLIGHTING_GROUP_NETWORK, L"Unknown process", L"Highlight network items whose owning process is unknown."),
-    COLOR_ITEM(SETTING_COLOR_NETWORK_SUBSYSTEM_PROCESS, PH_OPTIONS_HIGHLIGHTING_GROUP_NETWORK, L"Subsystem process", L"Highlight network items owned by subsystem processes."),
-    COLOR_ITEM(SETTING_COLOR_ENVIRONMENT_PROCESS, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, L"Process environment", L"Highlight process environment variables in the Environment page."),
-    COLOR_ITEM(SETTING_COLOR_ENVIRONMENT_USER, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, L"User environment", L"Highlight user environment variables in the Environment page."),
-    COLOR_ITEM(SETTING_COLOR_ENVIRONMENT_SYSTEM, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, L"System environment", L"Highlight system environment variables in the Environment page."),
-    COLOR_ITEM(SETTING_COLOR_ENVIRONMENT_CMD, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, L"CMD variables", L"Highlight CMD-style environment variables in the Environment page."),
-    COLOR_ITEM(SETTING_COLOR_WMI_DEFAULT_NAMESPACE, PH_OPTIONS_HIGHLIGHTING_GROUP_WMI, L"Default namespace", L"Highlight providers in the default WMI namespace."),
-    COLOR_ITEM(SETTING_COLOR_TOKEN_ENABLED_DEFAULT, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, L"Enabled by default", L"Token groups or privileges that are enabled by default."),
-    COLOR_ITEM(SETTING_COLOR_TOKEN_ENABLED, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, L"Enabled", L"Token groups or privileges that are enabled."),
-    COLOR_ITEM(SETTING_COLOR_TOKEN_DISABLED_DEFAULT, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, L"Disabled by default", L"Token groups or privileges that are disabled but enabled by default."),
-    COLOR_ITEM(SETTING_COLOR_TOKEN_DISABLED, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, L"Disabled", L"Token groups or privileges that are disabled."),
-    COLOR_ITEM(SETTING_COLOR_TOKEN_REMOVED, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, L"Removed privilege", L"Token privileges that have been removed."),
-    COLOR_ITEM(SETTING_COLOR_TOKEN_ELEVATED, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, L"Elevated", L"Token groups or privileges that cause the token to report as elevated."),
-    COLOR_ITEM(SETTING_COLOR_TOKEN_DANGEROUS_FLAG, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, L"Dangerous flag", L"Token dangerous flags that are enabled."),
-    COLOR_ITEM(SETTING_COLOR_TOKEN_NORMAL_FLAG, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, L"Normal flag", L"Token dangerous flags that are disabled."),
-    COLOR_ITEM(SETTING_COLOR_MEMORY_PRIVATE_PAGES, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, L"Private pages", L"Highlight private pages in the Memory list."),
-    COLOR_ITEM(SETTING_COLOR_MEMORY_SYSTEM_PAGES, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, L"System pages", L"Highlight system image pages in the Memory list."),
-    COLOR_ITEM(SETTING_COLOR_MEMORY_CFG_PAGES, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, L"CFG pages", L"Highlight CFG bitmap pages in the Memory list."),
-    COLOR_ITEM(SETTING_COLOR_MEMORY_EXECUTE_PAGES, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, L"Execute pages", L"Highlight executable pages in the Memory list."),
-    COLOR_ITEM(SETTING_COLOR_MODULE_UNKNOWN, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, L"Untrusted modules", L"Modules that are not digitally signed or otherwise untrusted."),
-    COLOR_ITEM(SETTING_COLOR_MODULE_LOW_IMAGE_COHERENCY, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, L"Low image coherency", L"Modules whose backing image file has low coherency."),
-    COLOR_ITEM(SETTING_COLOR_MODULE_DOT_NET, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, L".NET modules", L"Modules that contain managed .NET code."),
-    COLOR_ITEM(SETTING_COLOR_MODULE_IMMERSIVE, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, L"Immersive modules", L"Modules associated with app-container or immersive applications."),
-    COLOR_ITEM(SETTING_COLOR_MODULE_RELOCATED, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, L"Relocated modules", L"Modules that were not loaded at their preferred image base."),
-    COLOR_ITEM(SETTING_COLOR_MODULE_IMAGEKNOWNDLL, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, L"Known DLLs", L"Modules loaded from the KnownDLLs image set."),
-    COLOR_ITEM(SETTING_COLOR_MODULE_SYSTEM, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, L"Native modules", L"Standard loaded native modules, including trusted Microsoft modules."),
-    COLOR_ITEM(SETTING_COLOR_MODULE_MAPPED, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, L"Mapped modules", L"Mapped files, mapped images, and enclave modules."),
-    COLOR_ITEM(SETTING_COLOR_RELOCATED_MODULES, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, L"Relocated DLLs", L"DLLs that were not loaded at their preferred image bases."),
-    COLOR_ITEM(SETTING_COLOR_PROTECTED_HANDLES, PH_OPTIONS_HIGHLIGHTING_GROUP_HANDLES, L"Protected handles", L"Handles that are protected from being closed."),
-    COLOR_ITEM(SETTING_COLOR_PROTECTED_PROCESS, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Protected processes", L"Processes with built-in protection levels."),
-    COLOR_ITEM(SETTING_COLOR_INHERIT_HANDLES, PH_OPTIONS_HIGHLIGHTING_GROUP_HANDLES, L"Inheritable handles", L"Handles that can be inherited by child processes."),
-    COLOR_ITEM(SETTING_COLOR_HANDLE_FILTERED, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Filtered processes", L"Processes that are protected by handle object callbacks."),
-    COLOR_ITEM(SETTING_COLOR_UNKNOWN, PH_OPTIONS_HIGHLIGHTING_GROUP_SERVICES, L"Untrusted DLLs and Services", L"Services and DLLs which are not digitally signed."),
-    COLOR_ITEM(SETTING_COLOR_SERVICE_DISABLED, PH_OPTIONS_HIGHLIGHTING_GROUP_SERVICES, L"Disabled Services", L"Services which have been disabled."),
+    COLOR_ITEM(SETTING_COLOR_DEBUGGED_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Debugged processes"), PhTrLiteral(L"Processes that are currently being debugged.")),
+    COLOR_ITEM(SETTING_COLOR_ELEVATED_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Elevated processes"), PhTrLiteral(L"Processes with full privileges on a system with UAC enabled.")),
+    COLOR_ITEM(SETTING_COLOR_UI_ACCESS_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"UIAccess processes"), PhTrLiteral(L"Processes with UIAccess privileges.")),
+    COLOR_ITEM(SETTING_COLOR_PICO_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Pico processes"), PhTrLiteral(L"Processes that belong to the Windows subsystem for Linux.")),
+    COLOR_ITEM(SETTING_COLOR_IMMERSIVE_PROCESSES, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, PhTrLiteral(L"Immersive processes and DLLs"), PhTrLiteral(L"Processes and DLLs that belong to a Modern UI app.")),
+    COLOR_ITEM(SETTING_COLOR_SUSPENDED, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Suspended processes and threads"), PhTrLiteral(L"Processes and threads that are suspended from execution.")),
+    COLOR_ITEM(SETTING_COLOR_PARTIALLY_SUSPENDED, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Partially suspended processes and threads"), PhTrLiteral(L"Processes and threads that are partially suspended from execution.")),
+    COLOR_ITEM(SETTING_COLOR_DOT_NET, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, PhTrLiteral(L".NET processes and DLLs"), PhTrLiteral(L".NET (i.e. managed) processes and DLLs.")),
+    COLOR_ITEM(SETTING_COLOR_PACKED, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, PhTrLiteral(L"Packed processes"), PhTrLiteral(L"Executables are sometimes \"packed\" to reduce their size.")),
+    COLOR_ITEM(SETTING_COLOR_LOW_IMAGE_COHERENCY, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, PhTrLiteral(L"Low process image coherency"), PhTrLiteral(L"The image file backing the process has low coherency when compared to the mapped image.")),
+    COLOR_ITEM(SETTING_COLOR_GUI_THREADS, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"GUI threads"), PhTrLiteral(L"Threads that have made at least one GUI-related system call.")),
+    COLOR_ITEM(SETTING_COLOR_THREAD_SUSPENDED, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, PhTrLiteral(L"Suspended"), PhTrLiteral(L"Highlight suspended threads in the Threads list.")),
+    COLOR_ITEM(SETTING_COLOR_THREAD_DELAY_EXECUTION, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, PhTrLiteral(L"Delay execution"), PhTrLiteral(L"Highlight delay-execution waits in the Threads list.")),
+    COLOR_ITEM(SETTING_COLOR_THREAD_USER_REQUEST, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, PhTrLiteral(L"User request"), PhTrLiteral(L"Highlight user-request waits in the Threads list.")),
+    COLOR_ITEM(SETTING_COLOR_THREAD_ALERT_BY_THREAD_ID, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, PhTrLiteral(L"Alert by thread ID"), PhTrLiteral(L"Highlight alert-by-thread-ID waits in the Threads list.")),
+    COLOR_ITEM(SETTING_COLOR_THREAD_QUEUE, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, PhTrLiteral(L"Queue"), PhTrLiteral(L"Highlight queue waits in the Threads list.")),
+    COLOR_ITEM(SETTING_COLOR_THREAD_EXECUTIVE, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, PhTrLiteral(L"Executive"), PhTrLiteral(L"Highlight executive waits in the Threads list.")),
+    COLOR_ITEM(SETTING_COLOR_THREAD_GUI_THREADS, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, PhTrLiteral(L"GUI threads"), PhTrLiteral(L"Highlight GUI threads in the Threads list.")),
+    COLOR_ITEM(SETTING_COLOR_NETWORK_UNKNOWN_PROCESS, PH_OPTIONS_HIGHLIGHTING_GROUP_NETWORK, PhTrLiteral(L"Unknown process"), PhTrLiteral(L"Highlight network items whose owning process is unknown.")),
+    COLOR_ITEM(SETTING_COLOR_NETWORK_SUBSYSTEM_PROCESS, PH_OPTIONS_HIGHLIGHTING_GROUP_NETWORK, PhTrLiteral(L"Subsystem process"), PhTrLiteral(L"Highlight network items owned by subsystem processes.")),
+    COLOR_ITEM(SETTING_COLOR_ENVIRONMENT_PROCESS, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, PhTrLiteral(L"Process environment"), PhTrLiteral(L"Highlight process environment variables in the Environment page.")),
+    COLOR_ITEM(SETTING_COLOR_ENVIRONMENT_USER, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, PhTrLiteral(L"User environment"), PhTrLiteral(L"Highlight user environment variables in the Environment page.")),
+    COLOR_ITEM(SETTING_COLOR_ENVIRONMENT_SYSTEM, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, PhTrLiteral(L"System environment"), PhTrLiteral(L"Highlight system environment variables in the Environment page.")),
+    COLOR_ITEM(SETTING_COLOR_ENVIRONMENT_CMD, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, PhTrLiteral(L"CMD variables"), PhTrLiteral(L"Highlight CMD-style environment variables in the Environment page.")),
+    COLOR_ITEM(SETTING_COLOR_WMI_DEFAULT_NAMESPACE, PH_OPTIONS_HIGHLIGHTING_GROUP_WMI, PhTrLiteral(L"Default namespace"), PhTrLiteral(L"Highlight providers in the default WMI namespace.")),
+    COLOR_ITEM(SETTING_COLOR_TOKEN_ENABLED_DEFAULT, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, PhTrLiteral(L"Enabled by default"), PhTrLiteral(L"Token groups or privileges that are enabled by default.")),
+    COLOR_ITEM(SETTING_COLOR_TOKEN_ENABLED, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, PhTrLiteral(L"Enabled"), PhTrLiteral(L"Token groups or privileges that are enabled.")),
+    COLOR_ITEM(SETTING_COLOR_TOKEN_DISABLED_DEFAULT, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, PhTrLiteral(L"Disabled by default"), PhTrLiteral(L"Token groups or privileges that are disabled but enabled by default.")),
+    COLOR_ITEM(SETTING_COLOR_TOKEN_DISABLED, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, PhTrLiteral(L"Disabled"), PhTrLiteral(L"Token groups or privileges that are disabled.")),
+    COLOR_ITEM(SETTING_COLOR_TOKEN_REMOVED, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, PhTrLiteral(L"Removed privilege"), PhTrLiteral(L"Token privileges that have been removed.")),
+    COLOR_ITEM(SETTING_COLOR_TOKEN_ELEVATED, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, PhTrLiteral(L"Elevated"), PhTrLiteral(L"Token groups or privileges that cause the token to report as elevated.")),
+    COLOR_ITEM(SETTING_COLOR_TOKEN_DANGEROUS_FLAG, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, PhTrLiteral(L"Dangerous flag"), PhTrLiteral(L"Token dangerous flags that are enabled.")),
+    COLOR_ITEM(SETTING_COLOR_TOKEN_NORMAL_FLAG, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, PhTrLiteral(L"Normal flag"), PhTrLiteral(L"Token dangerous flags that are disabled.")),
+    COLOR_ITEM(SETTING_COLOR_MEMORY_PRIVATE_PAGES, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, PhTrLiteral(L"Private pages"), PhTrLiteral(L"Highlight private pages in the Memory list.")),
+    COLOR_ITEM(SETTING_COLOR_MEMORY_SYSTEM_PAGES, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, PhTrLiteral(L"System pages"), PhTrLiteral(L"Highlight system image pages in the Memory list.")),
+    COLOR_ITEM(SETTING_COLOR_MEMORY_CFG_PAGES, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, PhTrLiteral(L"CFG pages"), PhTrLiteral(L"Highlight CFG bitmap pages in the Memory list.")),
+    COLOR_ITEM(SETTING_COLOR_MEMORY_EXECUTE_PAGES, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, PhTrLiteral(L"Execute pages"), PhTrLiteral(L"Highlight executable pages in the Memory list.")),
+    COLOR_ITEM(SETTING_COLOR_MODULE_UNKNOWN, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, PhTrLiteral(L"Untrusted modules"), PhTrLiteral(L"Modules that are not digitally signed or otherwise untrusted.")),
+    COLOR_ITEM(SETTING_COLOR_MODULE_LOW_IMAGE_COHERENCY, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, PhTrLiteral(L"Low image coherency"), PhTrLiteral(L"Modules whose backing image file has low coherency.")),
+    COLOR_ITEM(SETTING_COLOR_MODULE_DOT_NET, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, PhTrLiteral(L".NET modules"), PhTrLiteral(L"Modules that contain managed .NET code.")),
+    COLOR_ITEM(SETTING_COLOR_MODULE_IMMERSIVE, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, PhTrLiteral(L"Immersive modules"), PhTrLiteral(L"Modules associated with app-container or immersive applications.")),
+    COLOR_ITEM(SETTING_COLOR_MODULE_RELOCATED, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, PhTrLiteral(L"Relocated modules"), PhTrLiteral(L"Modules that were not loaded at their preferred image base.")),
+    COLOR_ITEM(SETTING_COLOR_MODULE_IMAGEKNOWNDLL, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, PhTrLiteral(L"Known DLLs"), PhTrLiteral(L"Modules loaded from the KnownDLLs image set.")),
+    COLOR_ITEM(SETTING_COLOR_MODULE_SYSTEM, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, PhTrLiteral(L"Native modules"), PhTrLiteral(L"Standard loaded native modules, including trusted Microsoft modules.")),
+    COLOR_ITEM(SETTING_COLOR_MODULE_MAPPED, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, PhTrLiteral(L"Mapped modules"), PhTrLiteral(L"Mapped files, mapped images, and enclave modules.")),
+    COLOR_ITEM(SETTING_COLOR_RELOCATED_MODULES, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, PhTrLiteral(L"Relocated DLLs"), PhTrLiteral(L"DLLs that were not loaded at their preferred image bases.")),
+    COLOR_ITEM(SETTING_COLOR_PROTECTED_HANDLES, PH_OPTIONS_HIGHLIGHTING_GROUP_HANDLES, PhTrLiteral(L"Protected handles"), PhTrLiteral(L"Handles that are protected from being closed.")),
+    COLOR_ITEM(SETTING_COLOR_PROTECTED_PROCESS, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Protected processes"), PhTrLiteral(L"Processes with built-in protection levels.")),
+    COLOR_ITEM(SETTING_COLOR_INHERIT_HANDLES, PH_OPTIONS_HIGHLIGHTING_GROUP_HANDLES, PhTrLiteral(L"Inheritable handles"), PhTrLiteral(L"Handles that can be inherited by child processes.")),
+    COLOR_ITEM(SETTING_COLOR_HANDLE_FILTERED, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Filtered processes"), PhTrLiteral(L"Processes that are protected by handle object callbacks.")),
+    COLOR_ITEM(SETTING_COLOR_UNKNOWN, PH_OPTIONS_HIGHLIGHTING_GROUP_SERVICES, PhTrLiteral(L"Untrusted DLLs and Services"), PhTrLiteral(L"Services and DLLs which are not digitally signed.")),
+    COLOR_ITEM(SETTING_COLOR_SERVICE_DISABLED, PH_OPTIONS_HIGHLIGHTING_GROUP_SERVICES, PhTrLiteral(L"Disabled Services"), PhTrLiteral(L"Services which have been disabled.")),
     //COLOR_ITEM(SETTING_COLOR_SERVICE_STOP, L"Stopped Services", L"Services that are not running.")
-    COLOR_ITEM(SETTING_COLOR_EFFICIENCY_MODE, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Power efficiency", L"Processes and threads with power efficiency."),
+    COLOR_ITEM(SETTING_COLOR_EFFICIENCY_MODE, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTrLiteral(L"Power efficiency"), PhTrLiteral(L"Processes and threads with power efficiency.")),
 };
 
 COLORREF NTAPI PhpColorItemColorFunction(
@@ -4018,27 +3984,27 @@ INT_PTR CALLBACK PhpOptionsHighlightingDlgProc(
             HighlightingListViewHandle = GetDlgItem(hwndDlg, IDC_LIST);
             PhSetListViewStyle(HighlightingListViewHandle, FALSE, TRUE);
             ListView_SetExtendedListViewStyleEx(HighlightingListViewHandle, LVS_EX_CHECKBOXES, LVS_EX_CHECKBOXES);
-            PhAddListViewColumn(HighlightingListViewHandle, 0, 0, 0, LVCFMT_LEFT, 240, L"Name");
+            PhAddListViewColumn(HighlightingListViewHandle, 0, 0, 0, LVCFMT_LEFT, 240, PhTr(L"Name"));
             PhSetExtendedListView(HighlightingListViewHandle);
             ExtendedListView_SetItemColorFunction(HighlightingListViewHandle, PhpColorItemColorFunction);
             ListView_EnableGroupView(HighlightingListViewHandle, TRUE);
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, L"Processes");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, L"Threads");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_NETWORK, L"Network");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, L"Environment");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_WMI, L"WMI");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, L"Token");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, L"Memory");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, L"Modules");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, L"Images and DLLs");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_HANDLES, L"Handles");
-            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_SERVICES, L"Services");
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_PROCESSES_AND_THREADS, PhTr(L"Processes"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_THREADS, PhTr(L"Threads"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_NETWORK, PhTr(L"Network"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_ENVIRONMENT, PhTr(L"Environment"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_WMI, PhTr(L"WMI"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_TOKEN, PhTr(L"Token"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_MEMORY, PhTr(L"Memory"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_MODULES, PhTr(L"Modules"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_IMAGES, PhTr(L"Images and DLLs"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_HANDLES, PhTr(L"Handles"));
+            PhAddListViewGroup(HighlightingListViewHandle, PH_OPTIONS_HIGHLIGHTING_GROUP_SERVICES, PhTr(L"Services"));
 
             for (ULONG i = 0; i < RTL_NUMBER_OF(ColorItems); i++)
             {
                 INT lvItemIndex;
 
-                lvItemIndex = PhAddListViewGroupItem(HighlightingListViewHandle, ColorItems[i].GroupId, MAXINT, ColorItems[i].Name, &ColorItems[i]);
+                lvItemIndex = PhAddListViewGroupItem(HighlightingListViewHandle, ColorItems[i].GroupId, MAXINT, PhTr(ColorItems[i].Name), &ColorItems[i]);
                 ColorItems[i].CurrentColor = PhGetIntegerSetting(ColorItems[i].SettingName);
                 ColorItems[i].CurrentUse = !!PhGetIntegerSetting(ColorItems[i].UseSettingName);
                 ListView_SetCheckState(HighlightingListViewHandle, lvItemIndex, ColorItems[i].CurrentUse);
@@ -4168,7 +4134,7 @@ INT_PTR CALLBACK PhpOptionsHighlightingDlgProc(
 
                         if (PhGetListViewItemParam(HighlightingListViewHandle, getInfoTip->iItem, &colorItem))
                         {
-                            PhInitializeStringRefLongHint(&tip, colorItem->Description);
+                            PhInitializeStringRefLongHint(&tip, PhTr(colorItem->Description));
                             PhCopyListViewInfoTip(getInfoTip, &tip);
                         }
                     }
@@ -4295,15 +4261,15 @@ typedef struct _PH_TRAYICON_NOTIFY_ITEM
 
 static PH_TRAYICON_NOTIFY_ITEM TrayIconNotifyItems[] =
 {
-    { PH_NOTIFY_PROCESS_CREATE, L"New processes" },
-    { PH_NOTIFY_PROCESS_DELETE, L"Terminated processes" },
-    { PH_NOTIFY_SERVICE_CREATE, L"New services" },
-    { PH_NOTIFY_SERVICE_START, L"Started services" },
-    { PH_NOTIFY_SERVICE_STOP, L"Stopped services" },
-    { PH_NOTIFY_SERVICE_DELETE, L"Deleted services" },
-    { PH_NOTIFY_SERVICE_MODIFIED, L"Modified services" },
-    { PH_NOTIFY_DEVICE_ARRIVED, L"Arrived devices" },
-    { PH_NOTIFY_DEVICE_REMOVED, L"Removed devices" },
+    { PH_NOTIFY_PROCESS_CREATE, PhTrLiteral(L"New processes") },
+    { PH_NOTIFY_PROCESS_DELETE, PhTrLiteral(L"Terminated processes") },
+    { PH_NOTIFY_SERVICE_CREATE, PhTrLiteral(L"New services") },
+    { PH_NOTIFY_SERVICE_START, PhTrLiteral(L"Started services") },
+    { PH_NOTIFY_SERVICE_STOP, PhTrLiteral(L"Stopped services") },
+    { PH_NOTIFY_SERVICE_DELETE, PhTrLiteral(L"Deleted services") },
+    { PH_NOTIFY_SERVICE_MODIFIED, PhTrLiteral(L"Modified services") },
+    { PH_NOTIFY_DEVICE_ARRIVED, PhTrLiteral(L"Arrived devices") },
+    { PH_NOTIFY_DEVICE_REMOVED, PhTrLiteral(L"Removed devices") },
 };
 
 #define PH_OPTIONS_TRAY_ICON_GROUP_NOTIFICATIONS 1
@@ -4338,11 +4304,11 @@ INT_PTR CALLBACK PhpOptionsTrayIconDlgProc(
             IconListViewHandle = GetDlgItem(hwndDlg, IDC_TRAYICON_ICONLIST);
             PhSetListViewStyle(IconListViewHandle, FALSE, TRUE);
             ListView_SetExtendedListViewStyleEx(IconListViewHandle, LVS_EX_CHECKBOXES, LVS_EX_CHECKBOXES);
-            PhAddListViewColumn(IconListViewHandle, 0, 0, 0, LVCFMT_LEFT, 230, L"Name");
+            PhAddListViewColumn(IconListViewHandle, 0, 0, 0, LVCFMT_LEFT, 230, PhTr(L"Name"));
             PhSetExtendedListView(IconListViewHandle);
             ListView_EnableGroupView(IconListViewHandle, TRUE);
-            PhAddListViewGroup(IconListViewHandle, PH_OPTIONS_TRAY_ICON_GROUP_NOTIFICATIONS, L"Notifications");
-            PhAddListViewGroup(IconListViewHandle, PH_OPTIONS_TRAY_ICON_GROUP_TRAY_ICONS, L"Tray icons");
+            PhAddListViewGroup(IconListViewHandle, PH_OPTIONS_TRAY_ICON_GROUP_NOTIFICATIONS, PhTr(L"Notifications"));
+            PhAddListViewGroup(IconListViewHandle, PH_OPTIONS_TRAY_ICON_GROUP_TRAY_ICONS, PhTr(L"Tray icons"));
 
             for (ULONG i = 0; i < RTL_NUMBER_OF(TrayIconNotifyItems); i++)
             {
@@ -4358,7 +4324,7 @@ INT_PTR CALLBACK PhpOptionsTrayIconDlgProc(
                     IconListViewHandle,
                     PH_OPTIONS_TRAY_ICON_GROUP_NOTIFICATIONS,
                     MAXINT,
-                    TrayIconNotifyItems[i].Name,
+                    PhTr(TrayIconNotifyItems[i].Name),
                     &TrayIconNotifyItems[i]
                     );
                 ListView_SetCheckState(IconListViewHandle, lvItemIndex, !!(notifyMask & TrayIconNotifyItems[i].Bit));
@@ -4373,7 +4339,7 @@ INT_PTR CALLBACK PhpOptionsTrayIconDlgProc(
                     IconListViewHandle,
                     PH_OPTIONS_TRAY_ICON_GROUP_TRAY_ICONS,
                     MAXINT,
-                    icon->Text,
+                    PhTr(icon->Text),
                     icon
                     );
                 ListView_SetCheckState(IconListViewHandle, lvItemIndex, !!(icon->Flags & PH_NF_ICON_ENABLED));

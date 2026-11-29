@@ -19,4 +19,8 @@ VOID PhInitializeAppLocalization(
     VOID
     );
 
+VOID PhTranslateDialog(
+    _In_ HWND WindowHandle
+    );
+
 #endif

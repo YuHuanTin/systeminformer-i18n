@@ -171,6 +171,21 @@
         }
       ]
     },
+    "EnableCustomPopupMenus": {
+      "description": "Boolean-like flag stored as '0' or '1'.\n\nSetting: Uses custom popup menus when enabled. Uses Windows popup menus when disabled.",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
     "EnableCycleCpuUsage": {
       "description": "Boolean-like flag stored as '0' or '1'.\n\nSetting: Calculates CPU usage based on CPU cycles consumed rather than time intervals, providing more accurate usage data.",
       "anyOf": [

@@ -5,6 +5,7 @@
  */
 
 #include <phapp.h>
+#include <guisup.h>
 #include <i18n.h>
 #include <localization.h>
 #include <phsettings.h>
@@ -68,4 +69,42 @@ VOID PhInitializeAppLocalization(
 
     PhFreeLibraryAsImageResource(module);
 #endif
+}
+
+static VOID PhpTranslateDialogControl(
+    _In_ HWND WindowHandle
+    )
+{
+    PPH_STRING text = PhGetWindowText(WindowHandle);
+
+    if (!text)
+        return;
+
+    PCWSTR translated = PhTr(text->Buffer);
+
+    if (translated != text->Buffer)
+        PhSetWindowText(WindowHandle, translated);
+
+    PhDereferenceObject(text);
+}
+
+VOID PhTranslateDialog(
+    _In_ HWND WindowHandle
+    )
+{
+    if (!WindowHandle || !PhIsLocalizationLoaded())
+        return;
+
+    PhpTranslateDialogControl(WindowHandle);
+
+    for (HWND child = GetWindow(WindowHandle, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT))
+    {
+        WCHAR className[32];
+
+        if (!GetClassName(child, className, RTL_NUMBER_OF(className)) ||
+            (_wcsicmp(className, L"Button") != 0 && _wcsicmp(className, L"Static") != 0))
+            continue;
+
+        PhpTranslateDialogControl(child);
+    }
 }

@@ -11,6 +11,7 @@
  */
 
 #include <phapp.h>
+#include <i18n.h>
 
 #include <cpysave.h>
 #include <emenu.h>
@@ -2209,7 +2210,6 @@ BOOLEAN PhInsertCopyCellEMenuItem(
     PPH_STRING escapedText;
     PPH_STRING menuItemText;
     PPH_EMENU_ITEM copyCellItem;
-    PH_FORMAT format[3];
 
     if (!Column)
         return FALSE;
@@ -2221,11 +2221,11 @@ BOOLEAN PhInsertCopyCellEMenuItem(
 
     PhInitializeStringRefLongHint(&columnText, Column->Text);
     escapedText = PhEscapeStringForMenuPrefix(&columnText);
-    PhInitFormatS(&format[0], L"Copy \""); // Copy \"%s\"
-    PhInitFormatSR(&format[1], escapedText->sr);
-    PhInitFormatS(&format[2], L"\"");
-    menuItemText = PhFormat(format, RTL_NUMBER_OF(format), 0);
+    menuItemText = PhFormatString(PhTr(L"Copy \"%s\""), escapedText->Buffer); // Copy \"%s\"
     PhDereferenceObject(escapedText);
+
+    if (!menuItemText)
+        return FALSE;
 
     context = PhAllocate(sizeof(PH_COPY_CELL_CONTEXT));
     context->TreeNewHandle = TreeNewHandle;
@@ -2323,7 +2323,6 @@ BOOLEAN PhInsertCopyListViewEMenuItem(
     LVHITTESTINFO lvHitInfo;
     HDITEM headerItem;
     HWND headerHandle;
-    PH_FORMAT format[3];
     WCHAR headerText[MAX_PATH] = L"";
 
     if (!PhGetClientPos(ListViewHandle, &location))
@@ -2355,11 +2354,11 @@ BOOLEAN PhInsertCopyListViewEMenuItem(
     indexInParent++;
 
     escapedText = PhEscapeStringForMenuPrefix(&columnText);
-    PhInitFormatS(&format[0], L"Copy \""); // Copy \"%s\"
-    PhInitFormatSR(&format[1], escapedText->sr);
-    PhInitFormatS(&format[2], L"\"");
-    menuItemText = PhFormat(format, RTL_NUMBER_OF(format), 0);
+    menuItemText = PhFormatString(PhTr(L"Copy \"%s\""), escapedText->Buffer); // Copy \"%s\"
     PhDereferenceObject(escapedText);
+
+    if (!menuItemText)
+        return FALSE;
 
     context = PhAllocate(sizeof(PH_COPY_ITEM_CONTEXT));
     context->ListViewHandle = ListViewHandle;

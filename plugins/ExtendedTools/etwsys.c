@@ -249,12 +249,12 @@ BOOLEAN EtpDiskSysInfoSectionCallback(
             PPH_SYSINFO_DRAW_PANEL drawPanel = Parameter1;
             PH_FORMAT format[4];
 
-            drawPanel->Title = PhCreateString(L"Disk");
+            drawPanel->Title = PhCreateString(PhTr(L"Disk"));
 
             // R: %s\nW: %s
-            PhInitFormatS(&format[0], L"R: ");
+            PhInitFormatS(&format[0], PhTrC(L"Disk activity", L"R: "));
             PhInitFormatSize(&format[1], EtDiskReadDelta.Delta);
-            PhInitFormatS(&format[2], L"\nW: ");
+            PhInitFormatS(&format[2], PhTr(L"\nW: "));
             PhInitFormatSize(&format[3], EtDiskWriteDelta.Delta);
 
             drawPanel->SubTitle = PhFormat(format, RTL_NUMBER_OF(format), 0);
@@ -1145,12 +1145,12 @@ BOOLEAN EtpNetworkSysInfoSectionCallback(
             PPH_SYSINFO_DRAW_PANEL drawPanel = Parameter1;
             PH_FORMAT format[4];
 
-            drawPanel->Title = PhCreateString(L"Network");
+            drawPanel->Title = PhCreateString(PhTr(L"Network"));
 
             // R: %s\nS: %s
-            PhInitFormatS(&format[0], L"R: ");
+            PhInitFormatS(&format[0], PhTrC(L"Network activity", L"R: "));
             PhInitFormatSize(&format[1], EtNetworkReceiveDelta.Delta);
-            PhInitFormatS(&format[2], L"\nS: ");
+            PhInitFormatS(&format[2], PhTr(L"\nS: "));
             PhInitFormatSize(&format[3], EtNetworkSendDelta.Delta);
 
             drawPanel->SubTitle = PhFormat(format, RTL_NUMBER_OF(format), 0);

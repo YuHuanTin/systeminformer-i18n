@@ -12,6 +12,7 @@
 #include "agenttools.h"
 
 #include <trace.h>
+#include <i18n.h>
 
 _Function_class_(PH_CALLBACK_FUNCTION)
 VOID NTAPI LoadCallback(
@@ -71,8 +72,8 @@ LOGICAL DllMain(
             if (!PluginInstance)
                 return FALSE;
 
-            info->DisplayName = L"Agent Tools";
-            info->Description = L"Exposes System Informer's process data and actions to AI agents over the Model Context Protocol.";
+            info->DisplayName = PhTr(L"Agent Tools");
+            info->Description = PhTr(L"Exposes System Informer's process data and actions to AI agents over the Model Context Protocol.");
 
             PhRegisterCallback(
                 PhGetPluginCallback(PluginInstance, PluginCallbackLoad),

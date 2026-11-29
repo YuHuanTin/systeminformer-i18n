@@ -11,58 +11,59 @@
  */
 
 #include <ph.h>
+#include <i18n.h>
 #include <subprocesstag.h>
 #include <svcsup.h>
 #include <mapldr.h>
 #include <ntsam.h>
 #include <lsamsup.h>
 
-static CONST PH_STRINGREF PhpServiceUnknownString = PH_STRINGREF_INIT(L"Unknown");
+static CONST PH_STRINGREF PhpServiceUnknownString = PH_STRINGREF_INIT(PhTrLiteral(L"Unknown"));
 
 static CONST PH_KEY_VALUE_PAIR PhpServiceStatePairs[] =
 {
-    SIP(SREF(L"Unknown"), 0),
-    SIP(SREF(L"Stopped"), SERVICE_STOPPED),
-    SIP(SREF(L"Start pending"), SERVICE_START_PENDING),
-    SIP(SREF(L"Stop pending"), SERVICE_STOP_PENDING),
-    SIP(SREF(L"Running"), SERVICE_RUNNING),
-    SIP(SREF(L"Continue pending"), SERVICE_CONTINUE_PENDING),
-    SIP(SREF(L"Pause pending"), SERVICE_PAUSE_PENDING),
-    SIP(SREF(L"Paused"), SERVICE_PAUSED)
+    SIP(SREF(PhTrLiteral(L"Unknown")), 0),
+    SIP(SREF(PhTrLiteral(L"Stopped")), SERVICE_STOPPED),
+    SIP(SREF(PhTrLiteral(L"Start pending")), SERVICE_START_PENDING),
+    SIP(SREF(PhTrLiteral(L"Stop pending")), SERVICE_STOP_PENDING),
+    SIP(SREF(PhTrLiteral(L"Running")), SERVICE_RUNNING),
+    SIP(SREF(PhTrLiteral(L"Continue pending")), SERVICE_CONTINUE_PENDING),
+    SIP(SREF(PhTrLiteral(L"Pause pending")), SERVICE_PAUSE_PENDING),
+    SIP(SREF(PhTrLiteral(L"Paused")), SERVICE_PAUSED)
 };
 
 static CONST PH_KEY_VALUE_PAIR PhpServiceTypePairs[] =
 {
-    SIP(SREF(L"Unknown"), 0),
-    SIP(SREF(L"Driver"), SERVICE_KERNEL_DRIVER),
-    SIP(SREF(L"FS driver"), SERVICE_FILE_SYSTEM_DRIVER),
-    SIP(SREF(L"Own process"), SERVICE_WIN32_OWN_PROCESS),
-    SIP(SREF(L"Share process"), SERVICE_WIN32_SHARE_PROCESS),
-    SIP(SREF(L"Own interactive process"), SERVICE_WIN32_OWN_PROCESS | SERVICE_INTERACTIVE_PROCESS),
-    SIP(SREF(L"Share interactive process"), SERVICE_WIN32_SHARE_PROCESS | SERVICE_INTERACTIVE_PROCESS),
-    SIP(SREF(L"User own process"), SERVICE_USER_OWN_PROCESS),
-    SIP(SREF(L"User own process (instance)"), SERVICE_USER_OWN_PROCESS | SERVICE_USERSERVICE_INSTANCE),
-    SIP(SREF(L"User share process"), SERVICE_USER_SHARE_PROCESS),
-    SIP(SREF(L"User share process (instance)"), SERVICE_USER_SHARE_PROCESS | SERVICE_USERSERVICE_INSTANCE),
-    SIP(SREF(L"Package own process"), SERVICE_PKG_SERVICE | SERVICE_WIN32_OWN_PROCESS),
-    SIP(SREF(L"Package share process"), SERVICE_PKG_SERVICE | SERVICE_WIN32_SHARE_PROCESS),
+    SIP(SREF(PhTrLiteral(L"Unknown")), 0),
+    SIP(SREF(PhTrLiteral(L"Driver")), SERVICE_KERNEL_DRIVER),
+    SIP(SREF(PhTrLiteral(L"FS driver")), SERVICE_FILE_SYSTEM_DRIVER),
+    SIP(SREF(PhTrLiteral(L"Own process")), SERVICE_WIN32_OWN_PROCESS),
+    SIP(SREF(PhTrLiteral(L"Share process")), SERVICE_WIN32_SHARE_PROCESS),
+    SIP(SREF(PhTrLiteral(L"Own interactive process")), SERVICE_WIN32_OWN_PROCESS | SERVICE_INTERACTIVE_PROCESS),
+    SIP(SREF(PhTrLiteral(L"Share interactive process")), SERVICE_WIN32_SHARE_PROCESS | SERVICE_INTERACTIVE_PROCESS),
+    SIP(SREF(PhTrLiteral(L"User own process")), SERVICE_USER_OWN_PROCESS),
+    SIP(SREF(PhTrLiteral(L"User own process (instance)")), SERVICE_USER_OWN_PROCESS | SERVICE_USERSERVICE_INSTANCE),
+    SIP(SREF(PhTrLiteral(L"User share process")), SERVICE_USER_SHARE_PROCESS),
+    SIP(SREF(PhTrLiteral(L"User share process (instance)")), SERVICE_USER_SHARE_PROCESS | SERVICE_USERSERVICE_INSTANCE),
+    SIP(SREF(PhTrLiteral(L"Package own process")), SERVICE_PKG_SERVICE | SERVICE_WIN32_OWN_PROCESS),
+    SIP(SREF(PhTrLiteral(L"Package share process")), SERVICE_PKG_SERVICE | SERVICE_WIN32_SHARE_PROCESS),
 };
 
 static CONST PH_KEY_VALUE_PAIR PhpServiceStartTypePairs[] =
 {
-    SIP(SREF(L"Boot start"), SERVICE_BOOT_START),
-    SIP(SREF(L"System start"), SERVICE_SYSTEM_START),
-    SIP(SREF(L"Auto start"), SERVICE_AUTO_START),
-    SIP(SREF(L"Demand start"), SERVICE_DEMAND_START),
-    SIP(SREF(L"Disabled"), SERVICE_DISABLED),
+    SIP(SREF(PhTrLiteral(L"Boot start")), SERVICE_BOOT_START),
+    SIP(SREF(PhTrLiteral(L"System start")), SERVICE_SYSTEM_START),
+    SIP(SREF(PhTrLiteral(L"Auto start")), SERVICE_AUTO_START),
+    SIP(SREF(PhTrLiteral(L"Demand start")), SERVICE_DEMAND_START),
+    SIP(SREF(PhTrLiteral(L"Disabled")), SERVICE_DISABLED),
 };
 
 static CONST PH_KEY_VALUE_PAIR PhpServiceErrorControlPairs[] =
 {
-    SIP(SREF(L"Ignore"), SERVICE_ERROR_IGNORE),
-    SIP(SREF(L"Normal"), SERVICE_ERROR_NORMAL),
-    SIP(SREF(L"Severe"), SERVICE_ERROR_SEVERE),
-    SIP(SREF(L"Critical"), SERVICE_ERROR_CRITICAL)
+    SIP(SREF(PhTrLiteral(L"Ignore")), SERVICE_ERROR_IGNORE),
+    SIP(SREF(PhTrLiteral(L"Normal")), SERVICE_ERROR_NORMAL),
+    SIP(SREF(PhTrLiteral(L"Severe")), SERVICE_ERROR_SEVERE),
+    SIP(SREF(PhTrLiteral(L"Critical")), SERVICE_ERROR_CRITICAL)
 };
 
 CONST PPH_STRINGREF PhServiceTypeStrings[] =

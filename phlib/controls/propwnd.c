@@ -9,6 +9,7 @@
  */
 
 #include <ph.h>
+#include <i18n.h>
 #include <guisup.h>
 #include <guisupp.h>
 #include <tabnew.h>
@@ -1086,7 +1087,7 @@ LRESULT CALLBACK PhPropSheetNewWndProc(
             {
                 context->CloseButton = PhCreateWindow(
                     WC_BUTTON,
-                    L"Close",
+                    PhTr(L"Close"),
                     WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_TABSTOP | BS_PUSHBUTTON,
                     buttonRect.left,
                     buttonRect.top,
@@ -1126,7 +1127,7 @@ LRESULT CALLBACK PhPropSheetNewWndProc(
                     PPH_PROPSHEETNEW_PAGE page = &context->Pages[i];
                     PH_TABNEW_INSERTITEM item;
 
-                    item.Text = (PWSTR)page->Name;
+                    item.Text = (PWSTR)PhTr(page->Name);
                     item.ImageIndex = -1;
                     item.Param = (LPARAM)page;
 

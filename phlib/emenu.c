@@ -15,6 +15,8 @@
 #include <guisup.h>
 #include <i18n.h>
 
+LONG PhEnableCustomPopupMenus = TRUE;
+
 static const PH_FLAG_MAPPING EMenuTypeMappings[] =
 {
     { PH_EMENU_MENUBARBREAK, MFT_MENUBARBREAK },
@@ -850,7 +852,8 @@ PPH_EMENU_ITEM PhShowEMenu(
     // Prefer the DirectComposition menu. It returns FALSE without showing anything
     // when it can't render this menu or initialize its devices, so fall back to
     // the native menu in that case.
-    if (!PhShowEMenuDX(Menu, WindowHandle, Flags, Align, (LONG)X, (LONG)Y, PhEnableThemeSupport, &selectedItem))
+    if (!ReadNoFence(&PhEnableCustomPopupMenus) ||
+        !PhShowEMenuDX(Menu, WindowHandle, Flags, Align, (LONG)X, (LONG)Y, PhEnableThemeSupport, &selectedItem))
     {
         selectedItem = PhpShowEMenuTrackPopupMenu(Menu, WindowHandle, Flags, Align, X, Y);
     }

@@ -748,7 +748,7 @@ CONST AT_TOOL AtTools[] =
 {
     // processes
     {
-        "list_processes", L"List processes", AtTierRead, AtActionListProcesses,
+        "list_processes", PhTrLiteral(L"List processes"), AtTierRead, AtActionListProcesses,
         SETTING_NAME_TOOL_ACCESS(L"list_processes"), SETTING_NAME_TOOL_CONFIRM(L"list_processes"),
         "{\"name\":\"list_processes\",\"title\":\"List processes\","
         "\"description\":\"Lists running processes from System Informer's provider cache. Filters are ANDed. "
@@ -779,7 +779,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List processes", AT_READ_HINTS) "}"
     },
     {
-        "get_process", L"Get process details", AtTierRead, AtActionGetProcess,
+        "get_process", PhTrLiteral(L"Get process details"), AtTierRead, AtActionGetProcess,
         SETTING_NAME_TOOL_ACCESS(L"get_process"), SETTING_NAME_TOOL_CONFIRM(L"get_process"),
         "{\"name\":\"get_process\",\"title\":\"Get process details\","
         "\"description\":\"Returns detail for one process from System Informer's provider cache: command line, image path, "
@@ -935,7 +935,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get process details", AT_READ_HINTS) "}"
     },
     {
-        "get_process_history", L"Get process history", AtTierRead, AtActionGetProcessHistory,
+        "get_process_history", PhTrLiteral(L"Get process history"), AtTierRead, AtActionGetProcessHistory,
         SETTING_NAME_TOOL_ACCESS(L"get_process_history"), SETTING_NAME_TOOL_CONFIRM(L"get_process_history"),
         "{\"name\":\"get_process_history\",\"title\":\"Get process history\","
         "\"description\":\"What one process has been doing over the last window_seconds, from System Informer's own "
@@ -977,7 +977,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get process history", AT_READ_HINTS) "}"
     },
     {
-        "rank_processes", L"Rank processes by recent activity", AtTierRead, AtActionRankProcesses,
+        "rank_processes", PhTrLiteral(L"Rank processes by recent activity"), AtTierRead, AtActionRankProcesses,
         SETTING_NAME_TOOL_ACCESS(L"rank_processes"), SETTING_NAME_TOOL_CONFIRM(L"rank_processes"),
         "{\"name\":\"rank_processes\",\"title\":\"Rank processes by recent activity\","
         "\"description\":\"The processes that have used the most of something over the last window_seconds, from "
@@ -1017,7 +1017,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Rank processes by recent activity", AT_READ_HINTS) "}"
     },
     {
-        "list_recent_events", L"List recent events", AtTierRead, AtActionListRecentEvents,
+        "list_recent_events", PhTrLiteral(L"List recent events"), AtTierRead, AtActionListRecentEvents,
         SETTING_NAME_TOOL_ACCESS(L"list_recent_events"), SETTING_NAME_TOOL_CONFIRM(L"list_recent_events"),
         "{\"name\":\"list_recent_events\",\"title\":\"List recent events\","
         "\"description\":\"Processes that started or exited, services that changed state, and devices that arrived or "
@@ -1056,7 +1056,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List recent events", AT_READ_HINTS) "}"
     },
     {
-        "list_recent_process_exits", L"List recent process exits", AtTierRead, AtActionListRecentProcessExits,
+        "list_recent_process_exits", PhTrLiteral(L"List recent process exits"), AtTierRead, AtActionListRecentProcessExits,
         SETTING_NAME_TOOL_ACCESS(L"list_recent_process_exits"), SETTING_NAME_TOOL_CONFIRM(L"list_recent_process_exits"),
         "{\"name\":\"list_recent_process_exits\",\"title\":\"List recent process exits\","
         "\"description\":\"Processes that have exited, newest first, with what they were: command line, image path, "
@@ -1093,7 +1093,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List recent process exits", AT_READ_HINTS) "}"
     },
     {
-        "get_process_mitigations", L"Get process mitigations", AtTierRead, AtActionGetProcessMitigations,
+        "get_process_mitigations", PhTrLiteral(L"Get process mitigations"), AtTierRead, AtActionGetProcessMitigations,
         SETTING_NAME_TOOL_ACCESS(L"get_process_mitigations"), SETTING_NAME_TOOL_CONFIRM(L"get_process_mitigations"),
         "{\"name\":\"get_process_mitigations\",\"title\":\"Get process mitigations\","
         "\"description\":\"The exploit mitigations a process is running with, asked of the process itself: ASLR, "
@@ -1127,7 +1127,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get process mitigations", AT_READ_HINTS) "}"
     },
     {
-        "get_process_modules", L"List process modules", AtTierRead, AtActionGetProcessModules,
+        "get_process_modules", PhTrLiteral(L"List process modules"), AtTierRead, AtActionGetProcessModules,
         SETTING_NAME_TOOL_ACCESS(L"get_process_modules"), SETTING_NAME_TOOL_CONFIRM(L"get_process_modules"),
         "{\"name\":\"get_process_modules\",\"title\":\"List process modules\","
         "\"description\":\"Lists the modules (DLLs) loaded in a process, optionally with mapped files. Addresses are hexadecimal strings. "
@@ -1174,7 +1174,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List process modules", AT_READ_HINTS) "}"
     },
     {
-        "get_process_threads", L"List process threads", AtTierRead, AtActionGetProcessThreads,
+        "get_process_threads", PhTrLiteral(L"List process threads"), AtTierRead, AtActionGetProcessThreads,
         SETTING_NAME_TOOL_ACCESS(L"get_process_threads"), SETTING_NAME_TOOL_CONFIRM(L"get_process_threads"),
         "{\"name\":\"get_process_threads\",\"title\":\"List process threads\","
         "\"description\":\"Lists the threads of a process with state, wait reason, priorities, times and start address. tid together "
@@ -1225,7 +1225,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List process threads", AT_READ_HINTS) "}"
     },
     {
-        "get_process_handles", L"List process handles", AtTierRead, AtActionGetProcessHandles,
+        "get_process_handles", PhTrLiteral(L"List process handles"), AtTierRead, AtActionGetProcessHandles,
         SETTING_NAME_TOOL_ACCESS(L"get_process_handles"), SETTING_NAME_TOOL_CONFIRM(L"get_process_handles"),
         "{\"name\":\"get_process_handles\",\"title\":\"List process handles\","
         "\"description\":\"Lists the handles of a process by type with the granted access and attributes, plus a count per type. "
@@ -1247,7 +1247,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List process handles", AT_READ_HINTS) "}"
     },
     {
-        "get_process_memory_regions", L"List process memory regions", AtTierRead, AtActionGetProcessMemoryRegions,
+        "get_process_memory_regions", PhTrLiteral(L"List process memory regions"), AtTierRead, AtActionGetProcessMemoryRegions,
         SETTING_NAME_TOOL_ACCESS(L"get_process_memory_regions"), SETTING_NAME_TOOL_CONFIRM(L"get_process_memory_regions"),
         "{\"name\":\"get_process_memory_regions\",\"title\":\"List process memory regions\","
         "\"description\":\"Lists the virtual memory regions of a process (state, protection, type, size, what the region is used for: "
@@ -1336,7 +1336,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get process token", AT_READ_HINTS) "}"
     },
     {
-        "get_process_windows", L"List process windows", AtTierRead, AtActionGetProcessWindows,
+        "get_process_windows", PhTrLiteral(L"List process windows"), AtTierRead, AtActionGetProcessWindows,
         SETTING_NAME_TOOL_ACCESS(L"get_process_windows"), SETTING_NAME_TOOL_CONFIRM(L"get_process_windows"),
         "{\"name\":\"get_process_windows\",\"title\":\"List process windows\","
         "\"description\":\"Lists the top-level windows owned by a process on the current desktop: handle, title, class, visibility, "
@@ -1455,7 +1455,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Find handles", AT_READ_HINTS) "}"
     },
     {
-        "find_modules", L"Find modules", AtTierRead, AtActionFindModules,
+        "find_modules", PhTrLiteral(L"Find modules"), AtTierRead, AtActionFindModules,
         SETTING_NAME_TOOL_ACCESS(L"find_modules"), SETTING_NAME_TOOL_CONFIRM(L"find_modules"),
         "{\"name\":\"find_modules\",\"title\":\"Find modules\","
         "\"description\":\"Searches every process for a loaded module, mapped image or mapped file, which is how "
@@ -1503,7 +1503,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Find modules", AT_READ_HINTS) "}"
     },
     {
-        "get_file_users", L"Find who is using a file", AtTierRead, AtActionGetFileUsers,
+        "get_file_users", PhTrLiteral(L"Find who is using a file"), AtTierRead, AtActionGetFileUsers,
         SETTING_NAME_TOOL_ACCESS(L"get_file_users"), SETTING_NAME_TOOL_CONFIRM(L"get_file_users"),
         "{\"name\":\"get_file_users\",\"title\":\"Find who is using a file\","
         "\"description\":\"Which processes are using one file, which is the question behind why a file cannot be "
@@ -1541,7 +1541,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Find who is using a file", AT_READ_HINTS) "}"
     },
     {
-        "list_object_directory", L"List the object namespace", AtTierRead, AtActionListObjectDirectory,
+        "list_object_directory", PhTrLiteral(L"List the object namespace"), AtTierRead, AtActionListObjectDirectory,
         SETTING_NAME_TOOL_ACCESS(L"list_object_directory"), SETTING_NAME_TOOL_CONFIRM(L"list_object_directory"),
         "{\"name\":\"list_object_directory\",\"title\":\"List the object namespace\","
         "\"description\":\"Lists a directory of the kernel object namespace, the tree the system keeps its named "
@@ -1577,7 +1577,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List the object namespace", AT_READ_HINTS) "}"
     },
     {
-        "get_object_info", L"Get object info", AtTierRead, AtActionGetObjectInfo,
+        "get_object_info", PhTrLiteral(L"Get object info"), AtTierRead, AtActionGetObjectInfo,
         SETTING_NAME_TOOL_ACCESS(L"get_object_info"), SETTING_NAME_TOOL_CONFIRM(L"get_object_info"),
         "{\"name\":\"get_object_info\",\"title\":\"Get object info\","
         "\"description\":\"Describes one named kernel object, given the path list_object_directory or find_handles "
@@ -1811,7 +1811,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get handle details", AT_READ_HINTS) "}"
     },
     {
-        "list_named_pipes", L"List named pipes", AtTierRead, AtActionListNamedPipes,
+        "list_named_pipes", PhTrLiteral(L"List named pipes"), AtTierRead, AtActionListNamedPipes,
         SETTING_NAME_TOOL_ACCESS(L"list_named_pipes"), SETTING_NAME_TOOL_CONFIRM(L"list_named_pipes"),
         "{\"name\":\"list_named_pipes\",\"title\":\"List named pipes\","
         "\"description\":\"Lists every named pipe on the machine: what services and applications are listening for "
@@ -2210,7 +2210,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Search process strings", AT_READ_HINTS) "}"
     },
     {
-        "get_process_unloaded_modules", L"Get unloaded modules", AtTierRead, AtActionGetProcessUnloadedModules,
+        "get_process_unloaded_modules", PhTrLiteral(L"Get unloaded modules"), AtTierRead, AtActionGetProcessUnloadedModules,
         SETTING_NAME_TOOL_ACCESS(L"get_process_unloaded_modules"), SETTING_NAME_TOOL_CONFIRM(L"get_process_unloaded_modules"),
         "{\"name\":\"get_process_unloaded_modules\",\"title\":\"Get unloaded modules\","
         "\"description\":\"The modules a process has unloaded. ntdll keeps a small ring of these, and it outlives "
@@ -2382,7 +2382,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get process job", AT_READ_HINTS) "}"
     },
     {
-        "terminate_process", L"Terminate process", AtTierWrite, AtActionTerminateProcess,
+        "terminate_process", PhTrLiteral(L"Terminate process"), AtTierWrite, AtActionTerminateProcess,
         SETTING_NAME_TOOL_ACCESS(L"terminate_process"), SETTING_NAME_TOOL_CONFIRM(L"terminate_process"),
         "{\"name\":\"terminate_process\",\"title\":\"Terminate process\","
         "\"description\":\"Terminates a process. " AT_WRITE_NOTE "\","
@@ -2391,7 +2391,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Terminate process", AT_DESTRUCTIVE_HINTS) "}"
     },
     {
-        "suspend_process", L"Suspend process", AtTierWrite, AtActionSuspendProcess,
+        "suspend_process", PhTrLiteral(L"Suspend process"), AtTierWrite, AtActionSuspendProcess,
         SETTING_NAME_TOOL_ACCESS(L"suspend_process"), SETTING_NAME_TOOL_CONFIRM(L"suspend_process"),
         "{\"name\":\"suspend_process\",\"title\":\"Suspend process\","
         "\"description\":\"Suspends every thread of a process. " AT_WRITE_NOTE "\","
@@ -2400,7 +2400,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Suspend process", AT_WRITE_COUNTED_HINTS) "}"
     },
     {
-        "resume_process", L"Resume process", AtTierWrite, AtActionResumeProcess,
+        "resume_process", PhTrLiteral(L"Resume process"), AtTierWrite, AtActionResumeProcess,
         SETTING_NAME_TOOL_ACCESS(L"resume_process"), SETTING_NAME_TOOL_CONFIRM(L"resume_process"),
         "{\"name\":\"resume_process\",\"title\":\"Resume process\","
         "\"description\":\"Resumes a suspended process. " AT_WRITE_NOTE "\","
@@ -2409,7 +2409,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Resume process", AT_WRITE_HINTS) "}"
     },
     {
-        "set_process_priority", L"Set process priority", AtTierWrite, AtActionSetProcessPriority,
+        "set_process_priority", PhTrLiteral(L"Set process priority"), AtTierWrite, AtActionSetProcessPriority,
         SETTING_NAME_TOOL_ACCESS(L"set_process_priority"), SETTING_NAME_TOOL_CONFIRM(L"set_process_priority"),
         "{\"name\":\"set_process_priority\",\"title\":\"Set process priority class\","
         "\"description\":\"Sets the scheduling priority class of a process. " AT_WRITE_NOTE "\","
@@ -2425,7 +2425,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Set process priority class", AT_WRITE_HINTS) "}"
     },
     {
-        "freeze_process", L"Freeze a process", AtTierWrite, AtActionFreezeProcess,
+        "freeze_process", PhTrLiteral(L"Freeze a process"), AtTierWrite, AtActionFreezeProcess,
         SETTING_NAME_TOOL_ACCESS(L"freeze_process"), SETTING_NAME_TOOL_CONFIRM(L"freeze_process"),
         "{\"name\":\"freeze_process\",\"title\":\"Freeze a process\","
         "\"description\":\"Freezes a process: every thread stops, and unlike suspend_process the freeze is held "
@@ -2448,7 +2448,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Freeze a process", AT_WRITE_HINTS) "}"
     },
     {
-        "thaw_process", L"Thaw a process", AtTierWrite, AtActionThawProcess,
+        "thaw_process", PhTrLiteral(L"Thaw a process"), AtTierWrite, AtActionThawProcess,
         SETTING_NAME_TOOL_ACCESS(L"thaw_process"), SETTING_NAME_TOOL_CONFIRM(L"thaw_process"),
         "{\"name\":\"thaw_process\",\"title\":\"Thaw a process\","
         "\"description\":\"Ends a freeze this System Informer is holding. It can only undo a freeze made here: a "
@@ -2467,7 +2467,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Thaw a process", AT_WRITE_HINTS) "}"
     },
     {
-        "empty_process_working_set", L"Empty a process working set", AtTierWrite, AtActionEmptyProcessWorkingSet,
+        "empty_process_working_set", PhTrLiteral(L"Empty a process working set"), AtTierWrite, AtActionEmptyProcessWorkingSet,
         SETTING_NAME_TOOL_ACCESS(L"empty_process_working_set"), SETTING_NAME_TOOL_CONFIRM(L"empty_process_working_set"),
         "{\"name\":\"empty_process_working_set\",\"title\":\"Empty a process working set\","
         "\"description\":\"Pushes a process's pages out of physical memory. THIS DOES NOT FREE MEMORY, and the "
@@ -2489,7 +2489,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Empty a process working set", AT_WRITE_HINTS) "}"
     },
     {
-        "set_process_page_priority", L"Set process page priority", AtTierWrite, AtActionSetProcessPagePriority,
+        "set_process_page_priority", PhTrLiteral(L"Set process page priority"), AtTierWrite, AtActionSetProcessPagePriority,
         SETTING_NAME_TOOL_ACCESS(L"set_process_page_priority"), SETTING_NAME_TOOL_CONFIRM(L"set_process_page_priority"),
         "{\"name\":\"set_process_page_priority\",\"title\":\"Set process page priority\","
         "\"description\":\"Sets the memory priority of a process, which decides whose pages are trimmed first "
@@ -2513,7 +2513,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Set process page priority", AT_WRITE_HINTS) "}"
     },
     {
-        "set_process_affinity", L"Set process affinity", AtTierWrite, AtActionSetProcessAffinity,
+        "set_process_affinity", PhTrLiteral(L"Set process affinity"), AtTierWrite, AtActionSetProcessAffinity,
         SETTING_NAME_TOOL_ACCESS(L"set_process_affinity"), SETTING_NAME_TOOL_CONFIRM(L"set_process_affinity"),
         "{\"name\":\"set_process_affinity\",\"title\":\"Set which processors a process may run on\","
         "\"description\":\"Restricts a process to a set of processors. Bit 0 is processor 0, so 0x3 is the first "
@@ -2539,7 +2539,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Set which processors a process may run on", AT_WRITE_HINTS) "}"
     },
     {
-        "set_process_io_priority", L"Set process I/O priority", AtTierWrite, AtActionSetProcessIoPriority,
+        "set_process_io_priority", PhTrLiteral(L"Set process I/O priority"), AtTierWrite, AtActionSetProcessIoPriority,
         SETTING_NAME_TOOL_ACCESS(L"set_process_io_priority"), SETTING_NAME_TOOL_CONFIRM(L"set_process_io_priority"),
         "{\"name\":\"set_process_io_priority\",\"title\":\"Set process I/O priority\","
         "\"description\":\"Sets the I/O priority hint of a process. " AT_WRITE_NOTE "\","
@@ -2555,7 +2555,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Set process I/O priority", AT_WRITE_HINTS) "}"
     },
     {
-        "create_process_minidump", L"Write process memory dump", AtTierWrite, AtActionCreateProcessMinidump,
+        "create_process_minidump", PhTrLiteral(L"Write process memory dump"), AtTierWrite, AtActionCreateProcessMinidump,
         SETTING_NAME_TOOL_ACCESS(L"create_process_minidump"), SETTING_NAME_TOOL_CONFIRM(L"create_process_minidump"),
         "{\"name\":\"create_process_minidump\",\"title\":\"Write process memory dump\","
         "\"description\":\"Writes a minidump of a process to a new file at an absolute path. The file is created by System Informer "
@@ -2576,7 +2576,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Write process memory dump", AT_WRITE_HINTS) "}"
     },
     {
-        "close_handle", L"Close handle", AtTierWrite, AtActionCloseHandle,
+        "close_handle", PhTrLiteral(L"Close handle"), AtTierWrite, AtActionCloseHandle,
         SETTING_NAME_TOOL_ACCESS(L"close_handle"), SETTING_NAME_TOOL_CONFIRM(L"close_handle"),
         "{\"name\":\"close_handle\",\"title\":\"Close handle in process\","
         "\"description\":\"Closes a handle inside another process. This can crash or corrupt the process; it is the tool for "
@@ -2598,7 +2598,7 @@ CONST AT_TOOL AtTools[] =
     },
     // threads
     {
-        "suspend_thread", L"Suspend thread", AtTierWrite, AtActionSuspendThread,
+        "suspend_thread", PhTrLiteral(L"Suspend thread"), AtTierWrite, AtActionSuspendThread,
         SETTING_NAME_TOOL_ACCESS(L"suspend_thread"), SETTING_NAME_TOOL_CONFIRM(L"suspend_thread"),
         "{\"name\":\"suspend_thread\",\"title\":\"Suspend thread\","
         "\"description\":\"Suspends one thread of a process. The thread must belong to pid. " AT_WRITE_NOTE "\","
@@ -2607,7 +2607,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Suspend thread", AT_WRITE_COUNTED_HINTS) "}"
     },
     {
-        "resume_thread", L"Resume thread", AtTierWrite, AtActionResumeThread,
+        "resume_thread", PhTrLiteral(L"Resume thread"), AtTierWrite, AtActionResumeThread,
         SETTING_NAME_TOOL_ACCESS(L"resume_thread"), SETTING_NAME_TOOL_CONFIRM(L"resume_thread"),
         "{\"name\":\"resume_thread\",\"title\":\"Resume thread\","
         "\"description\":\"Resumes one suspended thread of a process. The thread must belong to pid. " AT_WRITE_NOTE "\","
@@ -2616,7 +2616,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Resume thread", AT_WRITE_HINTS) "}"
     },
     {
-        "cancel_thread_io", L"Cancel thread I/O", AtTierWrite, AtActionCancelThreadIo,
+        "cancel_thread_io", PhTrLiteral(L"Cancel thread I/O"), AtTierWrite, AtActionCancelThreadIo,
         SETTING_NAME_TOOL_ACCESS(L"cancel_thread_io"), SETTING_NAME_TOOL_CONFIRM(L"cancel_thread_io"),
         "{\"name\":\"cancel_thread_io\",\"title\":\"Cancel a thread's synchronous I/O\","
         "\"description\":\"Unsticks a thread that is blocked in a synchronous read or write - a file on a share "
@@ -2638,7 +2638,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Cancel a thread's synchronous I/O", AT_DESTRUCTIVE_HINTS) "}"
     },
     {
-        "terminate_thread", L"Terminate thread", AtTierWrite, AtActionTerminateThread,
+        "terminate_thread", PhTrLiteral(L"Terminate thread"), AtTierWrite, AtActionTerminateThread,
         SETTING_NAME_TOOL_ACCESS(L"terminate_thread"), SETTING_NAME_TOOL_CONFIRM(L"terminate_thread"),
         "{\"name\":\"terminate_thread\",\"title\":\"Terminate thread\","
         "\"description\":\"Terminates one thread of a process, which can leave the process in an inconsistent state. The thread must "
@@ -2649,7 +2649,7 @@ CONST AT_TOOL AtTools[] =
     },
     // services
     {
-        "list_services", L"List services", AtTierRead, AtActionListServices,
+        "list_services", PhTrLiteral(L"List services"), AtTierRead, AtActionListServices,
         SETTING_NAME_TOOL_ACCESS(L"list_services"), SETTING_NAME_TOOL_CONFIRM(L"list_services"),
         "{\"name\":\"list_services\",\"title\":\"List services\","
         "\"description\":\"Lists services and kernel drivers registered with the service control manager, with state, start type, "
@@ -2677,7 +2677,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List services", AT_READ_HINTS) "}"
     },
     {
-        "get_service", L"Get service details", AtTierRead, AtActionGetService,
+        "get_service", PhTrLiteral(L"Get service details"), AtTierRead, AtActionGetService,
         SETTING_NAME_TOOL_ACCESS(L"get_service"), SETTING_NAME_TOOL_CONFIRM(L"get_service"),
         "{\"name\":\"get_service\",\"title\":\"Get service details\","
         "\"description\":\"Returns detail for one service: status, configuration (binary path, account, start type, delayed start, "
@@ -2721,7 +2721,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get service details", AT_READ_HINTS) "}"
     },
     {
-        "start_service", L"Start service", AtTierWrite, AtActionStartService,
+        "start_service", PhTrLiteral(L"Start service"), AtTierWrite, AtActionStartService,
         SETTING_NAME_TOOL_ACCESS(L"start_service"), SETTING_NAME_TOOL_CONFIRM(L"start_service"),
         "{\"name\":\"start_service\",\"title\":\"Start service\","
         "\"description\":\"Starts a service or driver. " AT_SERVICE_WRITE_NOTE "\","
@@ -2730,7 +2730,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Start service", AT_WRITE_HINTS) "}"
     },
     {
-        "pause_service", L"Pause service", AtTierWrite, AtActionPauseService,
+        "pause_service", PhTrLiteral(L"Pause service"), AtTierWrite, AtActionPauseService,
         SETTING_NAME_TOOL_ACCESS(L"pause_service"), SETTING_NAME_TOOL_CONFIRM(L"pause_service"),
         "{\"name\":\"pause_service\",\"title\":\"Pause service\","
         "\"description\":\"Pauses a service. MOST SERVICES CANNOT BE PAUSED: pausing is something a service has "
@@ -2744,7 +2744,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Pause service", AT_WRITE_HINTS) "}"
     },
     {
-        "continue_service", L"Continue service", AtTierWrite, AtActionContinueService,
+        "continue_service", PhTrLiteral(L"Continue service"), AtTierWrite, AtActionContinueService,
         SETTING_NAME_TOOL_ACCESS(L"continue_service"), SETTING_NAME_TOOL_CONFIRM(L"continue_service"),
         "{\"name\":\"continue_service\",\"title\":\"Continue service\","
         "\"description\":\"Resumes a service that was paused. Only a service that accepts pause_continue can be "
@@ -2754,7 +2754,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Continue service", AT_WRITE_HINTS) "}"
     },
     {
-        "stop_service", L"Stop service", AtTierWrite, AtActionStopService,
+        "stop_service", PhTrLiteral(L"Stop service"), AtTierWrite, AtActionStopService,
         SETTING_NAME_TOOL_ACCESS(L"stop_service"), SETTING_NAME_TOOL_CONFIRM(L"stop_service"),
         "{\"name\":\"stop_service\",\"title\":\"Stop service\","
         "\"description\":\"Stops a service or driver. Services that other running services depend on refuse to stop. "
@@ -2764,7 +2764,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Stop service", AT_DESTRUCTIVE_HINTS) "}"
     },
     {
-        "restart_service", L"Restart service", AtTierWrite, AtActionRestartService,
+        "restart_service", PhTrLiteral(L"Restart service"), AtTierWrite, AtActionRestartService,
         SETTING_NAME_TOOL_ACCESS(L"restart_service"), SETTING_NAME_TOOL_CONFIRM(L"restart_service"),
         "{\"name\":\"restart_service\",\"title\":\"Restart service\","
         "\"description\":\"Stops a service, waits up to 30 seconds for it to stop, then starts it again. "
@@ -2774,7 +2774,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Restart service", AT_DESTRUCTIVE_HINTS) "}"
     },
     {
-        "set_service_config", L"Change service configuration", AtTierWrite, AtActionSetServiceConfig,
+        "set_service_config", PhTrLiteral(L"Change service configuration"), AtTierWrite, AtActionSetServiceConfig,
         SETTING_NAME_TOOL_ACCESS(L"set_service_config"), SETTING_NAME_TOOL_CONFIRM(L"set_service_config"),
         "{\"name\":\"set_service_config\",\"title\":\"Change service start type\","
         "\"description\":\"Changes how a service starts and what it says about itself: its start type, whether an "
@@ -2803,7 +2803,7 @@ CONST AT_TOOL AtTools[] =
     },
     // processes
     {
-        "close_window", L"Close a window", AtTierWrite, AtActionCloseWindow,
+        "close_window", PhTrLiteral(L"Close a window"), AtTierWrite, AtActionCloseWindow,
         SETTING_NAME_TOOL_ACCESS(L"close_window"), SETTING_NAME_TOOL_CONFIRM(L"close_window"),
         "{\"name\":\"close_window\",\"title\":\"Ask a window to close\","
         "\"description\":\"Asks a window to close, the way clicking its close button does. THIS IS A REQUEST, NOT "
@@ -2843,7 +2843,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Ask a window to close", AT_DESTRUCTIVE_HINTS) "}"
     },
     {
-        "set_window_state", L"Set window state", AtTierWrite, AtActionSetWindowState,
+        "set_window_state", PhTrLiteral(L"Set window state"), AtTierWrite, AtActionSetWindowState,
         SETTING_NAME_TOOL_ACCESS(L"set_window_state"), SETTING_NAME_TOOL_CONFIRM(L"set_window_state"),
         "{\"name\":\"set_window_state\",\"title\":\"Show, hide or resize a window\","
         "\"description\":\"Shows, hides, minimizes, maximizes, restores or brings forward a window. hide makes a "
@@ -2927,7 +2927,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get .NET assemblies", AT_READ_HINTS) "}"
     },
     {
-        "get_process_notes", L"Get saved process notes", AtTierRead, AtActionGetProcessNotes,
+        "get_process_notes", PhTrLiteral(L"Get saved process notes"), AtTierRead, AtActionGetProcessNotes,
         SETTING_NAME_TOOL_ACCESS(L"get_process_notes"), SETTING_NAME_TOOL_CONFIRM(L"get_process_notes"),
         "{\"name\":\"get_process_notes\",\"title\":\"Get saved process notes\","
         "\"description\":\"What the user has saved against this program in the UserNotes plugin: their comment, and "
@@ -2956,7 +2956,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get saved process notes", AT_READ_HINTS) "}"
     },
     {
-        "set_process_comment", L"Save a process comment", AtTierWrite, AtActionSetProcessComment,
+        "set_process_comment", PhTrLiteral(L"Save a process comment"), AtTierWrite, AtActionSetProcessComment,
         SETTING_NAME_TOOL_ACCESS(L"set_process_comment"), SETTING_NAME_TOOL_CONFIRM(L"set_process_comment"),
         "{\"name\":\"set_process_comment\",\"title\":\"Save a process comment\","
         "\"description\":\"Saves a comment against this program in the UserNotes plugin, or clears it when comment "
@@ -2980,7 +2980,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Save a process comment", AT_WRITE_HINTS) "}"
     },
     {
-        "list_windows", L"List windows", AtTierRead, AtActionListWindows,
+        "list_windows", PhTrLiteral(L"List windows"), AtTierRead, AtActionListWindows,
         SETTING_NAME_TOOL_ACCESS(L"list_windows"), SETTING_NAME_TOOL_CONFIRM(L"list_windows"),
         "{\"name\":\"list_windows\",\"title\":\"List windows\","
         "\"description\":\"Windows across the whole desktop, in z-order with the topmost first, each naming the "
@@ -3026,7 +3026,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List windows", AT_READ_HINTS) "}"
     },
     {
-        "get_window_info", L"Get window information", AtTierRead, AtActionGetWindowInfo,
+        "get_window_info", PhTrLiteral(L"Get window information"), AtTierRead, AtActionGetWindowInfo,
         SETTING_NAME_TOOL_ACCESS(L"get_window_info"), SETTING_NAME_TOOL_CONFIRM(L"get_window_info"),
         "{\"name\":\"get_window_info\",\"title\":\"Get window information\","
         "\"description\":\"Everything about one window: its owner, its styles decoded, its place in the window "
@@ -3071,7 +3071,7 @@ CONST AT_TOOL AtTools[] =
     },
     // disks
     {
-        "get_disk_performance", L"Get disk performance", AtTierRead, AtActionGetDiskPerformance,
+        "get_disk_performance", PhTrLiteral(L"Get disk performance"), AtTierRead, AtActionGetDiskPerformance,
         SETTING_NAME_TOOL_ACCESS(L"get_disk_performance"), SETTING_NAME_TOOL_CONFIRM(L"get_disk_performance"),
         "{\"name\":\"get_disk_performance\",\"title\":\"Get disk performance\","
         "\"description\":\"The storage stack's own counters for each physical disk: bytes and operations read and "
@@ -3107,7 +3107,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get disk performance", AT_READ_HINTS) "}"
     },
     {
-        "get_disk_identity", L"Get disk identity", AtTierRead, AtActionGetDiskIdentity,
+        "get_disk_identity", PhTrLiteral(L"Get disk identity"), AtTierRead, AtActionGetDiskIdentity,
         SETTING_NAME_TOOL_ACCESS(L"get_disk_identity"), SETTING_NAME_TOOL_CONFIRM(L"get_disk_identity"),
         "{\"name\":\"get_disk_identity\",\"title\":\"Get disk identity\","
         "\"description\":\"What each physical disk is: vendor, model, firmware revision and serial number, the bus "
@@ -3197,7 +3197,7 @@ CONST AT_TOOL AtTools[] =
     },
     // network
     {
-        "list_network_adapters", L"List network adapters", AtTierRead, AtActionListNetworkAdapters,
+        "list_network_adapters", PhTrLiteral(L"List network adapters"), AtTierRead, AtActionListNetworkAdapters,
         SETTING_NAME_TOOL_ACCESS(L"list_network_adapters"), SETTING_NAME_TOOL_CONFIRM(L"list_network_adapters"),
         "{\"name\":\"list_network_adapters\",\"title\":\"List network adapters\","
         "\"description\":\"Every network interface on this machine and how it is configured: type and operational "
@@ -3308,7 +3308,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Look up an address registration", AT_EGRESS_HINTS) "}"
     },
     {
-        "lookup_ip_country", L"Look up an address country", AtTierRead, AtActionLookupIpCountry,
+        "lookup_ip_country", PhTrLiteral(L"Look up an address country"), AtTierRead, AtActionLookupIpCountry,
         SETTING_NAME_TOOL_ACCESS(L"lookup_ip_country"), SETTING_NAME_TOOL_CONFIRM(L"lookup_ip_country"),
         "{\"name\":\"lookup_ip_country\",\"title\":\"Look up an address country\","
         "\"description\":\"Which country an IP address is registered to, from the GeoLite database the NetworkTools "
@@ -3373,7 +3373,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List firewall events", AT_READ_HINTS) "}"
     },
     {
-        "list_network_connections", L"List network connections", AtTierRead, AtActionListNetworkConnections,
+        "list_network_connections", PhTrLiteral(L"List network connections"), AtTierRead, AtActionListNetworkConnections,
         SETTING_NAME_TOOL_ACCESS(L"list_network_connections"), SETTING_NAME_TOOL_CONFIRM(L"list_network_connections"),
         "{\"name\":\"list_network_connections\",\"title\":\"List network connections\","
         "\"description\":\"Lists TCP connections and listeners and UDP endpoints with the owning process, from a live enumeration "
@@ -3397,7 +3397,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List network connections", AT_READ_HINTS) "}"
     },
     {
-        "close_network_connection", L"Close network connection", AtTierWrite, AtActionCloseNetworkConnection,
+        "close_network_connection", PhTrLiteral(L"Close network connection"), AtTierWrite, AtActionCloseNetworkConnection,
         SETTING_NAME_TOOL_ACCESS(L"close_network_connection"), SETTING_NAME_TOOL_CONFIRM(L"close_network_connection"),
         "{\"name\":\"close_network_connection\",\"title\":\"Close TCP connection\","
         "\"description\":\"Forcibly closes an established TCP connection owned by a process, identified by its endpoints as listed by "
@@ -3419,7 +3419,7 @@ CONST AT_TOOL AtTools[] =
     },
     // system
     {
-        "get_system_info", L"Get system information", AtTierRead, AtActionGetSystemInfo,
+        "get_system_info", PhTrLiteral(L"Get system information"), AtTierRead, AtActionGetSystemInfo,
         SETTING_NAME_TOOL_ACCESS(L"get_system_info"), SETTING_NAME_TOOL_CONFIRM(L"get_system_info"),
         "{\"name\":\"get_system_info\",\"title\":\"Get system information\","
         "\"description\":\"Returns a summary of the system: OS version and build, uptime, processors, CPU usage, memory and commit "
@@ -3469,7 +3469,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get system information", AT_READ_HINTS) "}"
     },
     {
-        "get_system_history", L"Get system history", AtTierRead, AtActionGetSystemHistory,
+        "get_system_history", PhTrLiteral(L"Get system history"), AtTierRead, AtActionGetSystemHistory,
         SETTING_NAME_TOOL_ACCESS(L"get_system_history"), SETTING_NAME_TOOL_CONFIRM(L"get_system_history"),
         "{\"name\":\"get_system_history\",\"title\":\"Get system history\","
         "\"description\":\"What the machine as a whole has been doing over the last window_seconds, from System "
@@ -3521,7 +3521,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get system history", AT_READ_HINTS) "}"
     },
     {
-        "list_devices", L"List devices", AtTierRead, AtActionListDevices,
+        "list_devices", PhTrLiteral(L"List devices"), AtTierRead, AtActionListDevices,
         SETTING_NAME_TOOL_ACCESS(L"list_devices"), SETTING_NAME_TOOL_CONFIRM(L"list_devices"),
         "{\"name\":\"list_devices\",\"title\":\"List devices\","
         "\"description\":\"The device tree, the same nodes Device Manager shows: what is installed, the class and "
@@ -3570,7 +3570,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List devices", AT_READ_HINTS) "}"
     },
     {
-        "get_device_resources", L"Get device resources", AtTierRead, AtActionGetDeviceResources,
+        "get_device_resources", PhTrLiteral(L"Get device resources"), AtTierRead, AtActionGetDeviceResources,
         SETTING_NAME_TOOL_ACCESS(L"get_device_resources"), SETTING_NAME_TOOL_CONFIRM(L"get_device_resources"),
         "{\"name\":\"get_device_resources\",\"title\":\"Get device resources\","
         "\"description\":\"The hardware resources a device was actually given: memory windows, I/O port ranges, "
@@ -3606,7 +3606,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get device resources", AT_READ_HINTS) "}"
     },
     {
-        "set_device_enabled", L"Enable or disable a device", AtTierWrite, AtActionSetDeviceEnabled,
+        "set_device_enabled", PhTrLiteral(L"Enable or disable a device"), AtTierWrite, AtActionSetDeviceEnabled,
         SETTING_NAME_TOOL_ACCESS(L"set_device_enabled"), SETTING_NAME_TOOL_CONFIRM(L"set_device_enabled"),
         "{\"name\":\"set_device_enabled\",\"title\":\"Enable or disable a device\","
         "\"description\":\"Turns a device off or back on, as Device Manager does. THINK ABOUT WHAT THE DEVICE IS "
@@ -3634,7 +3634,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Enable or disable a device", AT_DESTRUCTIVE_HINTS) "}"
     },
     {
-        "list_gpu_adapters", L"List graphics adapters", AtTierRead, AtActionListGpuAdapters,
+        "list_gpu_adapters", PhTrLiteral(L"List graphics adapters"), AtTierRead, AtActionListGpuAdapters,
         SETTING_NAME_TOOL_ACCESS(L"list_gpu_adapters"), SETTING_NAME_TOOL_CONFIRM(L"list_gpu_adapters"),
         "{\"name\":\"list_gpu_adapters\",\"title\":\"List graphics adapters\","
         "\"description\":\"What graphics adapters this machine has, as the graphics kernel describes them: name and "
@@ -3687,7 +3687,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List graphics adapters", AT_READ_HINTS) "}"
     },
     {
-        "get_process_gpu_stats", L"Get process GPU usage", AtTierRead, AtActionGetProcessGpuStats,
+        "get_process_gpu_stats", PhTrLiteral(L"Get process GPU usage"), AtTierRead, AtActionGetProcessGpuStats,
         SETTING_NAME_TOOL_ACCESS(L"get_process_gpu_stats"), SETTING_NAME_TOOL_CONFIRM(L"get_process_gpu_stats"),
         "{\"name\":\"get_process_gpu_stats\",\"title\":\"Get process GPU usage\","
         "\"description\":\"The graphics work and video memory attributed to one process: utilization as a fraction, "
@@ -3730,7 +3730,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get process GPU usage", AT_READ_HINTS) "}"
     },
     {
-        "get_process_io_rates", L"Get process I/O rates", AtTierRead, AtActionGetProcessIoRates,
+        "get_process_io_rates", PhTrLiteral(L"Get process I/O rates"), AtTierRead, AtActionGetProcessIoRates,
         SETTING_NAME_TOOL_ACCESS(L"get_process_io_rates"), SETTING_NAME_TOOL_CONFIRM(L"get_process_io_rates"),
         "{\"name\":\"get_process_io_rates\",\"title\":\"Get process I/O rates\","
         "\"description\":\"How much disk and network I/O a process is doing now, not just since it started: bytes and "
@@ -3782,7 +3782,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get process I/O rates", AT_READ_HINTS) "}"
     },
     {
-        "get_gpu_usage", L"Get GPU usage", AtTierRead, AtActionGetGpuUsage,
+        "get_gpu_usage", PhTrLiteral(L"Get GPU usage"), AtTierRead, AtActionGetGpuUsage,
         SETTING_NAME_TOOL_ACCESS(L"get_gpu_usage"), SETTING_NAME_TOOL_CONFIRM(L"get_gpu_usage"),
         "{\"name\":\"get_gpu_usage\",\"title\":\"Get GPU usage\","
         "\"description\":\"What the graphics adapters are doing: utilization overall and per engine (3d, video_decode, "
@@ -3828,7 +3828,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get GPU usage", AT_READ_HINTS) "}"
     },
     {
-        "list_kernel_drivers", L"List kernel drivers", AtTierRead, AtActionListKernelDrivers,
+        "list_kernel_drivers", PhTrLiteral(L"List kernel drivers"), AtTierRead, AtActionListKernelDrivers,
         SETTING_NAME_TOOL_ACCESS(L"list_kernel_drivers"), SETTING_NAME_TOOL_CONFIRM(L"list_kernel_drivers"),
         "{\"name\":\"list_kernel_drivers\",\"title\":\"List loaded kernel modules\","
         "\"description\":\"Lists the kernel modules (drivers) currently loaded, with image path, base address and size, and the "
@@ -3860,7 +3860,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List loaded kernel modules", AT_READ_HINTS) "}"
     },
     {
-        "get_ksi_status", L"Get kernel driver status", AtTierRead, AtActionGetKsiStatus,
+        "get_ksi_status", PhTrLiteral(L"Get kernel driver status"), AtTierRead, AtActionGetKsiStatus,
         SETTING_NAME_TOOL_ACCESS(L"get_ksi_status"), SETTING_NAME_TOOL_CONFIRM(L"get_ksi_status"),
         "{\"name\":\"get_ksi_status\",\"title\":\"Get kernel driver status\","
         "\"description\":\"Returns the status of the System Informer kernel driver (KSI): whether it is connected, the access level "
@@ -3879,12 +3879,12 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get kernel driver status", AT_READ_HINTS) "}"
     },
     {
-        "system_informer_status", L"System Informer status", AtTierRead, AtActionSystemInformerStatus,
+        "system_informer_status", PhTrLiteral(L"System Informer status"), AtTierRead, AtActionSystemInformerStatus,
         SETTING_NAME_TOOL_ACCESS(L"system_informer_status"), SETTING_NAME_TOOL_CONFIRM(L"system_informer_status"),
         SIMCP_STATUS_TOOL_DEFINITION
     },
     {
-        "get_pagefile_info", L"Get pagefile information", AtTierRead, AtActionGetPagefileInfo,
+        "get_pagefile_info", PhTrLiteral(L"Get pagefile information"), AtTierRead, AtActionGetPagefileInfo,
         SETTING_NAME_TOOL_ACCESS(L"get_pagefile_info"), SETTING_NAME_TOOL_CONFIRM(L"get_pagefile_info"),
         "{\"name\":\"get_pagefile_info\",\"title\":\"Get pagefile information\","
         "\"description\":\"Lists the system paging files with their current and peak usage. Sizes are bytes.\","
@@ -3902,7 +3902,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get pagefile information", AT_READ_HINTS) "}"
     },
     {
-        "list_startup_entries", L"List autostart entries", AtTierRead, AtActionListStartupEntries,
+        "list_startup_entries", PhTrLiteral(L"List autostart entries"), AtTierRead, AtActionListStartupEntries,
         SETTING_NAME_TOOL_ACCESS(L"list_startup_entries"), SETTING_NAME_TOOL_CONFIRM(L"list_startup_entries"),
         "{\"name\":\"list_startup_entries\",\"title\":\"List autostart entries\","
         "\"description\":\"Lists what is configured to run or load without anyone starting it: the registry Run/RunOnce "
@@ -3952,7 +3952,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List autostart entries", AT_READ_HINTS) "}"
     },
     {
-        "get_smbios_info", L"Get SMBIOS information", AtTierRead, AtActionGetSmbiosInfo,
+        "get_smbios_info", PhTrLiteral(L"Get SMBIOS information"), AtTierRead, AtActionGetSmbiosInfo,
         SETTING_NAME_TOOL_ACCESS(L"get_smbios_info"), SETTING_NAME_TOOL_CONFIRM(L"get_smbios_info"),
         "{\"name\":\"get_smbios_info\",\"title\":\"Get SMBIOS information\","
         "\"description\":\"Reports firmware (BIOS/UEFI), system and baseboard identification from the SMBIOS tables. "
@@ -3977,7 +3977,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get SMBIOS information", AT_READ_HINTS) "}"
     },
     {
-        "get_uefi_variables", L"Get UEFI variables", AtTierRead, AtActionGetUefiVariables,
+        "get_uefi_variables", PhTrLiteral(L"Get UEFI variables"), AtTierRead, AtActionGetUefiVariables,
         SETTING_NAME_TOOL_ACCESS(L"get_uefi_variables"), SETTING_NAME_TOOL_CONFIRM(L"get_uefi_variables"),
         "{\"name\":\"get_uefi_variables\",\"title\":\"Get UEFI firmware variables\","
         "\"description\":\"Lists the UEFI firmware environment variables (for example BootOrder, Boot####, SecureBoot, "
@@ -4001,7 +4001,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get UEFI firmware variables", AT_READ_HINTS) "}"
     },
     {
-        "get_tpm_info", L"Get TPM information", AtTierRead, AtActionGetTpmInfo,
+        "get_tpm_info", PhTrLiteral(L"Get TPM information"), AtTierRead, AtActionGetTpmInfo,
         SETTING_NAME_TOOL_ACCESS(L"get_tpm_info"), SETTING_NAME_TOOL_CONFIRM(L"get_tpm_info"),
         "{\"name\":\"get_tpm_info\",\"title\":\"Get TPM information\","
         "\"description\":\"Reports whether the OS has a usable Trusted Platform Module (via TPM Base Services) with its "
@@ -4029,7 +4029,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get TPM information", AT_READ_HINTS) "}"
     },
     {
-        "get_memory_details", L"Get memory details", AtTierRead, AtActionGetMemoryDetails,
+        "get_memory_details", PhTrLiteral(L"Get memory details"), AtTierRead, AtActionGetMemoryDetails,
         SETTING_NAME_TOOL_ACCESS(L"get_memory_details"), SETTING_NAME_TOOL_CONFIRM(L"get_memory_details"),
         "{\"name\":\"get_memory_details\",\"title\":\"Get memory details\","
         "\"description\":\"Where the machine's RAM actually is. Available is not free: on a healthy machine most "
@@ -4105,7 +4105,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get memory details", AT_READ_HINTS) "}"
     },
     {
-        "get_security_posture", L"Get security posture", AtTierRead, AtActionGetSecurityPosture,
+        "get_security_posture", PhTrLiteral(L"Get security posture"), AtTierRead, AtActionGetSecurityPosture,
         SETTING_NAME_TOOL_ACCESS(L"get_security_posture"), SETTING_NAME_TOOL_CONFIRM(L"get_security_posture"),
         "{\"name\":\"get_security_posture\",\"title\":\"Get security posture\","
         "\"description\":\"What the machine's own defences are set to: Secure Boot, code integrity and whether "
@@ -4186,7 +4186,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get security posture", AT_READ_HINTS) "}"
     },
     {
-        "get_cpu_info", L"Get processor information", AtTierRead, AtActionGetCpuInfo,
+        "get_cpu_info", PhTrLiteral(L"Get processor information"), AtTierRead, AtActionGetCpuInfo,
         SETTING_NAME_TOOL_ACCESS(L"get_cpu_info"), SETTING_NAME_TOOL_CONFIRM(L"get_cpu_info"),
         "{\"name\":\"get_cpu_info\",\"title\":\"Get processor information\","
         "\"description\":\"What the processors are and how they are arranged. A core count on its own explains "
@@ -4304,7 +4304,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List logon sessions", AT_READ_HINTS) "}"
     },
     {
-        "list_terminal_sessions", L"List terminal sessions", AtTierRead, AtActionListTerminalSessions,
+        "list_terminal_sessions", PhTrLiteral(L"List terminal sessions"), AtTierRead, AtActionListTerminalSessions,
         SETTING_NAME_TOOL_ACCESS(L"list_terminal_sessions"), SETTING_NAME_TOOL_CONFIRM(L"list_terminal_sessions"),
         "{\"name\":\"list_terminal_sessions\",\"title\":\"List terminal sessions\","
         "\"description\":\"The sessions the machine has. Every process belongs to one, and a session is where a "
@@ -4342,7 +4342,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List terminal sessions", AT_READ_HINTS) "}"
     },
     {
-        "lookup_account", L"Look up an account", AtTierRead, AtActionLookupAccount,
+        "lookup_account", PhTrLiteral(L"Look up an account"), AtTierRead, AtActionLookupAccount,
         SETTING_NAME_TOOL_ACCESS(L"lookup_account"), SETTING_NAME_TOOL_CONFIRM(L"lookup_account"),
         "{\"name\":\"lookup_account\",\"title\":\"Look up an account\","
         "\"description\":\"A SID and a name are two spellings of the same thing, and nearly every other tool "
@@ -4376,7 +4376,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Look up an account", AT_READ_HINTS) "}"
     },
     {
-        "list_pool_tags", L"List kernel pool usage by tag", AtTierRead, AtActionListPoolTags,
+        "list_pool_tags", PhTrLiteral(L"List kernel pool usage by tag"), AtTierRead, AtActionListPoolTags,
         SETTING_NAME_TOOL_ACCESS(L"list_pool_tags"), SETTING_NAME_TOOL_CONFIRM(L"list_pool_tags"),
         "{\"name\":\"list_pool_tags\",\"title\":\"List kernel pool usage by tag\","
         "\"description\":\"Kernel memory by the four-character tag it was allocated with. A leak in the kernel "
@@ -4424,7 +4424,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List kernel pool usage by tag", AT_READ_HINTS) "}"
     },
     {
-        "get_object_security", L"Get object security", AtTierRead, AtActionGetObjectSecurity,
+        "get_object_security", PhTrLiteral(L"Get object security"), AtTierRead, AtActionGetObjectSecurity,
         SETTING_NAME_TOOL_ACCESS(L"get_object_security"), SETTING_NAME_TOOL_CONFIRM(L"get_object_security"),
         "{\"name\":\"get_object_security\",\"title\":\"Get object security\","
         "\"description\":\"Who is allowed to do what to something, taken apart rather than handed over as SDDL: "
@@ -4491,7 +4491,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get object security", AT_READ_HINTS) "}"
     },
     {
-        "list_directory", L"List a directory", AtTierRead, AtActionListDirectory,
+        "list_directory", PhTrLiteral(L"List a directory"), AtTierRead, AtActionListDirectory,
         SETTING_NAME_TOOL_ACCESS(L"list_directory"), SETTING_NAME_TOOL_CONFIRM(L"list_directory"),
         "{\"name\":\"list_directory\",\"title\":\"List a directory\","
         "\"description\":\"Lists what is in a directory: names, sizes, attributes and times. This is the context "
@@ -4530,7 +4530,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List a directory", AT_READ_HINTS) "}"
     },
     {
-        "get_driver_object", L"Get a driver or device object", AtTierRead, AtActionGetDriverObject,
+        "get_driver_object", PhTrLiteral(L"Get a driver or device object"), AtTierRead, AtActionGetDriverObject,
         SETTING_NAME_TOOL_ACCESS(L"get_driver_object"), SETTING_NAME_TOOL_CONFIRM(L"get_driver_object"),
         "{\"name\":\"get_driver_object\",\"title\":\"Get a driver or device object\","
         "\"description\":\"Reads a driver object (\\\\Driver\\\\disk) or asks a device object "
@@ -4578,7 +4578,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get a driver or device object", AT_READ_HINTS) "}"
     },
     {
-        "get_process_ksi_state", L"Get the driver's view of a process", AtTierRead, AtActionGetProcessKsiState,
+        "get_process_ksi_state", PhTrLiteral(L"Get the driver's view of a process"), AtTierRead, AtActionGetProcessKsiState,
         SETTING_NAME_TOOL_ACCESS(L"get_process_ksi_state"), SETTING_NAME_TOOL_CONFIRM(L"get_process_ksi_state"),
         "{\"name\":\"get_process_ksi_state\",\"title\":\"Get the driver's view of a process\","
         "\"description\":\"What the System Informer driver knows about a process, which is not what user mode can "
@@ -4670,7 +4670,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Scan for hidden processes", AT_READ_HINTS) "}"
     },
     {
-        "list_wmi_subscriptions", L"List WMI event subscriptions", AtTierRead, AtActionListWmiSubscriptions,
+        "list_wmi_subscriptions", PhTrLiteral(L"List WMI event subscriptions"), AtTierRead, AtActionListWmiSubscriptions,
         SETTING_NAME_TOOL_ACCESS(L"list_wmi_subscriptions"), SETTING_NAME_TOOL_CONFIRM(L"list_wmi_subscriptions"),
         "{\"name\":\"list_wmi_subscriptions\",\"title\":\"List WMI event subscriptions\","
         "\"description\":\"Persistence that is not a file. A permanent WMI event subscription is three objects in "
@@ -4743,7 +4743,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("List WMI event subscriptions", AT_READ_HINTS) "}"
     },
     {
-        "list_scheduled_tasks", L"List scheduled tasks", AtTierRead, AtActionListScheduledTasks,
+        "list_scheduled_tasks", PhTrLiteral(L"List scheduled tasks"), AtTierRead, AtActionListScheduledTasks,
         SETTING_NAME_TOOL_ACCESS(L"list_scheduled_tasks"), SETTING_NAME_TOOL_CONFIRM(L"list_scheduled_tasks"),
         "{\"name\":\"list_scheduled_tasks\",\"title\":\"List scheduled tasks\","
         "\"description\":\"The other half of what runs without anybody starting it. list_startup_entries "
@@ -4843,7 +4843,7 @@ CONST AT_TOOL AtTools[] =
     },
     // files and memory
     {
-        "verify_file_signature", L"Verify file signature", AtTierRead, AtActionVerifyFileSignature,
+        "verify_file_signature", PhTrLiteral(L"Verify file signature"), AtTierRead, AtActionVerifyFileSignature,
         SETTING_NAME_TOOL_ACCESS(L"verify_file_signature"), SETTING_NAME_TOOL_CONFIRM(L"verify_file_signature"),
         "{\"name\":\"verify_file_signature\",\"title\":\"Verify a file's Authenticode signature\","
         "\"description\":\"Checks the Authenticode signature of a file on disk and returns the trust result, the signer, "
@@ -4887,7 +4887,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Verify a file's Authenticode signature", AT_READ_HINTS) "}"
     },
     {
-        "get_file_hashes", L"Hash a file", AtTierRead, AtActionGetFileHashes,
+        "get_file_hashes", PhTrLiteral(L"Hash a file"), AtTierRead, AtActionGetFileHashes,
         SETTING_NAME_TOOL_ACCESS(L"get_file_hashes"), SETTING_NAME_TOOL_CONFIRM(L"get_file_hashes"),
         "{\"name\":\"get_file_hashes\",\"title\":\"Hash a file\","
         "\"description\":\"Hashes a file on disk. These are the keys every reputation and prevalence lookup is "
@@ -4978,7 +4978,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Ask Hybrid Analysis about a hash", AT_EGRESS_HINTS) "}"
     },
     {
-        "read_registry_key", L"Read a registry key", AtTierRead, AtActionReadRegistryKey,
+        "read_registry_key", PhTrLiteral(L"Read a registry key"), AtTierRead, AtActionReadRegistryKey,
         SETTING_NAME_TOOL_ACCESS(L"read_registry_key"), SETTING_NAME_TOOL_CONFIRM(L"read_registry_key"),
         "{\"name\":\"read_registry_key\",\"title\":\"Read a registry key\","
         "\"description\":\"Reads a registry key: its values, decoded by type, and the names of its subkeys. This is "
@@ -5025,7 +5025,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Read a registry key", AT_READ_HINTS) "}"
     },
     {
-        "get_file_scan_result_cached", L"Get cached scan verdict", AtTierRead, AtActionGetFileScanResultCached,
+        "get_file_scan_result_cached", PhTrLiteral(L"Get cached scan verdict"), AtTierRead, AtActionGetFileScanResultCached,
         SETTING_NAME_TOOL_ACCESS(L"get_file_scan_result_cached"), SETTING_NAME_TOOL_CONFIRM(L"get_file_scan_result_cached"),
         "{\"name\":\"get_file_scan_result_cached\",\"title\":\"Get cached scan verdict\","
         "\"description\":\"Reads the VirusTotal and Hybrid Analysis verdicts OnlineChecks already has stored for a "
@@ -5072,7 +5072,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get cached scan verdict", AT_READ_HINTS) "}"
     },
     {
-        "get_file_info", L"Get file info", AtTierRead, AtActionGetFileInfo,
+        "get_file_info", PhTrLiteral(L"Get file info"), AtTierRead, AtActionGetFileInfo,
         SETTING_NAME_TOOL_ACCESS(L"get_file_info"), SETTING_NAME_TOOL_CONFIRM(L"get_file_info"),
         "{\"name\":\"get_file_info\",\"title\":\"Get file info\","
         "\"description\":\"What the file system knows about a file, as opposed to what is inside it: size, "
@@ -5127,7 +5127,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Get file info", AT_READ_HINTS) "}"
     },
     {
-        "get_image_strings", L"Read strings from a file", AtTierRead, AtActionGetImageStrings,
+        "get_image_strings", PhTrLiteral(L"Read strings from a file"), AtTierRead, AtActionGetImageStrings,
         SETTING_NAME_TOOL_ACCESS(L"get_image_strings"), SETTING_NAME_TOOL_CONFIRM(L"get_image_strings"),
         "{\"name\":\"get_image_strings\",\"title\":\"Read strings from a file\","
         "\"description\":\"Pulls the printable strings out of a file on disk - the oldest triage move there is, and "
@@ -5163,7 +5163,7 @@ CONST AT_TOOL AtTools[] =
         AT_ANNOTATIONS("Read strings from a file", AT_READ_HINTS) "}"
     },
     {
-        "get_image_info", L"Inspect executable image", AtTierRead, AtActionGetImageInfo,
+        "get_image_info", PhTrLiteral(L"Inspect executable image"), AtTierRead, AtActionGetImageInfo,
         SETTING_NAME_TOOL_ACCESS(L"get_image_info"), SETTING_NAME_TOOL_CONFIRM(L"get_image_info"),
         "{\"name\":\"get_image_info\",\"title\":\"Inspect a PE image\","
         "\"description\":\"Parses the PE (Portable Executable) headers of a file on disk: machine architecture, subsystem, "

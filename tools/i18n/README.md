@@ -10,7 +10,7 @@ python -I tools/i18n/extract.py --locale i18n/zh-CN.po
 python -I tools/i18n/compile.py i18n/zh-CN.po --check
 ```
 
-`extract.py` reads known UI calls and the options templates in `OPTIONS_DIALOGS`.
+`extract.py` reads known UI calls and the dialog templates in `DIALOGS`.
 Use `PhTr` for explicit lookups, `PhTrC` for context and `PhTrLiteral` for
 static initializers. Tab and option section identifiers keep their English
 values. Their display text is translated when it reaches the control.

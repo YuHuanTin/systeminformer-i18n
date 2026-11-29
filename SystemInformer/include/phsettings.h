@@ -237,6 +237,7 @@ EXT ULONG PhCsProcessMonitorCacheLimit;
 #define SETTING_ENABLE_BREAK_ON_TERMINATION                         L"EnableBreakOnTermination"
 #define SETTING_ENABLE_BOOT_OBJECTS_ENUMERATE                       L"EnableBootObjectsEnumerate"
 #define SETTING_ENABLE_COMMAND_LINE_TOOLTIPS                        L"EnableCommandLineTooltips"
+#define SETTING_ENABLE_CUSTOM_POPUP_MENUS                           L"EnableCustomPopupMenus"
 #define SETTING_ENABLE_CYCLE_CPU_USAGE                              L"EnableCycleCpuUsage"
 #define SETTING_ENABLE_DEFERRED_LAYOUT                              L"EnableDeferredLayout"
 #define SETTING_ENABLE_DEVICE_SUPPORT                               L"EnableDeviceSupport"

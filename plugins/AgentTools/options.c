@@ -81,7 +81,7 @@ PCWSTR AtpAccessText(
     _In_ PCAT_TOOL Tool
     )
 {
-    return PhGetIntegerSetting(Tool->AccessSetting) == AT_ACCESS_ALLOWED ? L"Allowed" : L"Denied";
+    return PhGetIntegerSetting(Tool->AccessSetting) == AT_ACCESS_ALLOWED ? PhTr(L"Allowed") : PhTr(L"Denied");
 }
 
 PCWSTR AtpAuthorizationText(
@@ -91,11 +91,11 @@ PCWSTR AtpAuthorizationText(
     switch (PhGetIntegerSetting(Tool->ConfirmSetting))
     {
     case AT_CONFIRM_ALWAYS:
-        return L"Always ask";
+        return PhTr(L"Always ask");
     case AT_CONFIRM_DELEGATE:
-        return L"Delegate to client";
+        return PhTr(L"Delegate to client");
     default:
-        return L"Not required";
+        return PhTr(L"Not required");
     }
 }
 
@@ -111,25 +111,25 @@ VOID AtpUpdateStatus(
     {
     case AtServerRunning:
         text = PhFormatString(
-            L"Server running. Pipe: %s%s%u",
+            PhTr(L"Server running. Pipe: %s%s%u"),
             elevated ? SIMCP_PIPE_PROTECTED_PREFIX : L"",
             SIMCP_PIPE_NAME_PREFIX,
             NtCurrentPeb()->SessionId
             );
         break;
     case AtServerFailedPipeExists:
-        text = PhCreateString(L"Not started: the pipe already exists (another instance in this session).");
+        text = PhCreateString(PhTr(L"Not started: the pipe already exists (another instance in this session)."));
         break;
     case AtServerFailed:
         {
             PPH_STRING message = PhGetStatusMessage(status, 0);
 
-            text = PhFormatString(L"Not started: %s", PhGetStringOrDefault(message, L"unknown error"));
+            text = PhFormatString(PhTr(L"Not started: %s"), PhGetStringOrDefault(message, PhTr(L"unknown error")));
             PhClearReference(&message);
         }
         break;
     default:
-        text = PhCreateString(L"Server stopped.");
+        text = PhCreateString(PhTr(L"Server stopped."));
         break;
     }
 
@@ -209,7 +209,7 @@ ULONG AtpGetCommonValue(
 
 PPH_EMENU_ITEM AtpCreateRadioItem(
     _In_ ULONG Id,
-    _In_ PWSTR Text,
+    _In_ PCWSTR Text,
     _In_ BOOLEAN Checked
     )
 {
@@ -223,8 +223,8 @@ VOID AtpAppendAccessItems(
 {
     ULONG access = AtpGetCommonValue(Tools, TRUE);
 
-    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_ACCESS_ALLOWED, L"Allowed", access == AT_ACCESS_ALLOWED), ULONG_MAX);
-    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_ACCESS_DENIED, L"Denied", access == AT_ACCESS_DENIED), ULONG_MAX);
+    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_ACCESS_ALLOWED, PhTr(L"Allowed"), access == AT_ACCESS_ALLOWED), ULONG_MAX);
+    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_ACCESS_DENIED, PhTr(L"Denied"), access == AT_ACCESS_DENIED), ULONG_MAX);
 }
 
 VOID AtpAppendAuthorizationItems(
@@ -234,9 +234,9 @@ VOID AtpAppendAuthorizationItems(
 {
     ULONG confirm = AtpGetCommonValue(Tools, FALSE);
 
-    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_CONFIRM_ALWAYS, L"Always ask", confirm == AT_CONFIRM_ALWAYS), ULONG_MAX);
-    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_CONFIRM_DELEGATE, L"Delegate to client", confirm == AT_CONFIRM_DELEGATE), ULONG_MAX);
-    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_CONFIRM_NONE, L"Not required", confirm == AT_CONFIRM_NONE), ULONG_MAX);
+    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_CONFIRM_ALWAYS, PhTr(L"Always ask"), confirm == AT_CONFIRM_ALWAYS), ULONG_MAX);
+    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_CONFIRM_DELEGATE, PhTr(L"Delegate to client"), confirm == AT_CONFIRM_DELEGATE), ULONG_MAX);
+    PhInsertEMenuItem(Menu, AtpCreateRadioItem(AT_MENU_CONFIRM_NONE, PhTr(L"Not required"), confirm == AT_CONFIRM_NONE), ULONG_MAX);
 }
 
 VOID AtpApplyMenuChoice(
@@ -263,15 +263,15 @@ VOID AtpApplyMenuChoice(
             BOOLEAN proceed;
 
             if (gated == 1)
-                object = PhCreateString(L"the authorization for this tool");
+                object = PhCreateString(PhTr(L"the authorization for this tool"));
             else
-                object = PhFormatString(L"the authorization for %u tools", gated);
+                object = PhFormatString(PhTr(L"the authorization for %u tools"), gated);
 
             proceed = PhShowConfirmMessage(
                 Context->WindowHandle,
-                L"remove",
+                PhTr(L"remove"),
                 PhGetString(object),
-                L"Connected agents will be able to use it without anyone being asked.",
+                PhTr(L"Connected agents will be able to use it without anyone being asked."),
                 TRUE
                 );
 
@@ -384,7 +384,7 @@ VOID AtpShowContextMenu(
     PhInsertEMenuItem(menu, access, ULONG_MAX);
     PhInsertEMenuItem(menu, authorization, ULONG_MAX);
     PhInsertEMenuItem(menu, PhCreateEMenuSeparator(), ULONG_MAX);
-    PhInsertEMenuItem(menu, PhCreateEMenuItem(0, AT_MENU_RESET, selection ? L"Reset to defaults" : L"Reset all to defaults", NULL, NULL), ULONG_MAX);
+    PhInsertEMenuItem(menu, PhCreateEMenuItem(0, AT_MENU_RESET, selection ? PhTr(L"Reset to defaults") : PhTr(L"Reset all to defaults"), NULL, NULL), ULONG_MAX);
 
     item = PhShowEMenu(
         menu,
@@ -418,7 +418,7 @@ int __cdecl AtpToolsSortFunction(
         switch (context->SortColumn)
         {
         case AT_COLUMN_TOOL:
-            result = PhCompareStringZ(node1->Tool->DisplayName, node2->Tool->DisplayName, TRUE);
+            result = PhCompareStringZ(PhTr(node1->Tool->DisplayName), PhTr(node2->Tool->DisplayName), TRUE);
             break;
         case AT_COLUMN_ACCESS:
             result = uintcmp(PhGetIntegerSetting(node1->Tool->AccessSetting), PhGetIntegerSetting(node2->Tool->AccessSetting));
@@ -447,7 +447,8 @@ BOOLEAN NTAPI AtpToolsFilterCallback(
     if (!context || !context->SearchMatchHandle)
         return TRUE;
 
-    if (PhSearchControlMatchZ(context->SearchMatchHandle, node->Tool->DisplayName))
+    if (PhSearchControlMatchZ(context->SearchMatchHandle, PhTr(node->Tool->DisplayName)) ||
+        PhSearchControlMatchZ(context->SearchMatchHandle, node->Tool->DisplayName))
         return TRUE;
 
     return PhSearchControlMatchZ(context->SearchMatchHandle, PH_AUTO_T(PH_STRING, PhZeroExtendToUtf16(node->Tool->Name))->Buffer);
@@ -517,7 +518,7 @@ BOOLEAN NTAPI AtpToolsTreeNewCallback(
             switch (getCellText->Id)
             {
             case AT_COLUMN_TOOL:
-                PhInitializeStringRefLongHint(&getCellText->Text, node->Tool->DisplayName);
+                PhInitializeStringRefLongHint(&getCellText->Text, PhTr(node->Tool->DisplayName));
                 break;
             case AT_COLUMN_ACCESS:
                 PhInitializeStringRefLongHint(&getCellText->Text, (PWSTR)AtpAccessText(node->Tool));
@@ -626,7 +627,7 @@ INT_PTR CALLBACK AtOptionsDlgProc(
             PhAddTreeNewFilter(&context->FilterSupport, AtpToolsFilterCallback, context);
             TreeNew_NodesStructured(treeNew);
 
-            PhCreateSearchControl(WindowHandle, context->SearchHandle, L"Search tools", AtpToolsSearchControlCallback, context);
+            PhCreateSearchControl(WindowHandle, context->SearchHandle, PhTr(L"Search tools"), AtpToolsSearchControlCallback, context);
 
             PhInitializeLayoutManager(&context->LayoutManager, WindowHandle);
             PhAddLayoutItem(&context->LayoutManager, GetDlgItem(WindowHandle, IDC_STATUS), NULL, PH_ANCHOR_LEFT | PH_ANCHOR_TOP | PH_ANCHOR_RIGHT);
@@ -770,17 +771,17 @@ PAT_AGENT_NODE AtpCreateAgentNode(
     if (Connection->UserName)
         node->UserText = PhReferenceObject(Connection->UserName);
     else
-        node->UserText = PhCreateString(L"unknown");
+        node->UserText = PhCreateString(PhTr(L"unknown"));
 
     if (Connection->ClientName)
         node->ClientText = PhFormatString(L"%s %s", PhGetString(Connection->ClientName), PhGetStringOrEmpty(Connection->ClientVersion));
     else
-        node->ClientText = PhCreateString(L"(not identified)");
+        node->ClientText = PhCreateString(PhTr(L"(not identified)"));
 
     if (Connection->LauncherImageName)
         node->LauncherText = PhReferenceObject(Connection->LauncherImageName);
     else
-        node->LauncherText = PhCreateString(L"unknown");
+        node->LauncherText = PhCreateString(PhTr(L"unknown"));
 
     PhLargeIntegerToLocalSystemTime(&systemTime, &Connection->ConnectTime);
     node->ConnectedText = PhFormatDateTime(&systemTime);
@@ -788,10 +789,10 @@ PAT_AGENT_NODE AtpCreateAgentNode(
     switch (ReadAcquire((PLONG)&Connection->Approval))
     {
     case AtApprovalPending:
-        PhMoveReference(&node->ConnectedText, PhConcatStrings2(PhGetString(node->ConnectedText), L" (awaiting approval)"));
+        PhMoveReference(&node->ConnectedText, PhConcatStrings2(PhGetString(node->ConnectedText), PhTr(L" (awaiting approval)")));
         break;
     case AtApprovalDenied:
-        PhMoveReference(&node->ConnectedText, PhConcatStrings2(PhGetString(node->ConnectedText), L" (denied)"));
+        PhMoveReference(&node->ConnectedText, PhConcatStrings2(PhGetString(node->ConnectedText), PhTr(L" (denied)")));
         break;
     }
 
@@ -814,7 +815,7 @@ PAT_AGENT_NODE AtpCreateAgentNode(
             PhAppendStringBuilder2(&grants, AtActionInfo[i].AuditName);
 
             if (Connection->SessionPolicy[i] == AtSessionDelegate)
-                PhAppendStringBuilder2(&grants, L" (client)");
+                PhAppendStringBuilder2(&grants, PhTr(L" (client)"));
         }
     }
 
@@ -828,12 +829,12 @@ PAT_AGENT_NODE AtpCreateAgentNode(
             PhAppendStringBuilder2(&grants, (PWSTR)AtConsentClassDescription(i));
 
             if (Connection->ClassPolicy[i] == AtSessionDelegate)
-                PhAppendStringBuilder2(&grants, L" (client)");
+                PhAppendStringBuilder2(&grants, PhTr(L" (client)"));
         }
     }
 
     if (grants.String->Length == 0)
-        PhAppendStringBuilder2(&grants, L"none");
+        PhAppendStringBuilder2(&grants, PhTr(L"none"));
 
     node->GrantsText = PhFinalStringBuilderString(&grants);
 
@@ -1049,91 +1050,91 @@ static CONST AT_CLIENT_CONFIG AtClientConfigs[] =
         AtSnippetCommand,
         L"claude mcp add --scope user systeminformer -- \"%s\"",
         NULL,
-        L"Run in a terminal."
+        PhTrLiteral(L"Run in a terminal.")
     },
     {
         L"Codex CLI",
         AtSnippetCommand,
         L"codex mcp add systeminformer -- \"%s\"",
         NULL,
-        L"Run in a terminal."
+        PhTrLiteral(L"Run in a terminal.")
     },
     {
         L"Gemini CLI",
         AtSnippetCommand,
         L"gemini mcp add --scope user systeminformer \"%s\"",
         NULL,
-        L"Run in a terminal."
+        PhTrLiteral(L"Run in a terminal.")
     },
     {
         L"GitHub Copilot CLI",
         AtSnippetCommand,
         L"copilot mcp add systeminformer -- \"%s\"",
         NULL,
-        L"Run in a terminal."
+        PhTrLiteral(L"Run in a terminal.")
     },
     {
         L"VS Code",
         AtSnippetPercentLink,
         L"explorer \"vscode:mcp/install?%s\"",
         L"{\"name\":\"systeminformer\",\"type\":\"stdio\",\"command\":\"%s\"}",
-        L"Run in a terminal, then confirm the install in VS Code."
+        PhTrLiteral(L"Run in a terminal, then confirm the install in VS Code.")
     },
     {
         L"Cursor",
         AtSnippetBase64Link,
         L"explorer \"cursor://anysphere.cursor-deeplink/mcp/install?name=systeminformer&config=%s\"",
         L"{\"command\":\"%s\"}",
-        L"Run in a terminal, then confirm the install in Cursor."
+        PhTrLiteral(L"Run in a terminal, then confirm the install in Cursor.")
     },
     {
         L"Windsurf",
         AtSnippetJson,
         L"{\r\n  \"mcpServers\": {\r\n    \"systeminformer\": { \"command\": \"%s\" }\r\n  }\r\n}",
         NULL,
-        L"Merge into %USERPROFILE%\\.codeium\\windsurf\\mcp_config.json."
+        PhTrLiteral(L"Merge into %USERPROFILE%\\.codeium\\windsurf\\mcp_config.json.")
     },
     {
         L"Claude Desktop",
         AtSnippetJson,
         L"{\r\n  \"mcpServers\": {\r\n    \"systeminformer\": { \"command\": \"%s\" }\r\n  }\r\n}",
         NULL,
-        L"Merge into claude_desktop_config.json (Settings > Developer > Edit Config), then restart."
+        PhTrLiteral(L"Merge into claude_desktop_config.json (Settings > Developer > Edit Config), then restart.")
     },
     {
         L"OpenCode",
         AtSnippetJson,
         L"{\r\n  \"$schema\": \"https://opencode.ai/config.json\",\r\n  \"mcp\": {\r\n    \"systeminformer\": { \"type\": \"local\", \"command\": [ \"%s\" ] }\r\n  }\r\n}",
         NULL,
-        L"Merge into %USERPROFILE%\\.config\\opencode\\opencode.json."
+        PhTrLiteral(L"Merge into %USERPROFILE%\\.config\\opencode\\opencode.json.")
     },
     {
         L"Pi",
         AtSnippetCommand,
         L"pi mcp add systeminformer -- \"%s\"",
         NULL,
-        L"Run in a terminal."
+        PhTrLiteral(L"Run in a terminal.")
     },
     {
         L"Oh-My-Pi (omp)",
         AtSnippetJson,
         L"{\r\n  \"mcpServers\": {\r\n    \"systeminformer\": { \"type\": \"stdio\", \"command\": \"%s\" }\r\n  }\r\n}",
         NULL,
-        L"Merge into %USERPROFILE%\\.omp\\agent\\mcp.json. omp also reads Claude Code and Codex configs."
+        PhTrLiteral(L"Merge into %USERPROFILE%\\.omp\\agent\\mcp.json. omp also reads Claude Code and Codex configs.")
     },
     {
         L"Hermes Agent",
         AtSnippetCommand,
         L"hermes mcp add systeminformer --command \"%s\"",
         NULL,
-        L"Run in a terminal. Under WSL, use the /mnt/c/... form of the path."
+        PhTrLiteral(L"Run in a terminal. Under WSL, use the /mnt/c/... form of the path.")
     },
     {
         L"OpenClaw",
         AtSnippetCommand,
         L"openclaw mcp add systeminformer --command \"%s\"",
         NULL,
-        L"Stop the OpenClaw gateway, then run in a terminal."
+        PhTrLiteral(L"Stop the OpenClaw gateway, then run in a terminal.")
     },
 };
 
@@ -1300,7 +1301,7 @@ VOID AtpUpdateSnippet(
         break;
     }
 
-    PhSetDialogItemText(WindowHandle, IDC_CONFIG_HINT, config->Hint);
+    PhSetDialogItemText(WindowHandle, IDC_CONFIG_HINT, PhTr(config->Hint));
     PhSetDialogItemText(WindowHandle, IDC_SNIPPET, PhGetString(snippet));
 
     PhDereferenceObject(snippet);
@@ -1334,7 +1335,7 @@ INT_PTR CALLBACK AtAgentsDlgProc(
     {
     case WM_INITDIALOG:
         {
-            static CONST PH_STRINGREF emptyText = PH_STRINGREF_INIT(L"No agents connected.");
+            PH_STRINGREF emptyText;
             HWND treeNew;
             HWND configTarget;
             ULONG i;
@@ -1346,6 +1347,7 @@ INT_PTR CALLBACK AtAgentsDlgProc(
 
             PhSetControlTheme(treeNew, L"explorer");
             TreeNew_SetCallback(treeNew, AtpAgentsTreeNewCallback, context);
+            PhInitializeStringRefLongHint(&emptyText, PhTr(L"No agents connected."));
             TreeNew_SetEmptyText(treeNew, &emptyText, 0);
             TreeNew_SetTriState(treeNew, TRUE);
             TreeNew_SetSort(treeNew, AT_AGENT_COLUMN_ID, NoSortOrder);

@@ -11,6 +11,8 @@
  */
 
 #include <phapp.h>
+#include <i18n.h>
+#include <localization.h>
 #include <phsettings.h>
 
 #include <cpysave.h>
@@ -1449,7 +1451,8 @@ INT_PTR CALLBACK PhpThreadStackDlgProc(
 
             PhSetApplicationWindowIcon(hwndDlg);
 
-            PhSetWindowText(hwndDlg, PhaFormatString(L"Stack - thread %lu", HandleToUlong(context->ThreadId))->Buffer);
+            PhTranslateDialog(hwndDlg);
+            PhSetWindowText(hwndDlg, PhaFormatString(PhTr(L"Stack - thread %lu"), HandleToUlong(context->ThreadId))->Buffer);
 
             InitializeThreadStackTree(context);
 
@@ -1462,7 +1465,7 @@ INT_PTR CALLBACK PhpThreadStackDlgProc(
             PhCreateSearchControl(
                 hwndDlg,
                 context->SearchboxHandle,
-                L"Search stack frames",
+                PhTr(L"Search stack frames"),
                 PhpThreadStackSearchControlCallback,
                 context
                 );
@@ -1968,7 +1971,7 @@ INT_PTR CALLBACK PhpThreadStackDlgProc(
             if ((ULONG)wParam == context->WorkerGeneration && !context->RefreshPending)
             {
                 PhpSetThreadStackStatus(context, PhFormatString(
-                    L"%lu frames, symbols loaded",
+                    PhTr(L"%lu frames, symbols loaded"),
                     context->List->Count
                     ));
             }
@@ -2571,7 +2574,7 @@ BOOLEAN NTAPI PhpWalkThreadStackCallback(
         }
         else
         {
-            PhMoveReference(&threadStackContext->StatusMessage, PhCreateString(L"Processing stack frames..."));
+            PhMoveReference(&threadStackContext->StatusMessage, PhCreateString(PhTr(L"Processing stack frames...")));
         }
     }
     PhReleaseQueuedLockExclusive(&threadStackContext->StatusLock);
@@ -2896,7 +2899,7 @@ VOID PhpSymbolProviderEventCallbackHandler(
         statusMessage = PhReferenceObject(event->EventMessage);
         break;
     case PH_SYMBOL_EVENT_TYPE_LOAD_END:
-        statusMessage = PhCreateString(L"Loading symbols...");
+        statusMessage = PhCreateString(PhTr(L"Loading symbols..."));
         break;
     case PH_SYMBOL_EVENT_TYPE_PROGRESS:
         {
@@ -2991,8 +2994,8 @@ HRESULT CALLBACK PhpThreadStackTaskDialogCallback(
             progress = context->SymbolProgress;
             PhReleaseQueuedLockShared(&context->StatusLock);
 
-            SendMessage(context->TaskDialogHandle, TDM_SET_ELEMENT_TEXT, TDE_MAIN_INSTRUCTION, (LPARAM)PhGetStringOrDefault(message, L"Processing stack frames..."));
-            SendMessage(context->TaskDialogHandle, TDM_SET_ELEMENT_TEXT, TDE_CONTENT, (LPARAM)PhGetStringOrDefault(content, L"Loading symbols for image..."));
+            SendMessage(context->TaskDialogHandle, TDM_SET_ELEMENT_TEXT, TDE_MAIN_INSTRUCTION, (LPARAM)PhGetStringOrDefault(message, PhTr(L"Processing stack frames...")));
+            SendMessage(context->TaskDialogHandle, TDM_SET_ELEMENT_TEXT, TDE_CONTENT, (LPARAM)PhGetStringOrDefault(content, PhTr(L"Loading symbols for image...")));
 
             PhClearReference(&message);
             PhClearReference(&content);
@@ -3073,8 +3076,8 @@ BOOLEAN PhpShowThreadStackWindow(
     config.lpCallbackData = (LONG_PTR)Context;
     config.hwndParent = Context->WindowHandle;
     config.pszWindowTitle = PhApplicationName;
-    config.pszMainInstruction = L"Processing stack frames...";
-    config.pszContent = PhGetStringOrDefault(Context->StatusContent, L"Loading symbols for image...");
+    config.pszMainInstruction = PhTr(L"Processing stack frames...");
+    config.pszContent = PhGetStringOrDefault(Context->StatusContent, PhTr(L"Loading symbols for image..."));
     config.cxWidth = 200;
 
     return PhShowTaskDialog(&config, &result, NULL, NULL) && result != IDCANCEL;
@@ -3406,7 +3409,7 @@ NTSTATUS PhpDeferredThreadStackThreadStart(
     // Phase 1: walk frames without symbol lookup. Modules are NOT pre-loaded into the symbol
     // provider here -- that is deferred to phase 2 below.
     WriteBooleanRelease(&context->SkipSymbolPass, TRUE);
-    PhpSetThreadStackStatus(context, PhCreateString(L"Walking stack..."));
+    PhpSetThreadStackStatus(context, PhCreateString(PhTr(L"Walking stack...")));
     threadSuspended = NT_SUCCESS(NtSuspendThread(context->ThreadHandle, NULL));
     PhpCaptureThreadShadowStack(context);
     if (!threadSuspended)
@@ -3496,7 +3499,7 @@ NTSTATUS PhpDeferredThreadStackThreadStart(
     if (frames && !PhpThreadStackWalkCancelled(context))
     {
         WriteBooleanRelease(&context->SkipSymbolPass, FALSE);
-        PhpSetThreadStackStatus(context, PhCreateString(L"Loading symbols..."));
+        PhpSetThreadStackStatus(context, PhCreateString(PhTr(L"Loading symbols...")));
         PhLoadSymbolProviderModules(context->SymbolProvider, context->ProcessId);
         PhpResolveDeferredThreadStackSymbols(context, frames, numberOfFrames, generation);
     }
@@ -3523,7 +3526,7 @@ NTSTATUS PhpRefreshThreadStack(
     NTSTATUS status;
     ULONG i;
 
-    PhMoveReference(&Context->StatusMessage, PhCreateString(L"Processing stack frames..."));
+    PhMoveReference(&Context->StatusMessage, PhCreateString(PhTr(L"Processing stack frames...")));
 
     if (Context->DeferSymbols)
     {
@@ -3568,7 +3571,7 @@ NTSTATUS PhpRefreshThreadStack(
     if (!ReadBooleanAcquire(&Context->StopWalk) && NT_SUCCESS(Context->WalkStatus))
     {
         PhpApplyThreadStackFrames(Context);
-        PhSetWindowText(Context->StatusHandle, PhaFormatString(L"%lu frames, symbols loaded", Context->List->Count)->Buffer);
+        PhSetWindowText(Context->StatusHandle, PhaFormatString(PhTr(L"%lu frames, symbols loaded"), Context->List->Count)->Buffer);
     }
     else
     {

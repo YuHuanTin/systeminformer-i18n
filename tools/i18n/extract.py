@@ -19,14 +19,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalog  # noqa: E402
 
 SOURCE_ROOTS = ("SystemInformer", "phlib", "plugins", "tools/peview")
-OPTIONS_DIALOGS = {
+DIALOGS = {
     "SystemInformer.rc": {
         "IDD_OPTIONS", "IDD_OPTGENERAL", "IDD_OPTADVANCED", "IDD_OPTHIGHLIGHTING",
         "IDD_OPTTRAYICON", "IDD_OPTGRAPHS", "IDD_PLUGINS",
+        "IDD_PROCGENERAL", "IDD_PROCSTATISTICS", "IDD_PROCPERFORMANCE", "IDD_PROCTHREADS",
+        "IDD_PROCMODULES", "IDD_PROCMEMORY", "IDD_PROCINFORMER", "IDD_PROCENVIRONMENT",
+        "IDD_PROCHANDLES", "IDD_OBJTOKEN", "IDD_PROCSERVICES", "IDD_PROCWMIPROVIDERS",
+        "IDD_PROCVDMHOST", "IDD_THRDSTACK", "IDD_SYSINFO_MEM", "IDD_SYSINFO_MEMPANEL",
+        "IDD_MEMLISTS",
     },
     "AgentTools.rc": {"IDD_OPTIONS", "IDD_OPTIONS_AGENTS"},
     "ExtendedNotifications.rc": {"IDD_PROCESSES", "IDD_SERVICES", "IDD_DEVICES", "IDD_LOGGING"},
-    "ExtendedTools.rc": {"IDD_OPTIONS"},
+    "ExtendedTools.rc": {"IDD_OPTIONS", "IDD_PROCDISK", "IDD_PROCGPU", "IDD_PROCNET"},
     "HardwareDevices.rc": {
         "IDD_DISKDRIVE_OPTIONS", "IDD_GPUDEVICE_OPTIONS",
         "IDD_NETADAPTER_OPTIONS", "IDD_RAPLDEVICE_OPTIONS",
@@ -35,7 +40,8 @@ OPTIONS_DIALOGS = {
     "OnlineChecks.rc": {"IDD_OPTIONS"},
     "ToolStatus.rc": {"IDD_OPTIONS"},
     "Updater.rc": {"IDD_OPTIONS"},
-    "UserNotes.rc": {"IDD_OPTIONS"},
+    "UserNotes.rc": {"IDD_OPTIONS", "IDD_PROCCOMMENT"},
+    "WindowExplorer.rc": {"IDD_WNDLIST"},
 }
 _RESOURCE_DIALOG = re.compile(r"^\s*(IDD_\w+)\s+DIALOG(?:EX)?\b")
 _RESOURCE_LABEL = re.compile(
@@ -76,8 +82,11 @@ _TEXT_ARGUMENTS = {
 }
 
 # Menu text is always argument 2 of PhCreateEMenuItem(Flags, Id, Text, ...).
-_MENU_FUNCTIONS = ("PhCreateEMenuItem", "PhCreateEMenuItemCallback")
-_MENU_TEXT_ARGUMENT = 2
+_MENU_ARGUMENTS = {
+    "PhCreateEMenuItem": (2,),
+    "PhCreateEMenuItemCallback": (2,),
+    "PhPluginCreateEMenuItem": (3,),
+}
 
 # Tree header text is always argument 3 of PhAddTreeNewColumn(hwnd, id, Visible, Text, ...).
 _COLUMN_FUNCTIONS = ("PhAddTreeNewColumn", "PhAddTreeNewColumnEx", "PhAddTreeNewColumnEx2")
@@ -174,7 +183,7 @@ def iter_sources(root: str):
             )
 
             for filename in sorted(filenames):
-                if filename.endswith((".c", ".cpp")) or filename in OPTIONS_DIALOGS:
+                if filename.endswith((".c", ".cpp")) or filename in DIALOGS:
                     yield os.path.join(dirpath, filename)
 
 
@@ -381,14 +390,14 @@ def extract_file(path: str, stats: dict) -> list[tuple[int, str | None, str]]:
     except (IOError, UnicodeDecodeError) as error:
         raise SourceError(f"{path}: {error}") from error
 
-    if dialogs := OPTIONS_DIALOGS.get(os.path.basename(path)):
-        return extract_options_resources(text, dialogs)
+    if dialogs := DIALOGS.get(os.path.basename(path)):
+        return extract_dialog_resources(text, dialogs)
 
     return extract_file_text(text, stats)
 
 
-def extract_options_resources(text: str, dialogs: set[str]) -> list[tuple[int, str | None, str]]:
-    """Extract captions and Static/Button labels translated in the options window."""
+def extract_dialog_resources(text: str, dialogs: set[str]) -> list[tuple[int, str | None, str]]:
+    """Extract captions and Static/Button labels translated during dialog initialization."""
     found = []
     lines = text.splitlines()
     in_dialog = False
@@ -405,7 +414,9 @@ def extract_options_resources(text: str, dialogs: set[str]) -> list[tuple[int, s
                     continue
 
             literal = unescape_c(match[2].replace('""', '"'))
-            if is_translatable(literal):
+            if match[1] in ("LTEXT", "CTEXT", "RTEXT") and "NOT WS_VISIBLE" in line:
+                continue
+            if literal != "Static" and is_translatable(literal):
                 found.append((index + 1, None, literal))
 
     return found
@@ -420,7 +431,7 @@ def extract_file_text(text: str, stats: dict) -> list[tuple[int, str | None, str
     funnels = (
         ("message", tuple(_TEXT_ARGUMENTS), _TEXT_ARGUMENTS),
         ("column", _COLUMN_FUNCTIONS, {name: (_COLUMN_TEXT_ARGUMENT,) for name in _COLUMN_FUNCTIONS}),
-        ("menu", _MENU_FUNCTIONS, {name: (_MENU_TEXT_ARGUMENT,) for name in _MENU_FUNCTIONS}),
+        ("menu", tuple(_MENU_ARGUMENTS), _MENU_ARGUMENTS),
     )
 
     counters = dict.fromkeys(("menu", "column", "message", "explicit", "skipped", "dynamic"), 0)

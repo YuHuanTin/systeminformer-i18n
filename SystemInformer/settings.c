@@ -13,6 +13,7 @@
 
 #include <phapp.h>
 #include <sysinfo.h>
+#include <emenu.h>
 #include <settings.h>
 #define PH_SETTINGS_PRIVATE
 #include <phsettings.h>
@@ -37,6 +38,7 @@ VOID PhAddDefaultSettings(
     PhpAddIntegerSetting(SETTING_ENABLE_BREAK_ON_TERMINATION, L"0");
     PhpAddIntegerSetting(SETTING_ENABLE_BOOT_OBJECTS_ENUMERATE, L"0");
     PhpAddIntegerSetting(SETTING_ENABLE_COMMAND_LINE_TOOLTIPS, L"0");
+    PhpAddIntegerSetting(SETTING_ENABLE_CUSTOM_POPUP_MENUS, L"1");
     PhpAddIntegerSetting(SETTING_ENABLE_CYCLE_CPU_USAGE, L"1");
     PhpAddIntegerSetting(SETTING_ENABLE_DEFERRED_LAYOUT, L"1");
     PhpAddIntegerSetting(SETTING_ENABLE_DEVICE_SUPPORT, L"1");
@@ -552,6 +554,8 @@ VOID PhUpdateCachedSettings(
     VOID
     )
 {
+    InterlockedExchange(&PhEnableCustomPopupMenus, !!PhGetIntegerSetting(SETTING_ENABLE_CUSTOM_POPUP_MENUS));
+
     PH_GET_INTEGER_CACHED_SETTING(ForceNoParent);
     PH_GET_INTEGER_CACHED_SETTING(HighlightingDuration);
     PH_GET_INTEGER_CACHED_SETTING(PropagateCpuUsage);
