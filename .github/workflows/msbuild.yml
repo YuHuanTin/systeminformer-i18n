@@ -3,12 +3,19 @@ name: 'continuous-integration'
 on:
   workflow_dispatch:
   push:
-    branches: ['master']
+    branches: ['master', 'dev']
+    tags: ['v*']
   pull_request:
     branches: ['master']
 
 jobs:
+  validate-i18n:
+    uses: ./.github/workflows/i18n.yml
+    permissions:
+      contents: read
+
   build:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/master'
     permissions:
       contents: read
     strategy:
@@ -65,8 +72,11 @@ jobs:
       run: build\build_debug.cmd
 
   build-release:
+    needs: validate-i18n
     permissions:
       contents: read
+    env:
+      SiBuildTranslations: 'true'
     strategy:
       matrix:
         os: ['windows-2025-vs2026']
@@ -74,6 +84,13 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Python
+      uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # 5.3.0
+      with:
+        python-version: '3.12'
 
     - name: NuGet Cache
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # 6.1.0
@@ -129,15 +146,62 @@ jobs:
       working-directory: ${{github.workspace}}
       run: build\build_exports.cmd validate
 
-    - name: Upload Build Zips
+    - name: Verify the packaged language and English fallback
+      run: python -I tools/i18n/verify_release.py build/output
+
+    - name: Upload Build Artifacts
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # 7.0.2
       with:
         name: systeminformer-build-${{ github.sha }}
-        path: build/output/*.zip
+        path: |
+          build/output/*.zip
+          build/output/*-setup.exe
+          build/output/systeminformer-build-checksums.txt
         if-no-files-found: error
         retention-days: 7
 
+  publish-i18n:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build-release
+    runs-on: ubuntu-latest
+    concurrency:
+      group: i18n-release-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+    - name: Download verified build artifacts
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # 8.0.2
+      with:
+        name: systeminformer-build-${{ github.sha }}
+        path: release-assets
+
+    - name: Publish prerelease
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        RELEASE_TAG: ${{ github.ref_name }}
+      shell: bash
+      run: |
+        if draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft 2>/dev/null); then
+          if [[ "$draft" == false ]]; then
+            echo "Release $RELEASE_TAG is already published."
+            exit 0
+          fi
+        else
+          gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --prerelease --generate-notes --draft
+        fi
+
+        gh release upload "$RELEASE_TAG" --clobber \
+          release-assets/systeminformer-build-bin.zip \
+          release-assets/systeminformer-build-release-setup.exe \
+          release-assets/systeminformer-build-canary-setup.exe \
+          release-assets/systeminformer-build-pdb.zip \
+          release-assets/systeminformer-build-checksums.txt
+        gh release edit "$RELEASE_TAG" --prerelease --draft=false
+
   build-driver:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/master'
     permissions:
       contents: read
     strategy:
@@ -186,6 +250,7 @@ jobs:
       run: build\build_zdriver.cmd prefast
 
   build-driver-release:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/master'
     permissions:
       contents: read
     strategy:

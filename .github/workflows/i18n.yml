@@ -1,0 +1,107 @@
+#
+# Copyright (c) 2022 Winsider Seminars & Solutions, Inc.  All rights reserved.
+#
+# This file is part of System Informer.
+#
+name: 'i18n'
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    paths:
+      - 'tools/i18n/**'
+      - 'i18n/**'
+      - 'SystemInformer/**'
+      - 'phlib/**'
+      - 'plugins/**'
+      - 'tools/peview/**'
+      - 'tools/tests/phlib-test/t_i18n.c'
+      - '.github/workflows/i18n.yml'
+  pull_request:
+    paths:
+      - 'tools/i18n/**'
+      - 'i18n/**'
+      - 'SystemInformer/**'
+      - 'phlib/**'
+      - 'plugins/**'
+      - 'tools/peview/**'
+      - 'tools/tests/phlib-test/t_i18n.c'
+      - '.github/workflows/i18n.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  toolchain:
+    name: Toolchain
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # 4.2.2
+      with:
+        persist-credentials: false
+
+    - name: Set up Python
+      uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # 5.3.0
+      with:
+        python-version: '3.12'
+
+    - name: Install C compiler for the hash cross check
+      run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang
+
+    - name: Run toolchain tests
+      run: python -I tools/i18n/test_catalog.py
+
+    - name: Verify the message template is up to date
+      run: |
+        python -I tools/i18n/extract.py --output i18n/messages.pot --quiet
+        if ! git diff --quiet -- i18n/messages.pot; then
+          echo "::error::i18n/messages.pot is out of date. Run: python -I tools/i18n/extract.py --output i18n/messages.pot"
+          git diff --stat -- i18n/messages.pot
+          exit 1
+        fi
+
+    - name: Validate every locale
+      run: |
+        set -e
+        shopt -s nullglob
+        status=0
+        for locale in i18n/*.po; do
+          echo "::group::${locale}"
+          output="${RUNNER_TEMP}/$(basename "${locale}" .po).bin"
+          if ! python -I tools/i18n/compile.py "${locale}" -o "${output}" --allow-empty; then
+            status=1
+          fi
+          echo "::endgroup::"
+        done
+        exit ${status}
+
+    - name: Check translation dictionaries
+      run: |
+        set -e
+        shopt -s nullglob
+        for dictionary in tools/i18n/*.dict.py; do
+          locale="$(basename "${dictionary}" .dict.py)"
+          python -I tools/i18n/compile.py "i18n/${locale}.po" --dictionary "${dictionary}" --template i18n/messages.pot --quiet
+        done
+
+    - name: Check for encoding and line ending problems
+      run: |
+        status=0
+        for file in i18n/*.po i18n/*.pot; do
+          [ -e "${file}" ] || continue
+          if head -c 3 "${file}" | grep -q $'\xef\xbb\xbf'; then
+            echo "::error file=${file}::file must not start with a UTF-8 BOM"
+            status=1
+          fi
+          if grep -q $'\r' "${file}"; then
+            echo "::error file=${file}::file must use LF line endings"
+            status=1
+          fi
+        done
+        exit ${status}
+
+    - name: Report coverage
+      if: always()
+      run: python -I tools/i18n/compile.py i18n/*.po --check

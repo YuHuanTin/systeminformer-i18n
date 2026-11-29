@@ -48,3 +48,13 @@ python -I tools/i18n/test_catalog.py
 
 Plural forms, right-to-left layout and automatic resizing of dialog controls
 are outside the current implementation.
+
+## CI and releases
+
+The i18n workflow tests the toolchain, checks catalogue consistency and reports
+coverage. Windows CI uses `verify_release.py` to check the three architecture
+packages and exercise language fallback with the packaged x64 executable.
+
+Pushes to `dev` upload build artifacts. Tags matching `v*` publish a GitHub
+prerelease with the combined portable ZIP, the installers, symbols and checksums.
+The combined ZIP includes x86, x64 and ARM64.
